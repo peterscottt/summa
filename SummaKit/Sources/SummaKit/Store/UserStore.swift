@@ -115,4 +115,26 @@ public final class UserStore {
             FetchDescriptor<QuizAnswerRecord>(sortBy: [SortDescriptor(\.answeredAt)])
         )
     }
+
+    /// All answers in the plain form the review queue reads.
+    public func answerSummaries() throws -> [AnswerSummary] {
+        try answers().map {
+            AnswerSummary(
+                questionID: $0.questionID,
+                isCorrect: $0.isCorrect,
+                isReview: $0.isReview,
+                answeredAt: $0.answeredAt
+            )
+        }
+    }
+
+    // MARK: Streak
+
+    /// Days whose session was finished.
+    public func doneDays() throws -> Set<SummaDay> {
+        let records = try context.fetch(
+            FetchDescriptor<SessionRecord>(predicate: #Predicate<SessionRecord> { $0.isDone })
+        )
+        return Set(records.compactMap { SummaDay(key: $0.dayKey) })
+    }
 }
