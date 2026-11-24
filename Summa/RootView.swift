@@ -12,7 +12,7 @@ struct RootView: View {
                 switch model.tab {
                 case .map: MapTab()
                 case .book: BookTab()
-                case .mastery: MasteryPlaceholderView()
+                case .mastery: MasteryTab()
                 }
             }
             // The lesson covers this screen completely, so VoiceOver must not reach under it.
@@ -118,24 +118,5 @@ struct SessionFlowView: View {
                 .presentationBackground(Theme.eggshell)
         }
         .opensTermCards(model: model)
-    }
-}
-
-/// Stands in for the Mastery tab until the skill tree is built.
-struct MasteryPlaceholderView: View {
-    var body: some View {
-        VStack(spacing: 0) {
-            TilePattern(color: Theme.green, tile: 22).frame(height: 22).clipped()
-            Spacer()
-            Text("Mastery").font(Theme.display(34))
-            Text("The skill tree is not built yet.")
-                .font(Theme.serif(17))
-                .foregroundStyle(Theme.quiet)
-                .padding(.top, 8)
-            Spacer()
-            SummaTabBar()
-        }
-        .foregroundStyle(Theme.text)
-        .background(Theme.eggshell.ignoresSafeArea())
     }
 }

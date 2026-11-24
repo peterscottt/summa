@@ -87,4 +87,5 @@ Choices Claude made while building unattended, starting 2026-11-24. Each one is 
 
 - On the minutes screen, the keyboard can still crowd the intention field on small phones.
 - Long quiz feedback scrolls, with nothing showing that there is more below.
+- The Mastery tree sits low in its box and leaves a gap under the branch tabs while a branch has only a few concepts.
 - Text sizes follow the designs and scale with Dynamic Type, but large sizes have not been checked.

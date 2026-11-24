@@ -30,6 +30,8 @@ final class AppModel {
     /// Where the reader is inside the Map tab. Today's question is on top at launch.
     var mapScreen: MapScreen = .today
     var showingSettings = false
+    /// The concept whose page is open in the Mastery tab. Nil shows the tree.
+    var masteryConceptID: String?
     /// True until the reader has been through the welcome and pace screens.
     private(set) var needsSignup = false
     /// The pace chosen at signup. Used for the finish estimate, not for the daily minutes.
@@ -177,6 +179,30 @@ final class AppModel {
         }
         let days = Int((minutes / Double(max(5, minutesPerDay))).rounded(.up))
         return days == 1 ? "About 1 day" : "About \(days) days"
+    }
+
+    // MARK: Mastery
+
+    /// Finished lesson articles that have this concept as a key term.
+    func finishedUses(of conceptID: String) -> Int {
+        content.uses(ofConcept: conceptID).filter { finished.contains($0.id) }.count
+    }
+
+    func masteryLevel(of conceptID: String) -> MasteryLevel {
+        Mastery.level(finishedUses: finishedUses(of: conceptID))
+    }
+
+    /// One line for the tree's card and the concept page, such as
+    /// "Met · read in 1 article · 1 more to learn".
+    func masterySummary(of conceptID: String) -> String {
+        let uses = finishedUses(of: conceptID)
+        let level = masteryLevel(of: conceptID)
+        guard level != .locked else { return "Locked · not met yet" }
+        var parts = [level.name, "read in \(uses) \(uses == 1 ? "article" : "articles")"]
+        if let more = Mastery.usesToNextLevel(finishedUses: uses) {
+            parts.append("\(more) more to \(level == .met ? "learn" : "master")")
+        }
+        return parts.joined(separator: " · ")
     }
 
     // MARK: Signup and settings
