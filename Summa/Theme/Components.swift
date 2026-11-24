@@ -25,6 +25,8 @@ struct SectionLabel: View {
     var body: some View {
         HStack(spacing: 12) {
             Text(title).summaLabel()
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
             Rectangle().fill(Theme.green).frame(height: 1)
             if let trailing {
                 Text(trailing)
@@ -239,6 +241,7 @@ struct LessonHeader<Center: View>: View {
                 if let minutesLeft {
                     Text("\(minutesLeft) min")
                         .font(Theme.serif(13, weight: .semibold))
+                        .dynamicTypeSize(...DynamicTypeSize.large)
                         .foregroundStyle(Theme.quiet)
                         .accessibilityLabel("\(minutesLeft) minutes left today")
                         .accessibilityIdentifier("minutesLeft")

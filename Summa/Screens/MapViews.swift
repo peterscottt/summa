@@ -33,6 +33,7 @@ struct MapWallView: View {
             ZStack(alignment: .topTrailing) {
                 Text("Summa Theologiae")
                     .font(Theme.display(30))
+                    .dynamicTypeSize(...DynamicTypeSize.large)
                     .frame(maxWidth: .infinity)
                     .padding(.top, 14)
                     .accessibilityAddTraits(.isHeader)
@@ -90,6 +91,7 @@ struct MapWallView: View {
                 } label: {
                     Text("Open")
                         .font(Theme.display(20))
+                        .dynamicTypeSize(...DynamicTypeSize.large)
                         .foregroundStyle(Theme.eggshell)
                         .padding(.top, 10)
                         .frame(width: 96, height: 52)

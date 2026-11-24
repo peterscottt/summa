@@ -89,4 +89,7 @@ Choices Claude made while building unattended, starting 2026-11-24. Each one is 
 - On the minutes screen, the keyboard can still crowd the intention field on small phones.
 - Long quiz feedback scrolls, with nothing showing that there is more below.
 - The Mastery tree sits low in its box and leaves a gap under the branch tabs while a branch has only a few concepts.
-- Text sizes follow the designs and scale with Dynamic Type, but large sizes have not been checked.
+- Text sizes follow the designs and scale with Dynamic Type. Checked on the iOS 27 simulator at the largest standard size (extra-extra-extra-large) and at accessibility-large: every screen can still be scrolled to all its content and every main button is reachable. Fixes were caps (Dynamic Type limited to the default size) on a few small controls (Map title, Open button, Aa, minutes left, Mastery tree labels and legend) and a scrolling key term card at accessibility sizes. Sizes above accessibility-large were not checked.
+- At accessibility sizes the location line and section labels wrap or shrink, step diamonds and the header crowd together, and the minutes slider sits under the pinned Begin button until the page is scrolled.
+- At accessibility sizes the quiz question and answers fill most of the screen, so each quiz and feedback screen needs scrolling to see all answers.
+- At accessibility sizes the Mastery tree stays small because its labels are capped, so it is hard to read there.

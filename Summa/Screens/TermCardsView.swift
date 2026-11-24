@@ -6,6 +6,7 @@ struct TermCardsView: View {
     @Environment(AppModel.self) private var model
     let articleID: String
     let index: Int
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let terms = model.content.keyTerms(forArticle: articleID)
@@ -26,7 +27,7 @@ struct TermCardsView: View {
 
             if terms.indices.contains(index) {
                 let term = terms[index]
-                TermCard(term: term, quote: quote(for: term))
+                cardArea(term)
                     .padding(.leading, Theme.pagePadding)
                     .padding(.trailing, Theme.pagePadding + 6)
                     .padding(.top, 24)
@@ -58,6 +59,19 @@ struct TermCardsView: View {
             }
         }
         .foregroundStyle(Theme.text)
+    }
+
+    /// At accessibility sizes the card can be taller than the space, so it scrolls.
+    @ViewBuilder
+    private func cardArea(_ term: Term) -> some View {
+        if typeSize.isAccessibilitySize {
+            ScrollView {
+                TermCard(term: term, quote: quote(for: term))
+                    .padding(.bottom, 14)
+            }
+        } else {
+            TermCard(term: term, quote: quote(for: term))
+        }
     }
 
     private func next() {

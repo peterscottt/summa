@@ -374,6 +374,7 @@ struct BookArticleView: View {
                 } label: {
                     Text("Aa")
                         .font(Theme.display(20))
+                        .dynamicTypeSize(...DynamicTypeSize.large)
                         .foregroundStyle(Theme.green)
                         .frame(width: 44, height: 44)
                         .contentShape(Rectangle())

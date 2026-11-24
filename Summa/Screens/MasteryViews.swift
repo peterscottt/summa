@@ -125,6 +125,7 @@ struct MasteryTreeView: View {
             ConceptDiamond(level: level).frame(width: 12, height: 12)
             Text(title)
         }
+        .dynamicTypeSize(...DynamicTypeSize.large)
     }
 }
 
@@ -241,6 +242,7 @@ private struct SkillTree: View {
                                 .frame(width: size + 16 * scale, height: size + 16 * scale)
                                 Text(term.english.capitalizedFirst)
                                     .font(Theme.serif(12, weight: level == .locked ? .regular : .semibold))
+                                    .dynamicTypeSize(...DynamicTypeSize.large)
                                     .foregroundStyle(level == .locked ? Theme.quiet : Theme.text)
                                     .padding(.horizontal, 3)
                                     .background(Theme.eggshell)
