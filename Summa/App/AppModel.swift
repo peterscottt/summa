@@ -48,12 +48,16 @@ final class AppModel {
     /// - `-summaNow 2026-11-25T02:59:00` pretends it is that local time.
     /// - `-clockSpeed 60` makes the session clock run faster.
     /// - `-inMemoryStore YES` keeps nothing between launches.
+    /// - `-resetStore YES` erases saved data at launch.
     static func live() throws -> AppModel {
         guard let url = Bundle.main.url(forResource: "content", withExtension: "json") else {
             throw CocoaError(.fileNoSuchFile)
         }
         let defaults = UserDefaults.standard
         let store = try UserStore(inMemory: defaults.bool(forKey: "inMemoryStore"))
+        if defaults.bool(forKey: "resetStore") {
+            try store.eraseAll()
+        }
         var now: () -> Date = Date.init
         if let text = defaults.string(forKey: "summaNow") {
             let formatter = DateFormatter()

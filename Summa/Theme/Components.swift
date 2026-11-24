@@ -241,6 +241,7 @@ struct LessonHeader<Center: View>: View {
                         .font(Theme.serif(13, weight: .semibold))
                         .foregroundStyle(Theme.quiet)
                         .accessibilityLabel("\(minutesLeft) minutes left today")
+                        .accessibilityIdentifier("minutesLeft")
                 }
             }
             .frame(width: 52, height: 44)
@@ -379,6 +380,7 @@ struct MinutesBar: View {
             .accessibilityHidden(true)
         }
         .accessibilityElement(children: .ignore)
+        .accessibilityIdentifier("minutesBar")
         .accessibilityLabel("Minutes today")
         .accessibilityValue("\(minutes) minutes")
         .accessibilityAdjustableAction { direction in

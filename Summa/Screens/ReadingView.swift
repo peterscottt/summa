@@ -93,6 +93,7 @@ struct ReadingView: View {
                         .padding(.horizontal, 16)
                         .contentShape(Rectangle())
                     }
+                    .accessibilityIdentifier("keepReading")
                     .opacity(reachedEnd ? 0 : 1)
                     .disabled(reachedEnd)
                     .accessibilityHidden(reachedEnd)
@@ -103,6 +104,7 @@ struct ReadingView: View {
                     }
                     .buttonStyle(MainButtonStyle())
                     .disabled(!reachedEnd)
+                    .accessibilityIdentifier("primaryButton")
                     .accessibilityHint(reachedEnd ? "" : "Read to the end to unlock")
                 }
                 .padding(.top, 4)

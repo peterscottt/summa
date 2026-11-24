@@ -1,0 +1,203 @@
+import XCTest
+
+/// End-to-end checks of the daily session, driven through the real UI.
+///
+/// The app is launched with testing arguments (see `AppModel.live`):
+/// `-resetStore YES`, `-clockSpeed N`, `-summaNow yyyy-MM-ddTHH:mm:ss`.
+@MainActor
+final class SessionFlowTests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUp() async throws {
+        continueAfterFailure = false
+        app = XCUIApplication()
+    }
+
+    // MARK: Helpers
+
+    private func launch(reset: Bool, clockSpeed: Int = 1, now: String? = nil) {
+        var arguments = ["-clockSpeed", "\(clockSpeed)"]
+        if reset { arguments += ["-resetStore", "YES"] }
+        if let now { arguments += ["-summaNow", now] }
+        app.launchArguments = arguments
+        app.launch()
+        XCTAssertTrue(app.staticTexts["todayLabel"].waitForExistence(timeout: 10) || app.staticTexts["More is coming."].exists)
+    }
+
+    private var primary: XCUIElement { app.buttons["primaryButton"] }
+
+    /// From Today: open setup, set minutes and an intention, and begin.
+    private func begin(minutes: Int) {
+        app.buttons["todayButton"].tap()
+        XCTAssertTrue(primary.waitForExistence(timeout: 5))
+        let bar = app.otherElements["minutesBar"]
+        XCTAssertTrue(bar.waitForExistence(timeout: 5))
+        bar.coordinate(withNormalizedOffset: CGVector(dx: CGFloat(minutes) / 60, dy: 0.25)).tap()
+        let field = app.textFields["intentionField"]
+        field.tap()
+        field.typeText("patience")
+        XCTAssertTrue(primary.isEnabled)
+        primary.tap()
+    }
+
+    private enum Stop { case handoff, done, quizFeedback }
+
+    /// Taps through the current article. `answers` are option indexes for the
+    /// three questions. Stops at the hand-off or done screen, or right after the
+    /// first answer is checked when `stopAtFirstFeedback` is set.
+    @discardableResult
+    private func walkArticle(answers: [Int] = [0, 0, 0], stopAtFirstFeedback: Bool = false) -> Stop {
+        var question = 0
+        for _ in 0..<120 {
+            XCTAssertTrue(primary.waitForExistence(timeout: 5))
+            let label = primary.label
+            switch label {
+            case "Next article":
+                return .handoff
+            case "Continue":
+                return .done
+            case "Check":
+                app.buttons["option-\(answers[min(question, answers.count - 1)])"].tap()
+                primary.tap()
+                question += 1
+                XCTAssertTrue(app.staticTexts["verdict"].waitForExistence(timeout: 5))
+                if stopAtFirstFeedback { return .quizFeedback }
+            default:
+                if primary.isEnabled {
+                    primary.tap()
+                } else {
+                    let keepReading = app.buttons["keepReading"]
+                    if keepReading.exists && keepReading.isHittable {
+                        keepReading.tap()
+                    } else {
+                        app.swipeUp()
+                    }
+                }
+            }
+            // Let the next screen settle.
+            usleep(350_000)
+        }
+        XCTFail("Article did not finish")
+        return .done
+    }
+
+    private func minutesLeft() -> Int {
+        let element = app.staticTexts["minutesLeft"]
+        XCTAssertTrue(element.waitForExistence(timeout: 5))
+        return Int(element.label.split(separator: " ").first ?? "") ?? -1
+    }
+
+    // MARK: Tests
+
+    func testBeginStaysLockedUntilMinutesAndIntentionAreSet() {
+        launch(reset: true)
+        app.buttons["todayButton"].tap()
+        XCTAssertTrue(primary.waitForExistence(timeout: 5))
+        XCTAssertFalse(primary.isEnabled)
+
+        app.otherElements["minutesBar"].coordinate(withNormalizedOffset: CGVector(dx: 10.0 / 60, dy: 0.25)).tap()
+        XCTAssertFalse(primary.isEnabled, "Minutes alone must not unlock Begin")
+
+        let field = app.textFields["intentionField"]
+        field.tap()
+        field.typeText("patience")
+        XCTAssertTrue(primary.isEnabled)
+    }
+
+    func testSessionEndsAfterOneArticleWhenTimeIsUsedUp() {
+        // The clock runs 200 times faster, so five minutes pass in under two seconds.
+        launch(reset: true, clockSpeed: 200)
+        begin(minutes: 5)
+
+        // Reach the first question, answer it wrong, and check the feedback.
+        XCTAssertEqual(walkArticle(answers: [0, 1, 1], stopAtFirstFeedback: true), .quizFeedback)
+        XCTAssertEqual(app.staticTexts["verdict"].label, "Not quite")
+        XCTAssertTrue(app.staticTexts["why"].exists)
+        let evidence = app.descendants(matching: .any)["evidence"]
+        XCTAssertTrue(evidence.exists)
+        XCTAssertTrue(
+            app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Therefore all human actions must be for an end.")).firstMatch.exists,
+            "Feedback must show the source line"
+        )
+
+        // The article still counts, and with the minutes used up the session is done.
+        XCTAssertEqual(walkArticle(answers: [1, 1, 1]), .done)
+        XCTAssertEqual(app.staticTexts["doneHeadline"].label.lowercased(), "article 1 read")
+        XCTAssertFalse(app.staticTexts["sectionFinished"].exists)
+
+        primary.tap()
+        XCTAssertTrue(app.staticTexts["todayLabel"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["todayLabel"].label.lowercased(), "done today · next")
+        XCTAssertTrue(app.staticTexts["1-day streak"].exists)
+        XCTAssertFalse(app.buttons["todayButton"].exists)
+    }
+
+    func testReaderIsHandedToTheNextArticleWhenTimeIsLeft() {
+        launch(reset: true)
+        begin(minutes: 10)
+
+        XCTAssertEqual(walkArticle(), .handoff)
+        XCTAssertEqual(app.staticTexts["handoffCount"].label.lowercased(), "1 article read")
+        primary.tap()
+
+        // Only two articles have lessons so far, so the section ends here.
+        XCTAssertEqual(walkArticle(), .done)
+        XCTAssertEqual(app.staticTexts["doneHeadline"].label.lowercased(), "2 articles read")
+        XCTAssertTrue(app.staticTexts["sectionFinished"].exists)
+    }
+
+    func testClockPausesInTheBackground() {
+        // One real second is one session minute.
+        launch(reset: true, clockSpeed: 60)
+        begin(minutes: 30)
+        sleep(2)
+        let before = minutesLeft()
+
+        XCUIDevice.shared.press(.home)
+        sleep(6)
+        app.activate()
+        XCTAssertTrue(primary.waitForExistence(timeout: 5))
+        let afterBackground = minutesLeft()
+        XCTAssertGreaterThanOrEqual(afterBackground, before - 2, "Six seconds in the background must not cost six minutes")
+
+        sleep(5)
+        XCTAssertLessThanOrEqual(minutesLeft(), afterBackground - 3, "The clock must run again in the foreground")
+    }
+
+    func testSessionResumesAtTheSameStepAfterTheAppIsKilled() {
+        launch(reset: true)
+        begin(minutes: 5)
+        XCTAssertEqual(walkArticle(stopAtFirstFeedback: true), .quizFeedback)
+        XCTAssertTrue(app.staticTexts["1 of 3"].exists)
+        // Give the save a moment, then kill the app.
+        sleep(1)
+        app.terminate()
+
+        launch(reset: false)
+        XCTAssertEqual(app.buttons["todayButton"].label, "Continue")
+        app.buttons["todayButton"].tap()
+        XCTAssertTrue(app.staticTexts["verdict"].waitForExistence(timeout: 5), "Should reopen on the same feedback screen")
+        XCTAssertTrue(app.staticTexts["1 of 3"].exists)
+        XCTAssertEqual(primary.label, "Next")
+    }
+
+    func testANewDayStartsAtThreeInTheMorning() {
+        launch(reset: true, clockSpeed: 200, now: "2026-11-24T22:00:00")
+        begin(minutes: 5)
+        XCTAssertEqual(walkArticle(), .done)
+        sleep(1)
+        app.terminate()
+
+        // 2:59 AM still belongs to the day before.
+        launch(reset: false, now: "2026-11-25T02:59:00")
+        XCTAssertEqual(app.staticTexts["todayLabel"].label.lowercased(), "done today · next")
+        XCTAssertFalse(app.buttons["todayButton"].exists)
+        app.terminate()
+
+        // 3:00 AM is a new day, with the next article ready.
+        launch(reset: false, now: "2026-11-25T03:00:00")
+        XCTAssertEqual(app.staticTexts["todayLabel"].label.lowercased(), "article 2")
+        XCTAssertEqual(app.buttons["todayButton"].label, "Begin")
+        XCTAssertTrue(app.staticTexts["1-day streak"].exists)
+    }
+}

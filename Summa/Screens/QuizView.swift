@@ -59,6 +59,7 @@ struct QuizView: View {
                         }
                     }
                     .buttonStyle(MainButtonStyle())
+                    .accessibilityIdentifier("primaryButton")
                     .padding(.top, 18)
                 }
             }
@@ -99,6 +100,7 @@ struct QuizView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("option-\(optionIndex)")
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
@@ -120,6 +122,7 @@ struct QuizView: View {
             }
             .frame(width: 14, height: 12)
             Text(wasRight ? "Right" : "Not quite")
+                .accessibilityIdentifier("verdict")
                 .font(Theme.serif(15, weight: .semibold))
                 .foregroundStyle(wasRight ? Theme.green : Theme.text)
         }
@@ -144,9 +147,11 @@ struct QuizView: View {
                 text: LessonText.quote("\u{201C}\(evidence)\u{201D}"),
                 source: model.content.bundle.passages.first { $0.id == question.evidence.passageID }?.displayName
             )
+            .accessibilityIdentifier("evidence")
             .padding(.top, 20)
         }
         Text(question.why)
+            .accessibilityIdentifier("why")
             .font(Theme.serif(17))
             .lineSpacing(5)
             .padding(.top, 14)

@@ -41,12 +41,29 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.summaapp.ios
         # No app icon yet; stops the asset compiler from demanding AppIcon.
         ASSETCATALOG_COMPILER_APPICON_NAME: ""
+  SummaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: SummaUITests
+    dependencies:
+      - target: Summa
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.summaapp.ios.uitests
+        TEST_TARGET_NAME: Summa
 schemes:
   Summa:
     build:
       targets:
         Summa: all
+        SummaUITests: [test]
     run:
       config: Debug
+    test:
+      config: Debug
+      targets:
+        - SummaUITests
     archive:
       config: Release

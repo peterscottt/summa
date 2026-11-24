@@ -81,6 +81,7 @@ struct TodayView: View {
         VStack(spacing: 4) {
             Text(model.isDoneToday ? "Done today · Next" : "Article \(article.number)")
                 .summaLabel(color: Theme.eggshell)
+                .accessibilityIdentifier("todayLabel")
             Text(article.title)
                 .font(Theme.display(24))
                 .multilineTextAlignment(.center)
@@ -95,6 +96,7 @@ struct TodayView: View {
                     model.showingSession = true
                 }
                 .buttonStyle(MainButtonStyle(kind: .eggshell))
+                .accessibilityIdentifier("todayButton")
                 .padding(.top, 10)
             }
         }

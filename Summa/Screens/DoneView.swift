@@ -15,6 +15,7 @@ struct HandoffView: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(done == 1 ? "1 article read" : "\(done) articles read")
                     .summaLabel()
+                    .accessibilityIdentifier("handoffCount")
                 Text("Next")
                     .font(Theme.display(46))
                     .padding(.top, 10)
@@ -42,6 +43,7 @@ struct HandoffView: View {
                 ArrowLabel(title: "Next article")
             }
             .buttonStyle(MainButtonStyle())
+            .accessibilityIdentifier("primaryButton")
             .padding(.horizontal, Theme.pagePadding)
             .padding(.bottom, 14)
         }
@@ -68,6 +70,7 @@ struct DoneView: View {
                 .clipped()
             Spacer(minLength: 20)
             Text(headline).summaLabel(color: Theme.eggshell)
+                .accessibilityIdentifier("doneHeadline")
             Text("Done")
                 .font(Theme.display(46))
                 .padding(.top, 10)
@@ -82,6 +85,7 @@ struct DoneView: View {
                 .padding(.top, 24)
             if model.engine.sectionFinished {
                 Text("You have read the whole treatise. More is coming.")
+                    .accessibilityIdentifier("sectionFinished")
                     .font(Theme.serif(16))
                     .multilineTextAlignment(.center)
                     .padding(.top, 22)
@@ -92,6 +96,7 @@ struct DoneView: View {
                 model.closeSession()
             }
             .buttonStyle(MainButtonStyle(kind: .eggshell))
+            .accessibilityIdentifier("primaryButton")
             .padding(.horizontal, Theme.pagePadding)
             .padding(.bottom, 14)
         }

@@ -53,6 +53,7 @@ struct TermCardsView: View {
                     ArrowLabel(title: index + 1 < terms.count ? "Next term" : "Start reading")
                 }
                 .buttonStyle(MainButtonStyle())
+                .accessibilityIdentifier("primaryButton")
                 .padding(.top, 18)
             }
         }

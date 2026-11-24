@@ -63,3 +63,18 @@ import Testing
     #expect(answers[1].chosenIndex == 2)
     #expect(answers[1].isCorrect == false)
 }
+
+@MainActor
+@Test func eraseAllRemovesEverything() throws {
+    let store = try UserStore(inMemory: true)
+    let day = SummaDay(year: 2026, month: 11, day: 24)
+    _ = try store.settings()
+    try store.session(for: day).isDone = true
+    try store.recordCompletion(articleID: "I-II.1.1", day: day, finishedAt: Date(), secondsSpent: 1)
+    try store.recordAnswer(questionID: "q", version: 1, chosenIndex: 0, isCorrect: true, isReview: false, at: Date())
+    try store.eraseAll()
+    #expect(try store.finishedArticleIDs().isEmpty)
+    #expect(try store.answers().isEmpty)
+    #expect(try store.doneDays().isEmpty)
+    #expect(try store.existingSession(for: day) == nil)
+}

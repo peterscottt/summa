@@ -28,6 +28,15 @@ public final class UserStore {
         try context.save()
     }
 
+    /// Deletes everything the reader has saved. Used by tests and by a future "start over".
+    public func eraseAll() throws {
+        try context.delete(model: SettingsRecord.self)
+        try context.delete(model: SessionRecord.self)
+        try context.delete(model: LessonCompletionRecord.self)
+        try context.delete(model: QuizAnswerRecord.self)
+        try context.save()
+    }
+
     // MARK: Settings
 
     /// The single settings record, created on first use.

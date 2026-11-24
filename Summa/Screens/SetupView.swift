@@ -54,6 +54,7 @@ struct SetupView: View {
                     .overlay(Rectangle().strokeBorder(Theme.green, lineWidth: 1.5))
                     .padding(.top, 16)
                     .accessibilityLabel("Intention")
+                    .accessibilityIdentifier("intentionField")
                     .id("intention")
                 }
                 .padding(.horizontal, Theme.pagePadding)
@@ -78,6 +79,8 @@ struct SetupView: View {
             }
             .buttonStyle(MainButtonStyle())
             .disabled(!canBegin)
+            .accessibilityIdentifier("primaryButton")
+            .padding(.top, 12)
             .padding(.horizontal, Theme.pagePadding)
             .padding(.bottom, 14)
         }
