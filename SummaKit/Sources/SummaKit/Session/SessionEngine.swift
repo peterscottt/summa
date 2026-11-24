@@ -36,7 +36,10 @@ public enum SessionEvent: Hashable, Sendable {
 /// when the app is reopened.
 public struct SessionEngine: Codable, Hashable, Sendable {
     public static let minimumMinutes = 5
+    public static let maximumMinutes = 60
     public static let minuteStep = 5
+    /// Rough time for an article's term cards and quiz, added when planning.
+    public static let overheadMinutesPerArticle = 2.0
     public static let startingWordsPerMinute = 200.0
 
     public let section: String
@@ -78,9 +81,15 @@ public struct SessionEngine: Codable, Hashable, Sendable {
         Int((max(0, goalSeconds - activeSeconds) / 60).rounded(.up))
     }
 
-    /// Smallest session is 5 minutes, in steps of 5.
+    /// A session is 5 to 60 minutes, in steps of 5.
     public static func clampMinutes(_ minutes: Int) -> Int {
-        max(minimumMinutes, (minutes / minuteStep) * minuteStep)
+        min(maximumMinutes, max(minimumMinutes, (minutes / minuteStep) * minuteStep))
+    }
+
+    /// Begin stays locked until minutes are set and an intention is typed.
+    public static func canStart(minutes: Int, intention: String) -> Bool {
+        minutes >= minimumMinutes
+            && !intention.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     /// The articles a session of this length is expected to cover. A new article
@@ -100,21 +109,22 @@ public struct SessionEngine: Codable, Hashable, Sendable {
                 break
             }
             planned.append(article)
-            used += Double(article.wordCount) / wordsPerMinute
+            used += Double(article.wordCount) / wordsPerMinute + overheadMinutesPerArticle
         }
         return planned
     }
 
     // MARK: Actions
 
-    /// Leave setup and begin the first unread article. Does nothing after setup.
+    /// Leave setup and begin the first unread article. Does nothing after setup,
+    /// or while minutes or the intention are still missing.
     public mutating func start(
         minutes: Int,
         intention: String,
         content: ContentStore,
         finishedBefore: Set<String>
     ) {
-        guard step == .setup else { return }
+        guard step == .setup, Self.canStart(minutes: minutes, intention: intention) else { return }
         minutesSet = Self.clampMinutes(minutes)
         self.intention = intention
         if let first = content.nextArticle(section: section, finished: finishedBefore) {

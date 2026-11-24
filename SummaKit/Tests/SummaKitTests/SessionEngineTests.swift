@@ -90,8 +90,8 @@ private func finishArticle(
 
 @Test func startClampsMinutesAndOpensFirstArticle() throws {
     let content = try makeContent()
-    #expect(started(3, content).minutesSet == 5)
     #expect(started(12, content).minutesSet == 10)
+    #expect(started(90, content).minutesSet == 60)
     #expect(started(15, content).minutesSet == 15)
     let engine = started(5, content)
     #expect(engine.step == .terms(articleID: "A1", index: 0))
@@ -213,7 +213,7 @@ private func finishArticle(
     #expect(engine.activeSeconds == 0)
     #expect(engine.isClockRunning == false)
 
-    engine.start(minutes: 5, intention: "", content: content, finishedBefore: [])
+    engine.start(minutes: 5, intention: "For patience", content: content, finishedBefore: [])
     engine.tick(-5)
     #expect(engine.activeSeconds == 0)
     engine.tick(300)
@@ -291,9 +291,22 @@ private func finishArticle(
         SessionEngine.plannedArticles(minutes: minutes, section: "s", content: content, finishedBefore: finished)
             .map(\.id)
     }
-    // At 200 words a minute: A1 is 5 minutes, A2 is 2, A3 is 3.
+    // At 200 words a minute plus 2 minutes for cards and quiz: A1 is 7 minutes, A2 is 4, A3 is 5.
     #expect(planned(5) == ["A1"])
-    #expect(planned(10) == ["A1", "A2", "A3"])
+    #expect(planned(10) == ["A1", "A2"])
+    #expect(planned(15) == ["A1", "A2", "A3"])
     #expect(planned(5, ["A1"]) == ["A2", "A3"])
     #expect(planned(5, ["A1", "A2", "A3"]).isEmpty)
+}
+
+@Test func beginStaysLockedUntilMinutesAndIntentionAreSet() throws {
+    let content = try makeContent()
+    var engine = SessionEngine(section: "s")
+    engine.start(minutes: 0, intention: "For patience", content: content, finishedBefore: [])
+    #expect(engine.step == .setup)
+    engine.start(minutes: 10, intention: "   ", content: content, finishedBefore: [])
+    #expect(engine.step == .setup)
+    #expect(SessionEngine.canStart(minutes: 5, intention: "For patience"))
+    engine.start(minutes: 10, intention: "For patience", content: content, finishedBefore: [])
+    #expect(engine.step == .terms(articleID: "A1", index: 0))
 }
