@@ -56,3 +56,12 @@ public final class QuizAnswerRecord {
 
     public init() {}
 }
+
+/// A saved place in the Book: a question ("I-II.1") or an article ("I-II.1.2").
+@Model
+public final class BookmarkRecord {
+    public var targetID: String = ""
+    public var createdAt: Date = Date.distantPast
+
+    public init() {}
+}

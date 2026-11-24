@@ -17,8 +17,16 @@ from pathlib import Path
 
 SEPARATOR = re.compile(r"^_{10,}$")
 ARTICLE_HEAD = re.compile(
-    r"^[A-Z]+ ARTICLE \[(?P<part>[IV-]+), Q\. (?P<q>\d+), Art\. (?P<a>\d+)\]$"
+    r"^(?P<ordinal>[A-Z]+) ARTICLE \[(?P<part>[IV-]+), Q\. (?P<q>\d+), Art\. (?P<a>\d+)\]$"
 )
+ORDINALS = {
+    word: number for number, word in enumerate(
+        ["FIRST", "SECOND", "THIRD", "FOURTH", "FIFTH", "SIXTH", "SEVENTH", "EIGHTH",
+         "NINTH", "TENTH", "ELEVENTH", "TWELFTH", "THIRTEENTH", "FOURTEENTH",
+         "FIFTEENTH", "SIXTEENTH"],
+        start=1,
+    )
+}
 COUNT_LINE = re.compile(r"^\(In (?P<word>[A-Za-z-]+) Articles?\)$")
 INQUIRY = re.compile(r"^\((\d+)\) ")
 
@@ -120,6 +128,12 @@ def parse_article(lines, article_id, errors):
     passages = []
     current = None
     for paragraph in paragraphs[2:]:
+        # The Gutenberg volunteer restored a few missing passages in square
+        # brackets, e.g. "[Reply Obj. 1: ...]". Treat those as the passage.
+        if paragraph.startswith("[") and paragraph.endswith("]") and any(
+            pattern.match(paragraph[1:]) for pattern, _ in LABELS
+        ):
+            paragraph = paragraph[1:-1]
         matched = False
         for pattern, kind in LABELS:
             match = pattern.match(paragraph)
@@ -215,7 +229,16 @@ def main():
             continue
         if not article_blocks:
             header_block = blocks[index - 1]
-        article_blocks.append((int(match.group("a")), block))
+        number = int(match.group("a"))
+        ordinal = ORDINALS.get(match.group("ordinal"))
+        if ordinal is not None and ordinal != number:
+            # The raw file has a few wrong numbers in headings. The word is right.
+            notes.append(
+                f"{question_id}: heading '{match.group('ordinal')} ARTICLE' is numbered "
+                f"Art. {number} in the source; using {ordinal}"
+            )
+            number = ordinal
+        article_blocks.append((number, block))
 
     if not article_blocks:
         print(f"ERROR: no articles found for {question_id}", file=sys.stderr)

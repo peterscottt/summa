@@ -4,17 +4,7 @@ import SwiftUI
 /// The reading page for one step of an article: objections, answer, or replies.
 /// The next-step button stays locked until the reader has scrolled to the end.
 struct ReadingView: View {
-    enum Part: Int {
-        case objections, answer, replies
-
-        var title: String {
-            switch self {
-            case .objections: "Objections"
-            case .answer: "Answer"
-            case .replies: "Replies"
-            }
-        }
-    }
+    typealias Part = ArticleText.Part
 
     @Environment(AppModel.self) private var model
     let articleID: String
@@ -24,10 +14,8 @@ struct ReadingView: View {
     @State private var metrics = ScrollMetrics()
     @State private var reachedEnd = false
 
-    private var passages: [Passage] { model.content.passages(forArticle: articleID) }
-    private var hasReplies: Bool { passages.contains { $0.kind == .reply } }
-    private var occurrences: [String: [TermOccurrence]] {
-        Dictionary(grouping: model.content.bundle.termOccurrences, by: { $0.pointer.passageID })
+    private var hasReplies: Bool {
+        model.content.passages(forArticle: articleID).contains { $0.kind == .reply }
     }
 
     private var nextTitle: String {
@@ -58,7 +46,8 @@ struct ReadingView: View {
                             .accessibilityAddTraits(.isHeader)
                     }
                     SectionLabel(title: part.title).padding(.top, 18)
-                    text.padding(.top, 14)
+                    ArticleText(articleID: articleID, part: part, size: model.readingSize)
+                        .padding(.top, 14)
                 }
                 .padding(.horizontal, Theme.pagePadding)
                 .padding(.top, 8)
@@ -112,58 +101,6 @@ struct ReadingView: View {
         }
         .foregroundStyle(Theme.text)
         .animation(.easeOut(duration: 0.2), value: reachedEnd)
-    }
-
-    @ViewBuilder
-    private var text: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            switch part {
-            case .objections:
-                ForEach(passages.filter { $0.kind == .objection }) { passage in
-                    paragraphs(passage, leadIn: "Objection \(passage.number ?? 0).")
-                }
-            case .answer:
-                ForEach(passages.filter { $0.kind == .onTheContrary }) { passage in
-                    PullQuote(
-                        label: "On the contrary",
-                        text: joined(LessonText.paragraphs(
-                            of: passage, occurrences: occurrences[passage.id] ?? [], font: Theme.serif(20)
-                        )),
-                        size: 20
-                    )
-                    .padding(.bottom, 4)
-                }
-                Text("I answer that").summaLabel(tracking: 1.7)
-                ForEach(passages.filter { $0.kind == .answer }) { passage in
-                    paragraphs(passage, leadIn: nil, raisedInitial: true)
-                }
-            case .replies:
-                ForEach(passages.filter { $0.kind == .reply }) { passage in
-                    paragraphs(passage, leadIn: "Reply to Objection \(passage.number ?? 0).")
-                }
-            }
-        }
-    }
-
-    private func paragraphs(_ passage: Passage, leadIn: String?, raisedInitial: Bool = false) -> some View {
-        let items = LessonText.paragraphs(
-            of: passage, leadIn: leadIn, occurrences: occurrences[passage.id] ?? [], raisedInitial: raisedInitial
-        )
-        return ForEach(Array(items.enumerated()), id: \.offset) { _, paragraph in
-            Text(paragraph)
-                .font(Theme.readingFont)
-                .lineSpacing(Theme.readingLineSpacing)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
-    }
-
-    private func joined(_ items: [AttributedString]) -> AttributedString {
-        var result = AttributedString()
-        for (index, item) in items.enumerated() {
-            if index > 0 { result.append(AttributedString("\n")) }
-            result.append(item)
-        }
-        return result
     }
 }
 

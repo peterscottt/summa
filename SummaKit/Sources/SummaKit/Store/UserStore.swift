@@ -9,6 +9,7 @@ public final class UserStore {
         SessionRecord.self,
         LessonCompletionRecord.self,
         QuizAnswerRecord.self,
+        BookmarkRecord.self,
     ])
 
     public let container: ModelContainer
@@ -34,6 +35,7 @@ public final class UserStore {
         try context.delete(model: SessionRecord.self)
         try context.delete(model: LessonCompletionRecord.self)
         try context.delete(model: QuizAnswerRecord.self)
+        try context.delete(model: BookmarkRecord.self)
         try context.save()
     }
 
@@ -135,6 +137,43 @@ public final class UserStore {
                 answeredAt: $0.answeredAt
             )
         }
+    }
+
+    // MARK: Bookmarks
+
+    /// Bookmarked question and article ids, newest first.
+    public func bookmarkIDs() throws -> [String] {
+        try context.fetch(
+            FetchDescriptor<BookmarkRecord>(sortBy: [SortDescriptor(\.createdAt, order: .reverse)])
+        ).map(\.targetID)
+    }
+
+    public func isBookmarked(_ id: String) throws -> Bool {
+        try bookmark(id) != nil
+    }
+
+    /// Adds the bookmark if it is missing, removes it if it is there. Returns the new state.
+    @discardableResult
+    public func toggleBookmark(_ id: String, at date: Date) throws -> Bool {
+        if let existing = try bookmark(id) {
+            context.delete(existing)
+            try context.save()
+            return false
+        }
+        let record = BookmarkRecord()
+        record.targetID = id
+        record.createdAt = date
+        context.insert(record)
+        try context.save()
+        return true
+    }
+
+    private func bookmark(_ id: String) throws -> BookmarkRecord? {
+        var descriptor = FetchDescriptor<BookmarkRecord>(
+            predicate: #Predicate<BookmarkRecord> { $0.targetID == id }
+        )
+        descriptor.fetchLimit = 1
+        return try context.fetch(descriptor).first
     }
 
     // MARK: Streak

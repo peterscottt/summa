@@ -33,11 +33,22 @@ final class SessionFlowTests: XCTestCase {
         let bar = app.otherElements["minutesBar"]
         XCTAssertTrue(bar.waitForExistence(timeout: 5))
         bar.coordinate(withNormalizedOffset: CGVector(dx: CGFloat(minutes) / 60, dy: 0.25)).tap()
-        let field = app.textFields["intentionField"]
-        field.tap()
-        field.typeText("patience")
+        typeIntention("patience")
         XCTAssertTrue(primary.isEnabled)
         primary.tap()
+    }
+
+    /// Focuses the intention field, waiting for the keyboard, and types into it.
+    private func typeIntention(_ text: String) {
+        let field = app.textFields["intentionField"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        for _ in 0..<3 {
+            field.tap()
+            if app.keyboards.firstMatch.waitForExistence(timeout: 3) { break }
+        }
+        // Typing through the app, not the field: after a relaunch XCUITest can
+        // lose track of the field's focus even though the keyboard is up.
+        app.typeText(text)
     }
 
     private enum Stop { case handoff, done, quizFeedback }
@@ -98,9 +109,7 @@ final class SessionFlowTests: XCTestCase {
         app.otherElements["minutesBar"].coordinate(withNormalizedOffset: CGVector(dx: 10.0 / 60, dy: 0.25)).tap()
         XCTAssertFalse(primary.isEnabled, "Minutes alone must not unlock Begin")
 
-        let field = app.textFields["intentionField"]
-        field.tap()
-        field.typeText("patience")
+        typeIntention("patience")
         XCTAssertTrue(primary.isEnabled)
     }
 
@@ -179,6 +188,34 @@ final class SessionFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["verdict"].waitForExistence(timeout: 5), "Should reopen on the same feedback screen")
         XCTAssertTrue(app.staticTexts["1 of 3"].exists)
         XCTAssertEqual(primary.label, "Next")
+    }
+
+    func testMissedQuestionsComeBackAtTheStartOfTheNextSession() {
+        // Day one: answer all three questions wrong. (Right options are 1, 2, 2.)
+        launch(reset: true, clockSpeed: 200, now: "2026-11-24T22:00:00")
+        begin(minutes: 5)
+        XCTAssertEqual(walkArticle(answers: [0, 0, 0]), .done)
+        sleep(1)
+        app.terminate()
+
+        // Day two: the missed questions are asked first, and do not block the reading.
+        launch(reset: false, clockSpeed: 200, now: "2026-11-25T10:00:00")
+        begin(minutes: 5)
+        let label = app.descendants(matching: .any)["quizLabel"]
+        XCTAssertTrue(label.waitForExistence(timeout: 5))
+        XCTAssertTrue(label.label.lowercased().contains("from last time"), label.label)
+        XCTAssertTrue(label.label.contains("1 of 3"), label.label)
+
+        // The three were missed at the same moment, so they come back in id order:
+        // argues, means, says. Their right options are 2, 2 and 1.
+        app.buttons["option-2"].tap()
+        primary.tap()
+        XCTAssertTrue(app.staticTexts["verdict"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["verdict"].label, "Right")
+
+        // Finish the other two review questions and the day's article.
+        XCTAssertEqual(walkArticle(answers: [2, 1, 0, 0, 0]), .done)
+        XCTAssertEqual(app.staticTexts["doneHeadline"].label.lowercased(), "article 2 read")
     }
 
     func testANewDayStartsAtThreeInTheMorning() {

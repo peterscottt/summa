@@ -310,3 +310,79 @@ private func finishArticle(
     engine.start(minutes: 10, intention: "For patience", content: content, finishedBefore: [])
     #expect(engine.step == .terms(articleID: "A1", index: 0))
 }
+
+// MARK: Review of missed questions
+
+private func startedWithReview(_ ids: [String], _ content: ContentStore, finishedBefore: Set<String> = []) -> SessionEngine {
+    var engine = SessionEngine(section: "s")
+    engine.start(minutes: 10, intention: "For patience", content: content,
+                 finishedBefore: finishedBefore, reviewQuestionIDs: ids)
+    return engine
+}
+
+@Test func missedQuestionsAreAskedBeforeTheFirstArticle() throws {
+    let content = try makeContent()
+    var engine = startedWithReview(["A1.means", "A2.says"], content)
+    #expect(engine.step == .review(index: 0))
+    #expect(engine.reviewQuestionIDs == ["A1.means", "A2.says"])
+
+    // A review question cannot be skipped.
+    #expect(engine.advance(content: content, finishedBefore: []).isEmpty)
+    #expect(engine.step == .review(index: 0))
+
+    #expect(engine.answer(1, content: content)
+        == [.reviewAnswered(questionID: "A1.means", version: 1, chosenIndex: 1, isCorrect: true)])
+    #expect(engine.step == .reviewFeedback(index: 0, chosen: 1))
+    _ = engine.advance(content: content, finishedBefore: [])
+    #expect(engine.step == .review(index: 1))
+
+    // A wrong review answer does not block anything.
+    #expect(engine.answer(0, content: content)
+        == [.reviewAnswered(questionID: "A2.says", version: 1, chosenIndex: 0, isCorrect: false)])
+    _ = engine.advance(content: content, finishedBefore: [])
+    #expect(engine.step == .terms(articleID: "A1", index: 0))
+}
+
+@Test func reviewAnswerIgnoresAMissingOption() throws {
+    let content = try makeContent()
+    var engine = startedWithReview(["A1.means"], content)
+    #expect(engine.answer(9, content: content).isEmpty)
+    #expect(engine.step == .review(index: 0))
+}
+
+@Test func unknownReviewQuestionsAreDropped() throws {
+    let content = try makeContent()
+    let engine = startedWithReview(["nope"], content)
+    #expect(engine.reviewQuestionIDs.isEmpty)
+    #expect(engine.step == .terms(articleID: "A1", index: 0))
+}
+
+@Test func theClockRunsDuringReviewAndTheArticleStillCounts() throws {
+    let content = try makeContent()
+    var engine = startedWithReview(["A1.says"], content)
+    engine.tick(30)
+    #expect(engine.activeSeconds == 30)
+    _ = engine.answer(1, content: content)
+    _ = engine.advance(content: content, finishedBefore: [])
+    engine.tick(600)
+    let events = finishArticle(&engine, content)
+    // The article's own time starts when the article starts, not when review started.
+    #expect(events.suffix(2) == [
+        .articleFinished(articleID: "A1", secondsSpent: 600),
+        .sessionDone(unlockEarned: true),
+    ])
+}
+
+@Test func reviewIsSkippedWhenNoLessonIsLeft() throws {
+    let content = try makeContent()
+    let engine = startedWithReview(["A1.says"], content, finishedBefore: ["A1", "A2", "A3"])
+    #expect(engine.step == .done)
+    #expect(engine.sectionFinished)
+    #expect(engine.reviewQuestionIDs.isEmpty)
+}
+
+@Test func quizQuestionLookupSkipsRetiredAndUnknown() throws {
+    let content = try makeContent()
+    #expect(content.quizQuestion("A1.says")?.articleID == "A1")
+    #expect(content.quizQuestion("nope") == nil)
+}

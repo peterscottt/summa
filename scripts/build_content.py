@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PARSED = [ROOT / "scripts/out/I-II.1.json"]
+PARSED = [ROOT / f"scripts/out/I-II.{number}.json" for number in range(1, 6)]
 LESSONS = [ROOT / "Content/lessons/I-II.1.json"]
 OUT = ROOT / "Content/content.json"
 REVIEW_DIR = ROOT / "docs/review"

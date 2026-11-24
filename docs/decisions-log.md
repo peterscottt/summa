@@ -48,6 +48,21 @@ Choices Claude made while building unattended, starting 2026-11-24. Each one is 
 | 23 | Freezes are worked out from finished days, not stored. A week is Monday to Sunday. | Less to sync and nothing to get out of step. Replaces the "Freeze use" record in the build plan. |
 | 24 | Sessions cap at 60 minutes, and planning adds 2 minutes per article for cards and quiz. | Concept doc (pace is 5 to 60; finish-date math adds 2 minutes). |
 
+## Review, tabs and Book
+
+| # | Decision | Why |
+| --- | --- | --- |
+| 25 | Missed questions are asked right after Begin, before the first term card, under the label "From last time". The session clock runs during them. | Decision 9. They never block the reading. |
+| 26 | Questions missed at the same moment come back in id order. | Needs some fixed order. |
+| 27 | The Book carries the whole Treatise on Happiness (5 questions, 40 articles), not just the two articles with lessons, and not the whole Summa. | Open question 4. The treatise parses cleanly today; the rest needs the full cross-check first. |
+| 28 | In the source, I-II Q2's sixth article is numbered "Art. 5". The parser trusts the word "SIXTH". | A typo in the Gutenberg file. |
+| 29 | In I-II.4.4 the reply to objection 1 is a bracketed restoration by the Gutenberg volunteer. It is shown as the reply, without the brackets. | Otherwise the article has no reply 1. Check against the printed edition in Milestone 2. |
+| 30 | The tab bar is custom-drawn and flat, as designed, not Apple's glass tab bar. Lessons, quizzes and the Book article page have no tab bar. | Build plan design flag; the visual direction asks for the filled-block style. |
+| 31 | The Map tab opens on Today's question screen. | Concept doc: Today is the first screen each day, with the Map one tap back. |
+| 32 | Search needs at least 2 characters, matches titles and text, shows up to 50 results, and reads citations such as "I-II q.1 a.2" or "i-ii 1 2". | Simple and predictable. |
+| 33 | Text size has five steps (16 to 24 points). "Aa" on the Book article page steps through them, and the same size is used in lessons. | One setting for all reading text. |
+| 34 | While a lesson covers the screen, what is underneath is hidden from VoiceOver. | Found by a UI test: covered controls were still reachable. |
+
 ## Known rough edges
 
 - On the minutes screen, the keyboard can still crowd the intention field on small phones.

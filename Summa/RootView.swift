@@ -8,7 +8,15 @@ struct RootView: View {
 
     var body: some View {
         ZStack {
-            TodayView()
+            Group {
+                switch model.tab {
+                case .map: TodayView()
+                case .book: BookTab()
+                case .mastery: MasteryPlaceholderView()
+                }
+            }
+            // The lesson covers this screen completely, so VoiceOver must not reach under it.
+            .accessibilityHidden(model.showingSession)
             if model.showingSession {
                 SessionFlowView()
                     .transition(.move(edge: .bottom))
@@ -37,12 +45,34 @@ struct RootView: View {
 struct SessionFlowView: View {
     @Environment(AppModel.self) private var model
 
+    @ViewBuilder
+    private func lessonQuestion(articleID: String, index: Int, chosen: Int?) -> some View {
+        let questions = model.content.quiz(forArticle: articleID)
+        if questions.indices.contains(index) {
+            QuizView(question: questions[index], index: index, count: questions.count, chosen: chosen)
+        }
+    }
+
+    @ViewBuilder
+    private func reviewQuestion(index: Int, chosen: Int?) -> some View {
+        let ids = model.engine.reviewQuestionIDs
+        if ids.indices.contains(index), let question = model.content.quizQuestion(ids[index]) {
+            QuizView(question: question, index: index, count: ids.count, chosen: chosen, isReview: true)
+        }
+    }
+
     var body: some View {
         @Bindable var model = model
         Group {
             switch model.step {
             case .setup:
                 SetupView()
+            case let .review(index):
+                reviewQuestion(index: index, chosen: nil)
+                    .id("review-\(index)")
+            case let .reviewFeedback(index, chosen):
+                reviewQuestion(index: index, chosen: chosen)
+                    .id("review-feedback-\(index)")
             case let .terms(articleID, index):
                 TermCardsView(articleID: articleID, index: index)
             case let .objections(articleID):
@@ -55,10 +85,10 @@ struct SessionFlowView: View {
                 ReadingView(articleID: articleID, part: .replies)
                     .id("replies-\(articleID)")
             case let .quiz(articleID, index):
-                QuizView(articleID: articleID, index: index, chosen: nil)
+                lessonQuestion(articleID: articleID, index: index, chosen: nil)
                     .id("quiz-\(articleID)-\(index)")
             case let .feedback(articleID, index, chosen):
-                QuizView(articleID: articleID, index: index, chosen: chosen)
+                lessonQuestion(articleID: articleID, index: index, chosen: chosen)
                     .id("feedback-\(articleID)-\(index)")
             case let .handoff(nextArticleID):
                 HandoffView(nextArticleID: nextArticleID)
@@ -75,12 +105,25 @@ struct SessionFlowView: View {
                 .presentationDetents([.medium])
                 .presentationBackground(Theme.eggshell)
         }
-        .environment(\.openURL, OpenURLAction { url in
-            guard url.scheme == LessonText.termScheme, let id = url.host() else {
-                return .systemAction
-            }
-            model.openTerm = model.content.bundle.terms.first { $0.id == id }
-            return .handled
-        })
+        .opensTermCards(model: model)
+    }
+}
+
+/// Stands in for the Mastery tab until the skill tree is built.
+struct MasteryPlaceholderView: View {
+    var body: some View {
+        VStack(spacing: 0) {
+            TilePattern(color: Theme.green, tile: 22).frame(height: 22).clipped()
+            Spacer()
+            Text("Mastery").font(Theme.display(34))
+            Text("The skill tree is not built yet.")
+                .font(Theme.serif(17))
+                .foregroundStyle(Theme.quiet)
+                .padding(.top, 8)
+            Spacer()
+            SummaTabBar()
+        }
+        .foregroundStyle(Theme.text)
+        .background(Theme.eggshell.ignoresSafeArea())
     }
 }

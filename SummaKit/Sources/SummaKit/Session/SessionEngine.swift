@@ -4,6 +4,10 @@ import Foundation
 public enum SessionStep: Codable, Hashable, Sendable {
     /// Choosing minutes and writing an intention. The clock has not started.
     case setup
+    /// A question missed last time, asked before the first article.
+    case review(index: Int)
+    /// Feedback for a review question.
+    case reviewFeedback(index: Int, chosen: Int)
     case terms(articleID: String, index: Int)
     case objections(articleID: String)
     case answer(articleID: String)
@@ -20,6 +24,8 @@ public enum SessionStep: Codable, Hashable, Sendable {
 /// Things the engine reports so the app can save them.
 public enum SessionEvent: Hashable, Sendable {
     case answered(questionID: String, version: Int, chosenIndex: Int, isCorrect: Bool)
+    /// A missed question from an earlier session was answered again.
+    case reviewAnswered(questionID: String, version: Int, chosenIndex: Int, isCorrect: Bool)
     case articleFinished(articleID: String, secondsSpent: Double)
     case sessionDone(unlockEarned: Bool)
 }
@@ -51,6 +57,8 @@ public struct SessionEngine: Codable, Hashable, Sendable {
     public private(set) var finishedArticleIDs: [String] = []
     /// True when the session ended because the section has no lesson left.
     public private(set) var sectionFinished: Bool = false
+    /// Missed questions asked at the start of this session, in order.
+    public private(set) var reviewQuestionIDs: [String] = []
     private var articleStartedAt: Double = 0
 
     public init(section: String) {
@@ -122,16 +130,23 @@ public struct SessionEngine: Codable, Hashable, Sendable {
         minutes: Int,
         intention: String,
         content: ContentStore,
-        finishedBefore: Set<String>
+        finishedBefore: Set<String>,
+        reviewQuestionIDs: [String] = []
     ) {
         guard step == .setup, Self.canStart(minutes: minutes, intention: intention) else { return }
         minutesSet = Self.clampMinutes(minutes)
         self.intention = intention
-        if let first = content.nextArticle(section: section, finished: finishedBefore) {
-            begin(first.id, content: content)
-        } else {
+        guard content.nextArticle(section: section, finished: finishedBefore) != nil else {
             sectionFinished = true
             step = .done
+            return
+        }
+        // Review never blocks the day's reading: questions that no longer exist are dropped.
+        self.reviewQuestionIDs = reviewQuestionIDs.filter { content.quizQuestion($0) != nil }
+        if self.reviewQuestionIDs.isEmpty {
+            beginFirstArticle(content: content, finishedBefore: finishedBefore)
+        } else {
+            step = .review(index: 0)
         }
     }
 
@@ -145,7 +160,14 @@ public struct SessionEngine: Codable, Hashable, Sendable {
     /// question (use `answer`), or when done.
     public mutating func advance(content: ContentStore, finishedBefore: Set<String>) -> [SessionEvent] {
         switch step {
-        case .setup, .quiz, .done:
+        case .setup, .quiz, .review, .done:
+            return []
+        case let .reviewFeedback(index, _):
+            if index + 1 < reviewQuestionIDs.count {
+                step = .review(index: index + 1)
+            } else {
+                beginFirstArticle(content: content, finishedBefore: finishedBefore)
+            }
             return []
         case let .terms(articleID, index):
             let count = content.keyTerms(forArticle: articleID).count
@@ -180,6 +202,21 @@ public struct SessionEngine: Codable, Hashable, Sendable {
     /// Answer the current quiz question. Does nothing outside a quiz question
     /// or for an option that does not exist.
     public mutating func answer(_ chosenIndex: Int, content: ContentStore) -> [SessionEvent] {
+        if case let .review(index) = step {
+            guard reviewQuestionIDs.indices.contains(index),
+                  let question = content.quizQuestion(reviewQuestionIDs[index]),
+                  question.options.indices.contains(chosenIndex)
+            else { return [] }
+            step = .reviewFeedback(index: index, chosen: chosenIndex)
+            return [
+                .reviewAnswered(
+                    questionID: question.id,
+                    version: question.version,
+                    chosenIndex: chosenIndex,
+                    isCorrect: chosenIndex == question.correctIndex
+                ),
+            ]
+        }
         guard case let .quiz(articleID, index) = step else { return [] }
         let questions = content.quiz(forArticle: articleID)
         guard questions.indices.contains(index),
@@ -198,6 +235,15 @@ public struct SessionEngine: Codable, Hashable, Sendable {
     }
 
     // MARK: Helpers
+
+    private mutating func beginFirstArticle(content: ContentStore, finishedBefore: Set<String>) {
+        if let first = content.nextArticle(section: section, finished: finishedBefore) {
+            begin(first.id, content: content)
+        } else {
+            sectionFinished = true
+            step = .done
+        }
+    }
 
     private mutating func begin(_ articleID: String, content: ContentStore) {
         articleStartedAt = activeSeconds

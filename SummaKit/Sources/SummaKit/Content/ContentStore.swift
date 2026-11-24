@@ -120,6 +120,20 @@ public struct ContentStore: Sendable {
         articlesByID[id]
     }
 
+    public func question(_ id: String) -> Question? {
+        bundle.questions.first { $0.id == id }
+    }
+
+    /// Questions of a part in order.
+    public func questions(inPart partID: String) -> [Question] {
+        bundle.questions.filter { $0.partID == partID }.sorted { $0.number < $1.number }
+    }
+
+    /// Articles of a question in order.
+    public func articles(inQuestion questionID: String) -> [Article] {
+        bundle.articles.filter { $0.questionID == questionID }.sorted { $0.number < $1.number }
+    }
+
     /// Passages of an article in reading order.
     public func passages(forArticle id: String) -> [Passage] {
         passagesByArticle[id] ?? []
@@ -133,6 +147,11 @@ public struct ContentStore: Sendable {
     /// The article's live questions, ordered says, means, argues.
     public func quiz(forArticle id: String) -> [QuizQuestion] {
         quizByArticle[id] ?? []
+    }
+
+    /// A live quiz question by id. Retired questions are not returned.
+    public func quizQuestion(_ id: String) -> QuizQuestion? {
+        bundle.quizQuestions.first { $0.id == id && $0.status != .retired }
     }
 
     /// The real text a pointer refers to.

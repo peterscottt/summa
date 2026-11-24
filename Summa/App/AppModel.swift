@@ -25,6 +25,15 @@ final class AppModel {
     /// The term whose card is open over the reading text.
     var openTerm: Term?
 
+    /// Which of the three tabs is showing.
+    var tab: AppTab = .map
+    /// Where the reader is inside the Book tab.
+    var bookPath: [BookRoute] = []
+    /// Bookmarked question and article ids, newest first.
+    private(set) var bookmarks: [String] = []
+    /// Reading text size in points, from the saved text size step.
+    private(set) var readingSize: CGFloat = 18
+
     private let now: () -> Date
     private let clockSpeed: Double
     private var lastTick: Date?
@@ -107,11 +116,67 @@ final class AppModel {
         Set(content.bundle.articles.filter { $0.questionID == question.id && finished.contains($0.id) }.map(\.number))
     }
 
+    func status(of question: Question) -> ReadStatus {
+        let read = finishedNumbers(in: question).count
+        if read >= question.articleCount && question.articleCount > 0 { return .read }
+        if read > 0 { return .inProgress }
+        // The question holding today's lesson counts as in progress.
+        if !isDoneToday, currentArticle?.questionID == question.id, !finished.isEmpty || isMidSession {
+            return .inProgress
+        }
+        return .notRead
+    }
+
+    // MARK: Book
+
+    func toggleBookmark(_ id: String) {
+        do {
+            try store.toggleBookmark(id, at: now())
+            bookmarks = try store.bookmarkIDs()
+        } catch {
+            lastError = "\(error)"
+        }
+    }
+
+    private static let readingSizes: [CGFloat] = [16, 18, 20, 22, 24]
+
+    /// Steps the reading text to the next size, wrapping back to the smallest.
+    func cycleTextSize() {
+        do {
+            let settings = try store.settings()
+            settings.textSizeStep = settings.textSizeStep >= 3 ? -1 : settings.textSizeStep + 1
+            try store.save()
+            readingSize = Self.size(forStep: settings.textSizeStep)
+        } catch {
+            lastError = "\(error)"
+        }
+    }
+
+    func setTextSizeStep(_ step: Int) {
+        do {
+            let settings = try store.settings()
+            settings.textSizeStep = min(3, max(-1, step))
+            try store.save()
+            readingSize = Self.size(forStep: settings.textSizeStep)
+        } catch {
+            lastError = "\(error)"
+        }
+    }
+
+    private static func size(forStep step: Int) -> CGFloat {
+        readingSizes[min(readingSizes.count - 1, max(0, step + 1))]
+    }
+
     // MARK: Actions
 
     func begin(minutes: Int, intention: String) {
+        // Questions missed in earlier sessions come back first.
+        let review = (try? ReviewQueue.pending(answers: store.answerSummaries())) ?? []
         change { engine in
-            engine.start(minutes: minutes, intention: intention, content: content, finishedBefore: finished)
+            engine.start(
+                minutes: minutes, intention: intention, content: content,
+                finishedBefore: finished, reviewQuestionIDs: review
+            )
             return []
         }
     }
@@ -185,6 +250,11 @@ final class AppModel {
                         questionID: questionID, version: version, chosenIndex: chosenIndex,
                         isCorrect: isCorrect, isReview: false, at: now()
                     )
+                case let .reviewAnswered(questionID, version, chosenIndex, isCorrect):
+                    try store.recordAnswer(
+                        questionID: questionID, version: version, chosenIndex: chosenIndex,
+                        isCorrect: isCorrect, isReview: true, at: now()
+                    )
                 case let .articleFinished(articleID, secondsSpent):
                     try store.recordCompletion(
                         articleID: articleID, day: day, finishedAt: now(), secondsSpent: secondsSpent
@@ -227,6 +297,8 @@ final class AppModel {
         engine = SessionEngine(section: Self.section)
         do {
             finished = try store.finishedArticleIDs()
+            bookmarks = try store.bookmarkIDs()
+            readingSize = Self.size(forStep: try store.settings().textSizeStep)
             if let record = try store.existingSession(for: today), let data = record.engineState {
                 engine = try JSONDecoder().decode(SessionEngine.self, from: data)
             }
@@ -249,7 +321,7 @@ extension SessionStep {
     /// The article this step belongs to, if any.
     var articleID: String? {
         switch self {
-        case .setup, .done:
+        case .setup, .review, .reviewFeedback, .done:
             nil
         case let .terms(articleID, _), let .objections(articleID), let .answer(articleID),
              let .replies(articleID), let .quiz(articleID, _), let .feedback(articleID, _, _):

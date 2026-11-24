@@ -16,7 +16,8 @@ struct TodayView: View {
             )
             let frameWidth = ((full.width - 32) / tile).rounded(.down) * tile
             let top = proxy.safeAreaInsets.top + 4
-            let frameHeight = ((full.height - top - max(proxy.safeAreaInsets.bottom, 16)) / tile).rounded(.down) * tile
+            let barHeight = 60 + proxy.safeAreaInsets.bottom
+            let frameHeight = ((full.height - top - barHeight - 10) / tile).rounded(.down) * tile
             let left = (full.width - frameWidth) / 2
             ZStack(alignment: .topLeading) {
                 Theme.green
@@ -31,6 +32,9 @@ struct TodayView: View {
                     .padding(.bottom, 30)
                     .frame(width: frameWidth, height: frameHeight)
                     .offset(x: left, y: top)
+                SummaTabBar(dark: true)
+                    .frame(width: full.width, height: 60)
+                    .offset(y: full.height - barHeight)
             }
             .frame(width: full.width, height: full.height, alignment: .topLeading)
             .ignoresSafeArea()

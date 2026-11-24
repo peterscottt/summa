@@ -17,8 +17,9 @@ enum LessonText {
         leadIn: String? = nil,
         occurrences: [TermOccurrence] = [],
         raisedInitial: Bool = false,
-        font: Font = Theme.readingFont
+        size: CGFloat = 18
     ) -> [AttributedString] {
+        let font = Theme.serif(size)
         var result: [AttributedString] = []
         // Pointer offsets count Unicode scalars in the paragraphs joined by "\n".
         var paragraphStart = 0
@@ -33,11 +34,13 @@ enum LessonText {
             var text = AttributedString()
             if index == 0, let leadIn {
                 var lead = AttributedString(leadIn + " ")
-                lead.font = Theme.serif(18, weight: .semibold)
+                lead.font = Theme.serif(size, weight: .semibold)
                 lead.foregroundColor = Theme.green
                 text.append(lead)
             }
-            text.append(styled(scalars, terms: local, raisedInitial: raisedInitial && index == 0, font: font))
+            text.append(styled(
+                scalars, terms: local, raisedInitial: raisedInitial && index == 0, font: font, initialSize: size * 2.45
+            ))
             result.append(text)
             paragraphStart += scalars.count + 1
         }
@@ -46,14 +49,15 @@ enum LessonText {
 
     /// Plain quoted text with source italics applied and underscores removed.
     static func quote(_ raw: String) -> AttributedString {
-        styled(Array(raw.unicodeScalars), terms: [], raisedInitial: false, font: nil)
+        styled(Array(raw.unicodeScalars), terms: [], raisedInitial: false, font: nil, initialSize: 44)
     }
 
     private static func styled(
         _ scalars: [Unicode.Scalar],
         terms: [(range: Range<Int>, termID: String)],
         raisedInitial: Bool,
-        font: Font?
+        font: Font?,
+        initialSize: CGFloat
     ) -> AttributedString {
         var output = AttributedString()
         var run = String.UnicodeScalarView()
@@ -87,7 +91,7 @@ enum LessonText {
                 // A raised first letter that sits on the first line. SwiftUI text
                 // cannot wrap lines around a true drop cap.
                 var initial = AttributedString(String(scalar))
-                initial.font = Theme.display(44)
+                initial.font = Theme.display(initialSize)
                 initial.foregroundColor = Theme.green
                 output.append(initial)
                 isFirstLetter = false

@@ -5,63 +5,64 @@ import SwiftUI
 /// After, it shows right or wrong, the source line and one sentence of why.
 struct QuizView: View {
     @Environment(AppModel.self) private var model
-    let articleID: String
+    let question: QuizQuestion
+    /// Zero-based position among the questions being asked, and how many there are.
     let index: Int
+    let count: Int
     /// The option the reader checked, once they have.
     let chosen: Int?
+    /// True for a question missed in an earlier session, asked again before reading.
+    var isReview = false
 
     @State private var selected: Int?
 
     var body: some View {
-        let questions = model.content.quiz(forArticle: articleID)
         VStack(spacing: 0) {
             LessonHeader(minutesLeft: model.engine.minutesLeft, onClose: model.closeSession) { EmptyView() }
-            if questions.indices.contains(index) {
-                let question = questions[index]
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 0) {
-                        if chosen == nil, let article = model.content.article(articleID) {
-                            LocationLine(parts: model.location(of: article))
-                                .padding(.bottom, 18)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    if chosen == nil, let article = model.content.article(question.articleID) {
+                        LocationLine(parts: model.location(of: article))
+                            .padding(.bottom, 18)
+                    }
+                    SectionLabel(title: isReview ? "From last time" : "Quiz", trailing: "\(index + 1) of \(count)")
+                        .accessibilityIdentifier("quizLabel")
+                    Text(question.prompt)
+                        .font(Theme.display(chosen == nil ? 30 : 26))
+                        .lineSpacing(2)
+                        .padding(.top, 20)
+                        .accessibilityAddTraits(.isHeader)
+                    if let chosen {
+                        feedback(question, chosen: chosen)
+                    } else {
+                        choices(question)
+                    }
+                }
+                .padding(.horizontal, Theme.pagePadding)
+                .padding(.top, 8)
+                .padding(.bottom, 24)
+            }
+            PinnedBottom(
+                progress: (Double(index) + (chosen == nil ? 0.1 : 1)) / Double(max(1, count)),
+                progressLabel: isReview ? "Review progress" : "Quiz progress"
+            ) {
+                Group {
+                    if chosen == nil {
+                        Button("Check") {
+                            if let selected { model.answer(selected) }
                         }
-                        SectionLabel(title: "Quiz", trailing: "\(index + 1) of \(questions.count)")
-                        Text(question.prompt)
-                            .font(Theme.display(chosen == nil ? 30 : 26))
-                            .lineSpacing(2)
-                            .padding(.top, 20)
-                            .accessibilityAddTraits(.isHeader)
-                        if let chosen {
-                            feedback(question, chosen: chosen)
-                        } else {
-                            choices(question)
+                        .disabled(selected == nil)
+                    } else {
+                        Button {
+                            model.advance()
+                        } label: {
+                            ArrowLabel(title: index + 1 < count ? "Next" : (isReview ? "Start reading" : "Finish"))
                         }
                     }
-                    .padding(.horizontal, Theme.pagePadding)
-                    .padding(.top, 8)
-                    .padding(.bottom, 24)
                 }
-                PinnedBottom(
-                    progress: (Double(index) + (chosen == nil ? 0.1 : 1)) / Double(max(1, questions.count)),
-                    progressLabel: "Quiz progress"
-                ) {
-                    Group {
-                        if chosen == nil {
-                            Button("Check") {
-                                if let selected { model.answer(selected) }
-                            }
-                            .disabled(selected == nil)
-                        } else {
-                            Button {
-                                model.advance()
-                            } label: {
-                                ArrowLabel(title: index + 1 < questions.count ? "Next" : "Finish")
-                            }
-                        }
-                    }
-                    .buttonStyle(MainButtonStyle())
-                    .accessibilityIdentifier("primaryButton")
-                    .padding(.top, 18)
-                }
+                .buttonStyle(MainButtonStyle())
+                .accessibilityIdentifier("primaryButton")
+                .padding(.top, 18)
             }
         }
         .foregroundStyle(Theme.text)

@@ -18,6 +18,12 @@ The script checks itself and writes nothing if a check fails:
 - Where Aquinas gives no separate reply to an objection (I-II.1.8 answers all three inside the answer), the script prints a NOTE and records it in the output. That is the text, not a parsing fault.
 - A labelled passage starts a new paragraph even when the raw file has no blank line before it (I-II.1.2, Reply Obj. 3).
 
+The whole Treatise on Happiness (Questions 1 to 5, 40 articles) parses with all checks passing. What the script had to cope with:
+
+- I-II.2: the sixth article's heading is numbered "Art. 5" in the source. The script trusts the word ("SIXTH") and prints a NOTE.
+- I-II.4.4: the reply to objection 1 is a bracketed restoration by the Gutenberg volunteer, "[Reply Obj. 1: ...]". It is kept as the reply, without the brackets.
+- I-II.1.8, 3.2 (objections 5 and 6) and 5.8 (objection 1): Aquinas answers these inside the answer and gives no separate reply.
+
 ## Known gaps (to settle in Milestone 2)
 
 - Passage labels ("Objection 1:", "I answer that,") are stripped from the stored text. Inline italics are still marked with underscores, as in the raw file.
