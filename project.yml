@@ -18,6 +18,8 @@ targets:
     platform: iOS
     sources:
       - path: Summa
+      - path: Content/content.json
+        buildPhase: resources
     dependencies:
       - package: SummaKit
         product: SummaKit
@@ -28,6 +30,11 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         ITSAppUsesNonExemptEncryption: false
+        UIUserInterfaceStyle: Light
+        UIAppFonts:
+          - Gloock-Regular.ttf
+          - SourceSerif4-Variable.ttf
+          - SourceSerif4-Italic-Variable.ttf
     settings:
       base:
         # Placeholder bundle ID until Peter picks the real one (SUM-02).
