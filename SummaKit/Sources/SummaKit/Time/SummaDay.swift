@@ -1,0 +1,50 @@
+import Foundation
+
+/// A Summa day. It rolls over at 3 AM local time, not midnight, so a session
+/// read at 1 AM still belongs to the evening it started in.
+///
+/// A day is worked out once, in the reader's time zone at that moment, and then
+/// stored as its `key`. Changing time zone later never rewrites a stored day.
+public struct SummaDay: Hashable, Codable, Sendable, Comparable, CustomStringConvertible {
+    public static let rolloverHour = 3
+
+    public let year: Int
+    public let month: Int
+    public let day: Int
+
+    public init(year: Int, month: Int, day: Int) {
+        self.year = year
+        self.month = month
+        self.day = day
+    }
+
+    public init(containing date: Date, calendar: Calendar = .current) {
+        let hour = calendar.component(.hour, from: date)
+        let anchor = hour < Self.rolloverHour
+            ? (calendar.date(byAdding: .day, value: -1, to: date) ?? date)
+            : date
+        let parts = calendar.dateComponents([.year, .month, .day], from: anchor)
+        self.init(year: parts.year ?? 0, month: parts.month ?? 0, day: parts.day ?? 0)
+    }
+
+    /// Stable storage key, for example "2026-11-24".
+    public var key: String {
+        String(format: "%04d-%02d-%02d", year, month, day)
+    }
+
+    public var description: String { key }
+
+    public static func < (lhs: SummaDay, rhs: SummaDay) -> Bool {
+        (lhs.year, lhs.month, lhs.day) < (rhs.year, rhs.month, rhs.day)
+    }
+
+    /// The moment this day ends and the next begins: 3 AM on the following calendar day.
+    public func end(calendar: Calendar = .current) -> Date? {
+        var parts = DateComponents()
+        parts.year = year
+        parts.month = month
+        parts.day = day + 1
+        parts.hour = Self.rolloverHour
+        return calendar.date(from: parts)
+    }
+}
