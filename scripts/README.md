@@ -1,0 +1,26 @@
+# Text pipeline scripts
+
+## Source
+
+Part I-II comes from Project Gutenberg eBook #17897 (English Dominican Province translation), saved as `scripts/raw/pg17897.txt`. The raw folder is not committed and the file is never edited by hand.
+
+- Fetched 2026-11-24 from Gutenberg's mirror, because gutenberg.org was down for maintenance: `https://gutenberg.pglaf.org/1/7/8/9/17897/17897.txt`
+- sha256: `0f4dd4447dc604fe18f5d4b308b4c2458103263dc7fa3f07b6b05c744d2c4f76`
+
+## Parse one question
+
+    python3 scripts/parse_summa.py scripts/raw/pg17897.txt --part I-II --question 1 --out scripts/out/I-II.1.json
+
+The script checks itself and writes nothing if a check fails:
+
+- The article count in the question's "(In N Articles)" line, the number of points of inquiry, and the number of articles found all agree.
+- Every article has one answer, one "on the contrary", and objections numbered 1..n. Replies must be in order and each must answer a real objection.
+- Where Aquinas gives no separate reply to an objection (I-II.1.8 answers all three inside the answer), the script prints a NOTE and records it in the output. That is the text, not a parsing fault.
+- A labelled passage starts a new paragraph even when the raw file has no blank line before it (I-II.1.2, Reply Obj. 3).
+
+## Known gaps (to settle in Milestone 2)
+
+- Passage labels ("Objection 1:", "I answer that,") are stripped from the stored text. Inline italics are still marked with underscores, as in the raw file.
+- Square-bracket editor's corrections from the Gutenberg volunteer are kept as they are.
+- Some articles elsewhere in the Summa lack an "on the contrary" or combine replies ("Reply Obj. 1 and 2"). The checks will flag those; the parser does not handle them yet.
+- No cross-check against the CCEL copy yet.
