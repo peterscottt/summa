@@ -2,9 +2,36 @@ import SwiftUI
 
 @main
 struct SummaApp: App {
+    @State private var model: AppModel?
+    @State private var failure: String?
+
+    init() {
+        do {
+            _model = State(initialValue: try AppModel.live())
+        } catch {
+            _failure = State(initialValue: "\(error)")
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
-            RootView()
+            if let model {
+                RootView()
+                    .environment(model)
+            } else {
+                // Only reachable if the bundled content or the data store is broken.
+                VStack(spacing: 12) {
+                    Text("Summa could not start")
+                        .font(Theme.display(28))
+                    Text(failure ?? "Unknown error")
+                        .font(Theme.serif(15))
+                        .multilineTextAlignment(.center)
+                }
+                .foregroundStyle(Theme.text)
+                .padding(Theme.pagePadding)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Theme.eggshell)
+            }
         }
     }
 }

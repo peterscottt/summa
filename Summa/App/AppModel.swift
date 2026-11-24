@@ -1,0 +1,257 @@
+import Foundation
+import Observation
+import SummaKit
+
+/// Glue between the session engine, the bundled content and the saved data.
+/// Every change to the engine goes through here so it is saved straight away.
+@MainActor
+@Observable
+final class AppModel {
+    static let section = "happiness"
+
+    let content: ContentStore
+    let store: UserStore
+
+    private(set) var engine: SessionEngine
+    /// The Summa day the current engine belongs to.
+    private(set) var day: SummaDay
+    /// Every article finished as a lesson, on any day.
+    private(set) var finished: Set<String> = []
+    private(set) var streak = Streak.evaluate(doneDays: [], today: SummaDay(year: 2000, month: 1, day: 1))
+    private(set) var lastError: String?
+
+    /// True while the lesson flow covers the Today screen. The clock only runs then.
+    var showingSession = false
+    /// The term whose card is open over the reading text.
+    var openTerm: Term?
+
+    private let now: () -> Date
+    private let clockSpeed: Double
+    private var lastTick: Date?
+    private var isInFront = false
+    private var unsavedSeconds = 0.0
+
+    init(content: ContentStore, store: UserStore, now: @escaping () -> Date = Date.init, clockSpeed: Double = 1) {
+        self.content = content
+        self.store = store
+        self.now = now
+        self.clockSpeed = clockSpeed
+        let today = SummaDay(containing: now())
+        day = today
+        engine = SessionEngine(section: Self.section)
+        load(today)
+    }
+
+    /// The app as it really runs: bundled content, saved data on disk.
+    ///
+    /// Launch arguments for testing:
+    /// - `-summaNow 2026-11-25T02:59:00` pretends it is that local time.
+    /// - `-clockSpeed 60` makes the session clock run faster.
+    /// - `-inMemoryStore YES` keeps nothing between launches.
+    static func live() throws -> AppModel {
+        guard let url = Bundle.main.url(forResource: "content", withExtension: "json") else {
+            throw CocoaError(.fileNoSuchFile)
+        }
+        let defaults = UserDefaults.standard
+        let store = try UserStore(inMemory: defaults.bool(forKey: "inMemoryStore"))
+        var now: () -> Date = Date.init
+        if let text = defaults.string(forKey: "summaNow") {
+            let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: "en_US_POSIX")
+            formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+            if let fixed = formatter.date(from: text) {
+                now = { fixed }
+            }
+        }
+        let speed = defaults.double(forKey: "clockSpeed")
+        return AppModel(
+            content: try ContentStore.load(url: url),
+            store: store,
+            now: now,
+            clockSpeed: speed > 0 ? speed : 1
+        )
+    }
+
+    // MARK: What the screens read
+
+    var step: SessionStep { engine.step }
+
+    /// A session was started today and is not finished.
+    var isMidSession: Bool { engine.step != .setup && engine.step != .done }
+
+    var isDoneToday: Bool { engine.step == .done }
+
+    /// The article the reader is in, or would start next.
+    var currentArticle: Article? {
+        if let id = engine.step.articleID, let article = content.article(id) {
+            return article
+        }
+        return content.nextArticle(section: Self.section, finished: finished)
+    }
+
+    func question(of article: Article) -> Question? {
+        content.bundle.questions.first { $0.id == article.questionID }
+    }
+
+    func location(of article: Article) -> [String] {
+        guard let question = question(of: article) else { return [] }
+        return ["Part \(question.partID)", "Question \(question.number)", "Article \(article.number)"]
+    }
+
+    /// Article numbers in a question that are finished as lessons.
+    func finishedNumbers(in question: Question) -> Set<Int> {
+        Set(content.bundle.articles.filter { $0.questionID == question.id && finished.contains($0.id) }.map(\.number))
+    }
+
+    // MARK: Actions
+
+    func begin(minutes: Int, intention: String) {
+        change { engine in
+            engine.start(minutes: minutes, intention: intention, content: content, finishedBefore: finished)
+            return []
+        }
+    }
+
+    func advance() {
+        change { engine in
+            engine.advance(content: content, finishedBefore: finished)
+        }
+    }
+
+    func answer(_ index: Int) {
+        change { engine in
+            engine.answer(index, content: content)
+        }
+    }
+
+    /// Called about once a second while the app is in front.
+    func tick() {
+        guard isInFront, showingSession, engine.isClockRunning else {
+            lastTick = nil
+            return
+        }
+        let moment = Date()
+        if let lastTick {
+            // A long gap means the app was asleep. That time does not count.
+            let elapsed = min(moment.timeIntervalSince(lastTick), 5) * clockSpeed
+            engine.tick(elapsed)
+            unsavedSeconds += elapsed
+            if unsavedSeconds >= 10 {
+                persist()
+            }
+        }
+        lastTick = moment
+    }
+
+    /// The app left the foreground, or the reader closed the lesson.
+    func pause() {
+        isInFront = false
+        lastTick = nil
+        persist()
+    }
+
+    /// The app came back to the foreground. Starts a new day if 3 AM has passed
+    /// and no session is in progress. A session in progress keeps its own day.
+    func resume() {
+        isInFront = true
+        let today = SummaDay(containing: now())
+        if today != day && !isMidSession {
+            showingSession = false
+            load(today)
+        }
+    }
+
+    func closeSession() {
+        showingSession = false
+        lastTick = nil
+        persist()
+    }
+
+    // MARK: Saving
+
+    private func change(_ body: (inout SessionEngine) -> [SessionEvent]) {
+        var copy = engine
+        let events = body(&copy)
+        engine = copy
+        do {
+            for event in events {
+                switch event {
+                case let .answered(questionID, version, chosenIndex, isCorrect):
+                    try store.recordAnswer(
+                        questionID: questionID, version: version, chosenIndex: chosenIndex,
+                        isCorrect: isCorrect, isReview: false, at: now()
+                    )
+                case let .articleFinished(articleID, secondsSpent):
+                    try store.recordCompletion(
+                        articleID: articleID, day: day, finishedAt: now(), secondsSpent: secondsSpent
+                    )
+                    finished.insert(articleID)
+                case .sessionDone:
+                    break
+                }
+            }
+        } catch {
+            lastError = "\(error)"
+        }
+        persist()
+        if engine.step == .done {
+            refreshStreak()
+        }
+    }
+
+    private func persist() {
+        unsavedSeconds = 0
+        guard engine.step != .setup else { return }
+        do {
+            let record = try store.session(for: day)
+            record.minutesSet = engine.minutesSet
+            record.intention = engine.intention
+            record.activeSeconds = engine.activeSeconds
+            record.isDone = engine.step == .done
+            if record.startedAt == nil {
+                record.startedAt = now()
+            }
+            record.engineState = try JSONEncoder().encode(engine)
+            try store.save()
+        } catch {
+            lastError = "\(error)"
+        }
+    }
+
+    private func load(_ today: SummaDay) {
+        day = today
+        engine = SessionEngine(section: Self.section)
+        do {
+            finished = try store.finishedArticleIDs()
+            if let record = try store.existingSession(for: today), let data = record.engineState {
+                engine = try JSONDecoder().decode(SessionEngine.self, from: data)
+            }
+        } catch {
+            lastError = "\(error)"
+        }
+        refreshStreak()
+    }
+
+    private func refreshStreak() {
+        do {
+            streak = Streak.evaluate(doneDays: try store.doneDays(), today: day)
+        } catch {
+            lastError = "\(error)"
+        }
+    }
+}
+
+extension SessionStep {
+    /// The article this step belongs to, if any.
+    var articleID: String? {
+        switch self {
+        case .setup, .done:
+            nil
+        case let .terms(articleID, _), let .objections(articleID), let .answer(articleID),
+             let .replies(articleID), let .quiz(articleID, _), let .feedback(articleID, _, _):
+            articleID
+        case let .handoff(nextArticleID):
+            nextArticleID
+        }
+    }
+}
