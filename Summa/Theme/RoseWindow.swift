@@ -10,6 +10,7 @@ struct RoseWindow: View {
     let today: Int?
     var ink: Color = Theme.eggshell
     var ground: Color = Theme.green
+    var showsNumerals = true
 
     var body: some View {
         Canvas { context, size in
@@ -62,10 +63,12 @@ struct RoseWindow: View {
                     context.stroke(circle(radius - gap * 0.8, at: point), with: .color(ink), lineWidth: 1.4)
                 }
 
-                let numeral = Text(Roman.numeral(number))
-                    .font(Theme.display(max(12, radius * 0.7)))
-                    .foregroundStyle(isRead ? ground : ink)
-                context.draw(numeral, at: CGPoint(x: point.x, y: point.y + radius * 0.04))
+                if showsNumerals {
+                    let numeral = Text(Roman.numeral(number))
+                        .font(Theme.display(max(12, radius * 0.7)))
+                        .foregroundStyle(isRead ? ground : ink)
+                    context.draw(numeral, at: CGPoint(x: point.x, y: point.y + radius * 0.04))
+                }
             }
 
             context.fill(circle(19), with: .color(ground))

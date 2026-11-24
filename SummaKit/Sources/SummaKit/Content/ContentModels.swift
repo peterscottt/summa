@@ -73,6 +73,16 @@ public struct Term: Codable, Hashable, Sendable, Identifiable {
     public var conceptID: String?
 }
 
+/// A node on the Mastery skill tree. A concept is a key term placed in a branch.
+public struct Concept: Codable, Hashable, Sendable, Identifiable {
+    /// The same id as the term it stands for.
+    public var id: String
+    /// The area of the tree it belongs to, for example "Action".
+    public var branch: String
+    /// Concepts this one builds on.
+    public var parentIDs: [String]
+}
+
 public struct TermOccurrence: Codable, Hashable, Sendable {
     public var termID: String
     public var pointer: TextPointer
@@ -141,4 +151,5 @@ public struct ContentBundle: Codable, Hashable, Sendable {
     public var articleKeyTerms: [ArticleKeyTerms]
     public var quizQuestions: [QuizQuestion]
     public var readingOrder: [ReadingOrderEntry]
+    public var concepts: [Concept] = []
 }

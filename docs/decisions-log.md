@@ -63,6 +63,26 @@ Choices Claude made while building unattended, starting 2026-11-24. Each one is 
 | 33 | Text size has five steps (16 to 24 points). "Aa" on the Book article page steps through them, and the same size is used in lessons. | One setting for all reading text. |
 | 34 | While a lesson covers the screen, what is underneath is hidden from VoiceOver. | Found by a UI test: covered controls were still reachable. |
 
+## Signup, settings, Map and Mastery
+
+| # | Decision | Why |
+| --- | --- | --- |
+| 35 | Signup is two screens: welcome, then pace. There is no path choice and no app lock step. | Tour and path are deferred. The lock step would be a screen that does nothing until the lock is built. |
+| 36 | The welcome button says "Begin" in the app's own button style. | No sign-in in v1. |
+| 37 | The pace screen shows "Time to finish" for the treatise as "About N days": words left at 200 a minute plus 2 minutes an article, divided by the pace. | Open question 6. With one section a calendar date years away makes no sense, but the pace bar needs something to react to. |
+| 38 | The pace chosen at signup does not pre-fill the daily minutes. It only drives the time-to-finish estimate. | Concept doc: minutes start blank every day. |
+| 39 | Notification permission is asked when the reader turns the daily reminder on in Settings, not during signup. | Nothing needs it before then. Revisit when the shield's "Read now" notification is built. |
+| 40 | Settings has Reading (text size, minutes a day), Reminder (switch and time), App lock ("Not available yet"), and About. No Account, Plan or Path rows. | Build plan design flags. |
+| 41 | Settings opens from the person icon on the Map wall, as drawn. | Design. |
+| 42 | The Map shows the whole cathedral with 33 windows as drawn (7, 9, 9, 8). Only the Treatise on Happiness window is live: green while being read, gold when finished. Its place is the first window of Part I-II. | Open question 5. |
+| 43 | The Map's progress line reads "N% of this treatise read". | One section in v1. |
+| 44 | On the treatise screen, today's question opens the question screen. Any other question opens in the Book. | Lessons are served in order; reading ahead happens in the Book and does not count. |
+| 45 | Today has a small "Map" link at the top left that goes back to the treatise. | "The Map is one tap back." Not drawn. |
+| 46 | Mastery levels are provisional: Met after 1 finished lesson that has the concept as a key term, Learning after 2, Mastered after 5. Quiz results and reviews over time are not counted yet. | Open question 8. |
+| 47 | Every key term is a concept on the tree. The tree is laid out automatically as a fan from the links between concepts; positions are not hand-set. Links are drawn as straight lines. | Removes the hand-placement work the build plan flagged. |
+| 48 | The six draft concepts sit in one branch, "Action". Their links were sketched by Claude and need redrawing by someone who knows Aquinas. | Concept doc: sample links are made up. |
+| 49 | The concept page leads with the plain definition, then a line from the Summa that uses the term. A concept's uses open in the Book. | Term cards keep the drawn layout for now (Peter, 2026-11-24). |
+
 ## Known rough edges
 
 - On the minutes screen, the keyboard can still crowd the intention field on small phones.

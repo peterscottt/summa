@@ -9,8 +9,13 @@
       "english": "end",
       "definition": "What an action is for. The goal that moves someone to act.",
       "example": "You walk to the bakery for bread. The bread is the end of the walk.",
-      "quote": { "passage": "I-II.1.1.answer", "text": "But the object of the will is the end and the good." },
-      "match": ["end"]
+      "quote": {
+        "passage": "I-II.1.1.answer",
+        "text": "But the object of the will is the end and the good."
+      },
+      "match": [
+        "end"
+      ]
     },
     {
       "id": "human-action",
@@ -18,8 +23,14 @@
       "english": "human action",
       "definition": "An action a person does knowingly and willingly, as its master.",
       "example": "Deciding to apologize is a human action. Tapping your foot without noticing is not.",
-      "quote": { "passage": "I-II.1.1.answer", "text": "Therefore those actions are properly called human which proceed from a deliberate will." },
-      "match": ["human actions", "human action"]
+      "quote": {
+        "passage": "I-II.1.1.answer",
+        "text": "Therefore those actions are properly called human which proceed from a deliberate will."
+      },
+      "match": [
+        "human actions",
+        "human action"
+      ]
     },
     {
       "id": "will",
@@ -27,8 +38,13 @@
       "english": "will",
       "definition": "The power by which a person wants a good that reason shows them.",
       "example": "You see that rest would be good for you, and you want it. That wanting is the will at work.",
-      "quote": { "passage": "I-II.1.1.answer", "text": "Now man is master of his actions through his reason and will" },
-      "match": ["will"]
+      "quote": {
+        "passage": "I-II.1.1.answer",
+        "text": "Now man is master of his actions through his reason and will"
+      },
+      "match": [
+        "will"
+      ]
     },
     {
       "id": "final-cause",
@@ -36,8 +52,13 @@
       "english": "final cause",
       "definition": "The end, seen as a cause: the purpose that explains why an agent acts at all.",
       "example": "Asked why the builder is laying bricks, you answer: for a house. The house is the final cause.",
-      "quote": { "passage": "I-II.1.2.answer", "text": "Now the first of all causes is the final cause." },
-      "match": ["final cause"]
+      "quote": {
+        "passage": "I-II.1.2.answer",
+        "text": "Now the first of all causes is the final cause."
+      },
+      "match": [
+        "final cause"
+      ]
     },
     {
       "id": "rational-nature",
@@ -45,8 +66,13 @@
       "english": "rational nature",
       "definition": "A being with reason and will, which can therefore direct itself to an end.",
       "example": "A person chooses where to walk. An arrow goes where the archer sends it.",
-      "quote": { "passage": "I-II.1.2.answer", "text": "Therefore those things that are possessed of reason, move themselves to an end" },
-      "match": ["rational nature"]
+      "quote": {
+        "passage": "I-II.1.2.answer",
+        "text": "Therefore those things that are possessed of reason, move themselves to an end"
+      },
+      "match": [
+        "rational nature"
+      ]
     },
     {
       "id": "natural-appetite",
@@ -54,14 +80,66 @@
       "english": "natural appetite",
       "definition": "A thing's built-in leaning toward its own end, without knowing it as an end.",
       "example": "A plant grows toward the light. It does not know why.",
-      "quote": { "passage": "I-II.1.2.answer", "text": "it is caused by their natural inclination, which is called the \"natural appetite.\"" },
-      "match": ["natural appetite"]
+      "quote": {
+        "passage": "I-II.1.2.answer",
+        "text": "it is caused by their natural inclination, which is called the \"natural appetite.\""
+      },
+      "match": [
+        "natural appetite"
+      ]
+    }
+  ],
+  "conceptsNote": "DRAFT. The links between concepts were sketched by Claude for the Mastery tree. They need redrawing by someone who knows Aquinas well.",
+  "concepts": [
+    {
+      "id": "end",
+      "branch": "Action",
+      "parents": []
+    },
+    {
+      "id": "human-action",
+      "branch": "Action",
+      "parents": [
+        "end"
+      ]
+    },
+    {
+      "id": "will",
+      "branch": "Action",
+      "parents": [
+        "end"
+      ]
+    },
+    {
+      "id": "final-cause",
+      "branch": "Action",
+      "parents": [
+        "end"
+      ]
+    },
+    {
+      "id": "rational-nature",
+      "branch": "Action",
+      "parents": [
+        "will"
+      ]
+    },
+    {
+      "id": "natural-appetite",
+      "branch": "Action",
+      "parents": [
+        "final-cause"
+      ]
     }
   ],
   "articles": [
     {
       "id": "I-II.1.1",
-      "keyTerms": ["end", "human-action", "will"],
+      "keyTerms": [
+        "end",
+        "human-action",
+        "will"
+      ],
       "questions": [
         {
           "id": "I-II.1.1.says",
@@ -73,7 +151,10 @@
             "No human action is truly done for an end"
           ],
           "correct": 0,
-          "evidence": { "passage": "I-II.1.1.answer", "text": "Therefore all human actions must be for an end." },
+          "evidence": {
+            "passage": "I-II.1.1.answer",
+            "text": "Therefore all human actions must be for an end."
+          },
           "why": "Human actions come from the will, and what the will aims at is the end and the good."
         },
         {
@@ -86,7 +167,10 @@
             "Speaking up after weighing what you should say"
           ],
           "correct": 0,
-          "evidence": { "passage": "I-II.1.1.answer", "text": "And if any other actions are found in man, they can be called actions \"of a man,\" but not properly \"human\" actions, since they are not proper to man as man." },
+          "evidence": {
+            "passage": "I-II.1.1.answer",
+            "text": "And if any other actions are found in man, they can be called actions \"of a man,\" but not properly \"human\" actions, since they are not proper to man as man."
+          },
           "why": "An action is properly human only when it comes from a deliberate will, and an absent-minded movement does not."
         },
         {
@@ -99,14 +183,21 @@
             "The end is a result of acting and not really a cause"
           ],
           "correct": 0,
-          "evidence": { "passage": "I-II.1.1.reply1", "text": "Although the end be last in the order of execution, yet it is first in the order of the agent's intention." },
+          "evidence": {
+            "passage": "I-II.1.1.reply1",
+            "text": "Although the end be last in the order of execution, yet it is first in the order of the agent's intention."
+          },
           "why": "What you aim at moves you from the start, so it is a cause even though you reach it last."
         }
       ]
     },
     {
       "id": "I-II.1.2",
-      "keyTerms": ["final-cause", "rational-nature", "natural-appetite"],
+      "keyTerms": [
+        "final-cause",
+        "rational-nature",
+        "natural-appetite"
+      ],
       "questions": [
         {
           "id": "I-II.1.2.says",
@@ -118,7 +209,10 @@
             "Only those agents that are living and can sense"
           ],
           "correct": 0,
-          "evidence": { "passage": "I-II.1.2.answer", "text": "Every agent, of necessity, acts for an end." },
+          "evidence": {
+            "passage": "I-II.1.2.answer",
+            "text": "Every agent, of necessity, acts for an end."
+          },
           "why": "An agent not fixed on some particular effect would not do one thing rather than another, and that fixed effect is its end."
         },
         {
@@ -131,7 +225,10 @@
             "An animal's felt hunger for food and for drink"
           ],
           "correct": 0,
-          "evidence": { "passage": "I-II.1.2.answer", "text": "it is caused by their natural inclination, which is called the \"natural appetite.\"" },
+          "evidence": {
+            "passage": "I-II.1.2.answer",
+            "text": "it is caused by their natural inclination, which is called the \"natural appetite.\""
+          },
           "why": "In things without reason, natural inclination does the work that the will does in a rational being: it fixes them on a definite end."
         },
         {
@@ -144,7 +241,10 @@
             "Things without knowledge do not have any end at all"
           ],
           "correct": 0,
-          "evidence": { "passage": "I-II.1.2.reply1", "text": "when he is directed or led by another, for instance, when he acts at another's command, or when he is moved under another's compulsion, it is not necessary that he should know the end." },
+          "evidence": {
+            "passage": "I-II.1.2.reply1",
+            "text": "when he is directed or led by another, for instance, when he acts at another's command, or when he is moved under another's compulsion, it is not necessary that he should know the end."
+          },
           "why": "Knowing the end is needed to direct yourself to it, not to be directed to it, as an arrow is by the archer."
         }
       ]

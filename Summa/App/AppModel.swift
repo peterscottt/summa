@@ -27,6 +27,16 @@ final class AppModel {
 
     /// Which of the three tabs is showing.
     var tab: AppTab = .map
+    /// Where the reader is inside the Map tab. Today's question is on top at launch.
+    var mapScreen: MapScreen = .today
+    var showingSettings = false
+    /// True until the reader has been through the welcome and pace screens.
+    private(set) var needsSignup = false
+    /// The pace chosen at signup. Used for the finish estimate, not for the daily minutes.
+    private(set) var minutesPerDay = 15
+    private(set) var reminderOn = false
+    private(set) var reminderTime = Date()
+    private var textSizeStep = 0
     /// Where the reader is inside the Book tab.
     var bookPath: [BookRoute] = []
     /// Bookmarked question and article ids, newest first.
@@ -35,12 +45,17 @@ final class AppModel {
     private(set) var readingSize: CGFloat = 18
 
     private let now: () -> Date
+    private let skipSignup: Bool
     private let clockSpeed: Double
     private var lastTick: Date?
     private var isInFront = false
     private var unsavedSeconds = 0.0
 
-    init(content: ContentStore, store: UserStore, now: @escaping () -> Date = Date.init, clockSpeed: Double = 1) {
+    init(
+        content: ContentStore, store: UserStore, now: @escaping () -> Date = Date.init,
+        clockSpeed: Double = 1, skipSignup: Bool = false
+    ) {
+        self.skipSignup = skipSignup
         self.content = content
         self.store = store
         self.now = now
@@ -58,6 +73,7 @@ final class AppModel {
     /// - `-clockSpeed 60` makes the session clock run faster.
     /// - `-inMemoryStore YES` keeps nothing between launches.
     /// - `-resetStore YES` erases saved data at launch.
+    /// - `-skipSignup YES` goes straight to Today on a fresh install.
     static func live() throws -> AppModel {
         guard let url = Bundle.main.url(forResource: "content", withExtension: "json") else {
             throw CocoaError(.fileNoSuchFile)
@@ -81,7 +97,8 @@ final class AppModel {
             content: try ContentStore.load(url: url),
             store: store,
             now: now,
-            clockSpeed: speed > 0 ? speed : 1
+            clockSpeed: speed > 0 ? speed : 1,
+            skipSignup: defaults.bool(forKey: "skipSignup")
         )
     }
 
@@ -127,6 +144,84 @@ final class AppModel {
         return .notRead
     }
 
+    // MARK: Map
+
+    /// The treatise that holds the lessons. v1 has one.
+    var treatise: Treatise? {
+        content.bundle.treatises.first { $0.id == Self.section }
+    }
+
+    var treatiseQuestions: [Question] {
+        content.bundle.questions.filter { $0.treatiseID == Self.section }.sorted { $0.number < $1.number }
+    }
+
+    private var treatiseArticles: [Article] {
+        let ids = Set(treatiseQuestions.map(\.id))
+        return content.bundle.articles.filter { ids.contains($0.questionID) }
+    }
+
+    /// Finished articles over all articles of the treatise, 0 to 1.
+    var treatiseProgress: Double {
+        let all = treatiseArticles
+        guard !all.isEmpty else { return 0 }
+        return Double(all.filter { finished.contains($0.id) }.count) / Double(all.count)
+    }
+
+    /// How long the rest of the treatise takes at a given pace: words left at
+    /// 200 a minute, plus 2 minutes an article for cards and quiz.
+    func finishEstimate(minutesPerDay: Int) -> String {
+        let left = treatiseArticles.filter { !finished.contains($0.id) }
+        guard !left.isEmpty else { return "Read" }
+        let minutes = left.reduce(0.0) {
+            $0 + Double($1.wordCount) / SessionEngine.startingWordsPerMinute + SessionEngine.overheadMinutesPerArticle
+        }
+        let days = Int((minutes / Double(max(5, minutesPerDay))).rounded(.up))
+        return days == 1 ? "About 1 day" : "About \(days) days"
+    }
+
+    // MARK: Signup and settings
+
+    func finishSignup(minutesPerDay: Int) {
+        setMinutesPerDay(minutesPerDay)
+        do {
+            let settings = try store.settings()
+            settings.startDate = now()
+            try store.save()
+            needsSignup = false
+        } catch {
+            lastError = "\(error)"
+        }
+    }
+
+    func setMinutesPerDay(_ minutes: Int) {
+        do {
+            let settings = try store.settings()
+            settings.defaultMinutes = SessionEngine.clampMinutes(minutes)
+            try store.save()
+            minutesPerDay = settings.defaultMinutes
+        } catch {
+            lastError = "\(error)"
+        }
+    }
+
+    var textSizeName: String {
+        ["Small", "Medium", "Large", "Larger", "Largest"][min(4, max(0, textSizeStep + 1))]
+    }
+
+    func saveReminder(on: Bool, time: Date) {
+        do {
+            let settings = try store.settings()
+            let parts = Calendar.current.dateComponents([.hour, .minute], from: time)
+            settings.reminderOn = on
+            settings.reminderMinuteOfDay = (parts.hour ?? 8) * 60 + (parts.minute ?? 0)
+            try store.save()
+            reminderOn = on
+            reminderTime = time
+        } catch {
+            lastError = "\(error)"
+        }
+    }
+
     // MARK: Book
 
     func toggleBookmark(_ id: String) {
@@ -146,6 +241,7 @@ final class AppModel {
             let settings = try store.settings()
             settings.textSizeStep = settings.textSizeStep >= 3 ? -1 : settings.textSizeStep + 1
             try store.save()
+            textSizeStep = settings.textSizeStep
             readingSize = Self.size(forStep: settings.textSizeStep)
         } catch {
             lastError = "\(error)"
@@ -157,6 +253,7 @@ final class AppModel {
             let settings = try store.settings()
             settings.textSizeStep = min(3, max(-1, step))
             try store.save()
+            textSizeStep = settings.textSizeStep
             readingSize = Self.size(forStep: settings.textSizeStep)
         } catch {
             lastError = "\(error)"
@@ -298,7 +395,16 @@ final class AppModel {
         do {
             finished = try store.finishedArticleIDs()
             bookmarks = try store.bookmarkIDs()
-            readingSize = Self.size(forStep: try store.settings().textSizeStep)
+            let settings = try store.settings()
+            textSizeStep = settings.textSizeStep
+            readingSize = Self.size(forStep: settings.textSizeStep)
+            minutesPerDay = settings.defaultMinutes
+            needsSignup = settings.startDate == nil && !skipSignup
+            reminderOn = settings.reminderOn
+            reminderTime = Calendar.current.date(
+                bySettingHour: settings.reminderMinuteOfDay / 60, minute: settings.reminderMinuteOfDay % 60,
+                second: 0, of: now()
+            ) ?? now()
             if let record = try store.existingSession(for: today), let data = record.engineState {
                 engine = try JSONDecoder().decode(SessionEngine.self, from: data)
             }

@@ -16,7 +16,7 @@ final class SessionFlowTests: XCTestCase {
     // MARK: Helpers
 
     private func launch(reset: Bool, clockSpeed: Int = 1, now: String? = nil) {
-        var arguments = ["-clockSpeed", "\(clockSpeed)"]
+        var arguments = ["-clockSpeed", "\(clockSpeed)", "-skipSignup", "YES"]
         if reset { arguments += ["-resetStore", "YES"] }
         if let now { arguments += ["-summaNow", now] }
         app.launchArguments = arguments

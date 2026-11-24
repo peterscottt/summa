@@ -10,13 +10,23 @@ struct RootView: View {
         ZStack {
             Group {
                 switch model.tab {
-                case .map: TodayView()
+                case .map: MapTab()
                 case .book: BookTab()
                 case .mastery: MasteryPlaceholderView()
                 }
             }
             // The lesson covers this screen completely, so VoiceOver must not reach under it.
-            .accessibilityHidden(model.showingSession)
+            .accessibilityHidden(model.showingSession || model.showingSettings || model.needsSignup)
+            if model.showingSettings {
+                SettingsView()
+                    .transition(.move(edge: .trailing))
+                    .zIndex(2)
+            }
+            if model.needsSignup {
+                SignupFlowView()
+                    .transition(.opacity)
+                    .zIndex(3)
+            }
             if model.showingSession {
                 SessionFlowView()
                     .transition(.move(edge: .bottom))
@@ -24,6 +34,8 @@ struct RootView: View {
             }
         }
         .animation(.easeInOut(duration: 0.28), value: model.showingSession)
+        .animation(.easeInOut(duration: 0.25), value: model.showingSettings)
+        .animation(.easeInOut(duration: 0.3), value: model.needsSignup)
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active {
                 model.resume()

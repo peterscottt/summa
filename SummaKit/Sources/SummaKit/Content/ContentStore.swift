@@ -6,6 +6,7 @@ public enum ContentError: Error, Equatable, Sendable {
     case missingReference(String)
     case badPointer(String)
     case badQuiz(String)
+    case badConcept(String)
 }
 
 /// Validated, indexed view of a `ContentBundle`. Creating one fails loudly on any
@@ -94,6 +95,27 @@ public struct ContentStore: Sendable {
             }
         }
 
+        let concepts = try Self.index(bundle.concepts, kind: "concept") { $0.id }
+        for concept in bundle.concepts {
+            try Self.require(terms[concept.id], "term \(concept.id)")
+            for parentID in concept.parentIDs {
+                try Self.require(concepts[parentID], "concept \(parentID)")
+            }
+        }
+        // A concept must never build on itself, directly or through others.
+        for concept in bundle.concepts {
+            var stack = concept.parentIDs
+            var seen: Set<String> = []
+            while let next = stack.popLast() {
+                if next == concept.id {
+                    throw ContentError.badConcept("cycle through \(concept.id)")
+                }
+                if seen.insert(next).inserted {
+                    stack.append(contentsOf: concepts[next]?.parentIDs ?? [])
+                }
+            }
+        }
+
         self.bundle = bundle
         self.articlesByID = articles
         self.passagesByID = passages
@@ -147,6 +169,37 @@ public struct ContentStore: Sendable {
     /// The article's live questions, ordered says, means, argues.
     public func quiz(forArticle id: String) -> [QuizQuestion] {
         quizByArticle[id] ?? []
+    }
+
+    // MARK: Concepts
+
+    public func concept(_ id: String) -> Concept? {
+        bundle.concepts.first { $0.id == id }
+    }
+
+    public func term(_ id: String) -> Term? {
+        termsByID[id]
+    }
+
+    /// Branch names in the order they first appear.
+    public var branches: [String] {
+        var seen: Set<String> = []
+        return bundle.concepts.map(\.branch).filter { seen.insert($0).inserted }
+    }
+
+    public func concepts(inBranch branch: String) -> [Concept] {
+        bundle.concepts.filter { $0.branch == branch }
+    }
+
+    /// Concepts that build directly on this one.
+    public func children(ofConcept id: String) -> [Concept] {
+        bundle.concepts.filter { $0.parentIDs.contains(id) }
+    }
+
+    /// The articles where the concept is a key term, in book order.
+    public func uses(ofConcept id: String) -> [Article] {
+        let articleIDs = Set(bundle.articleKeyTerms.filter { $0.termIDs.contains(id) }.map(\.articleID))
+        return bundle.articles.filter { articleIDs.contains($0.id) }
     }
 
     /// A live quiz question by id. Retired questions are not returned.

@@ -2,6 +2,17 @@
 
 DRAFT placeholders written by Claude for Milestone 1. Not checked by Peter or an Aquinas reader. Not shipped content. Quotes are written here as exact text; the build turns them into pointers and fails if the text is not found exactly once in the named passage.
 
+## Mastery tree
+
+DRAFT. The links between concepts were sketched by Claude for the Mastery tree. They need redrawing by someone who knows Aquinas well.
+
+- **end** (Action) builds on nothing (root)
+- **human-action** (Action) builds on end
+- **will** (Action) builds on end
+- **final-cause** (Action) builds on end
+- **rational-nature** (Action) builds on will
+- **natural-appetite** (Action) builds on final-cause
+
 ## I-II.1.1  Whether It Belongs to Man to Act for an End?
 
 ### Term cards

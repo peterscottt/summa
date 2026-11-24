@@ -4096,5 +4096,47 @@
    "order": 2,
    "articleID": "I-II.1.2"
   }
+ ],
+ "concepts": [
+  {
+   "id": "end",
+   "branch": "Action",
+   "parentIDs": []
+  },
+  {
+   "id": "human-action",
+   "branch": "Action",
+   "parentIDs": [
+    "end"
+   ]
+  },
+  {
+   "id": "will",
+   "branch": "Action",
+   "parentIDs": [
+    "end"
+   ]
+  },
+  {
+   "id": "final-cause",
+   "branch": "Action",
+   "parentIDs": [
+    "end"
+   ]
+  },
+  {
+   "id": "rational-nature",
+   "branch": "Action",
+   "parentIDs": [
+    "will"
+   ]
+  },
+  {
+   "id": "natural-appetite",
+   "branch": "Action",
+   "parentIDs": [
+    "final-cause"
+   ]
+  }
  ]
 }

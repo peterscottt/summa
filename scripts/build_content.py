@@ -95,7 +95,7 @@ def main():
     for article in articles:
         article["hasLesson"] = False
 
-    terms, occurrences, key_terms, quiz, reading_order = [], [], [], [], []
+    terms, occurrences, key_terms, quiz, reading_order, concepts = [], [], [], [], [], []
     review_pages = {}
     for path in LESSONS:
         lesson = json.loads(path.read_text(encoding="utf-8"))
@@ -110,7 +110,21 @@ def main():
                 "sourceQuote": pointer_for(term["quote"], passages, f"term {term['id']}"),
                 "conceptID": None,
             })
+        for concept in lesson.get("concepts", []):
+            if concept["id"] not in lesson_terms:
+                errors.append(f"concept {concept['id']} is not a term")
+            concepts.append({
+                "id": concept["id"],
+                "branch": concept["branch"],
+                "parentIDs": concept["parents"],
+            })
         review = [f"# Review: {lesson['question']} lessons", "", lesson["note"], ""]
+        if lesson.get("concepts"):
+            review += ["## Mastery tree", "", lesson.get("conceptsNote", ""), ""]
+            for concept in lesson["concepts"]:
+                parents = ", ".join(concept["parents"]) or "nothing (root)"
+                review.append(f"- **{concept['id']}** ({concept['branch']}) builds on {parents}")
+            review.append("")
         for entry in lesson["articles"]:
             article = articles_by_id.get(entry["id"])
             if article is None:
@@ -212,6 +226,7 @@ def main():
         "articleKeyTerms": key_terms,
         "quizQuestions": quiz,
         "readingOrder": reading_order,
+        "concepts": concepts,
     }
     OUT.write_text(json.dumps(bundle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     REVIEW_DIR.mkdir(parents=True, exist_ok=True)

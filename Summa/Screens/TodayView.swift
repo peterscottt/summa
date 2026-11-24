@@ -28,10 +28,25 @@ struct TodayView: View {
                     .offset(x: left, y: top)
                 content
                     .padding(.horizontal, 28)
-                    .padding(.top, 38)
+                    .padding(.top, 46)
                     .padding(.bottom, 30)
                     .frame(width: frameWidth, height: frameHeight)
                     .offset(x: left, y: top)
+                Button {
+                    model.mapScreen = .treatise
+                } label: {
+                    HStack(spacing: 7) {
+                        Chevron(pointsLeft: true).stroke(style: StrokeStyle(lineWidth: 1.8)).frame(width: 6, height: 11)
+                        Text("Map").font(Theme.serif(14, weight: .semibold))
+                    }
+                    .frame(height: 36)
+                    .padding(.horizontal, 6)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("todayBack")
+                .accessibilityLabel("Back to the treatise")
+                .offset(x: left + tile + 2, y: top + 1)
                 SummaTabBar(dark: true)
                     .frame(width: full.width, height: 60)
                     .offset(y: full.height - barHeight)
