@@ -1,0 +1,45 @@
+name: Summa
+options:
+  bundleIdPrefix: com.summaapp
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+packages:
+  SummaKit:
+    path: SummaKit
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  Summa:
+    type: application
+    platform: iOS
+    sources:
+      - path: Summa
+    dependencies:
+      - package: SummaKit
+        product: SummaKit
+    info:
+      path: Summa/Info.plist
+      properties:
+        CFBundleDisplayName: Summa
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        # Placeholder bundle ID until Peter picks the real one (SUM-02).
+        PRODUCT_BUNDLE_IDENTIFIER: com.summaapp.ios
+        # No app icon yet; stops the asset compiler from demanding AppIcon.
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+schemes:
+  Summa:
+    build:
+      targets:
+        Summa: all
+    run:
+      config: Debug
+    archive:
+      config: Release
