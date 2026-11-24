@@ -82,6 +82,7 @@ Choices Claude made while building unattended, starting 2026-11-24. Each one is 
 | 47 | Every key term is a concept on the tree. The tree is laid out automatically as a fan from the links between concepts; positions are not hand-set. Links are drawn as straight lines. | Removes the hand-placement work the build plan flagged. |
 | 48 | The six draft concepts sit in one branch, "Action". Their links were sketched by Claude and need redrawing by someone who knows Aquinas. | Concept doc: sample links are made up. |
 | 49 | The concept page leads with the plain definition, then a line from the Summa that uses the term. A concept's uses open in the Book. | Term cards keep the drawn layout for now (Peter, 2026-11-24). |
+| 50 | The machine checks for quiz questions (pipeline step 4) live in scripts/quiz_rules.py and run in the content build and in scripts/check_questions.py. "Rare word" means 6 letters or more; option lengths may differ by up to 1.5 times. | Build plan section 5. The two numbers are starting values. |
 
 ## Known rough edges
 

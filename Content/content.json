@@ -3978,7 +3978,7 @@
    "id": "I-II.1.1.means",
    "articleID": "I-II.1.1",
    "type": "means",
-   "prompt": "Aquinas says some actions are \"of a man\" but not properly \"human.\" Which action fits that description?",
+   "prompt": "Aquinas separates actions \"of a man\" from properly \"human\" actions. Which of these is only an action \"of a man\"?",
    "options": [
     "Walking to a place you had decided to visit",
     "Speaking up after weighing what you should say",

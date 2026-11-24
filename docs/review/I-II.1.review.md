@@ -49,7 +49,7 @@ DRAFT. The links between concepts were sketched by Claude for the Mastery tree. 
 - Source line (I-II.1.1.answer): "Therefore all human actions must be for an end."
 - Why: Human actions come from the will, and what the will aims at is the end and the good.
 
-**Means.** Aquinas says some actions are "of a man" but not properly "human." Which action fits that description?
+**Means.** Aquinas separates actions "of a man" from properly "human" actions. Which of these is only an action "of a man"?
 
 - [RIGHT] Scratching your beard while your mind is elsewhere
 - [wrong] Walking to a place you had decided to visit

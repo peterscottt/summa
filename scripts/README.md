@@ -30,3 +30,15 @@ The whole Treatise on Happiness (Questions 1 to 5, 40 articles) parses with all 
 - Square-bracket editor's corrections from the Gutenberg volunteer are kept as they are.
 - Some articles elsewhere in the Summa lack an "on the contrary" or combine replies ("Reply Obj. 1 and 2"). The checks will flag those; the parser does not handle them yet.
 - No cross-check against the CCEL copy yet.
+
+## Quiz checks
+
+`quiz_rules.py` holds the mechanical rules for quiz questions (build plan section 5, pipeline step 4): three options, a valid answer index, no duplicate options, question type, evidence quote found exactly once, prompt ends with "?", no "all/none of the above", no "not"/"except" in the prompt, no opinion questions, option lengths within 1.5 times, the right option does not repeat a rare (6+ letter) prompt word, and a one-sentence "why". A quiz set must have one question of each type. The content build runs these and fails on any problem.
+
+Check draft questions before human review (read-only, exits 1 on any problem):
+
+    python3 scripts/check_questions.py Content/lessons/I-II.1.json
+
+Run the tests:
+
+    python3 -m unittest scripts/test_quiz_rules.py -v

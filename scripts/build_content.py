@@ -14,6 +14,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from quiz_rules import check_quiz  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 PARSED = [ROOT / f"scripts/out/I-II.{number}.json" for number in range(1, 6)]
 LESSONS = [ROOT / "Content/lessons/I-II.1.json"]
@@ -22,7 +25,6 @@ REVIEW_DIR = ROOT / "docs/review"
 
 FORMAT_VERSION = 1
 CONTENT_VERSION = "0.1.0-m1-draft"
-QUIZ_TYPES = ["says", "means", "argues"]
 
 errors = []
 
@@ -163,16 +165,9 @@ def main():
                     "",
                 ]
 
-            types = [q["type"] for q in entry["questions"]]
-            if sorted(types) != sorted(QUIZ_TYPES):
-                errors.append(f"{entry['id']}: needs one question of each type, has {types}")
+            errors.extend(check_quiz(entry["questions"], passages))
             review += ["### Quiz", ""]
             for question in entry["questions"]:
-                if len(question["options"]) != 3:
-                    errors.append(f"{question['id']}: needs exactly 3 options")
-                lengths = [len(o) for o in question["options"]]
-                if max(lengths) > 1.5 * min(lengths):
-                    errors.append(f"{question['id']}: option lengths too uneven {lengths}")
                 options, correct_index = shuffled_options(question)
                 quiz.append({
                     "id": question["id"],
