@@ -15,20 +15,22 @@ struct TodayView: View {
                 height: proxy.size.height + proxy.safeAreaInsets.top + proxy.safeAreaInsets.bottom
             )
             let frameWidth = ((full.width - 32) / tile).rounded(.down) * tile
-            let top = proxy.safeAreaInsets.top + 4
+            let left = (full.width - frameWidth) / 2
+            let top = left
+            let contentTop = max(46, proxy.safeAreaInsets.top - top + 34)
             let barHeight = 60 + proxy.safeAreaInsets.bottom
             let frameHeight = ((full.height - top - barHeight - 10) / tile).rounded(.down) * tile
-            let left = (full.width - frameWidth) / 2
             ZStack(alignment: .topLeading) {
                 Theme.green
                 TilePattern(tile: tile, phase: CGPoint(x: left - tile / 2, y: top - tile / 2))
+                    .opacity(0.3)
                 SteppedFrame()
                     .fill(Theme.green)
                     .frame(width: frameWidth, height: frameHeight)
                     .offset(x: left, y: top)
                 content
                     .padding(.horizontal, 28)
-                    .padding(.top, 46)
+                    .padding(.top, contentTop)
                     .padding(.bottom, 30)
                     .frame(width: frameWidth, height: frameHeight)
                     .offset(x: left, y: top)
@@ -46,7 +48,7 @@ struct TodayView: View {
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("todayBack")
                 .accessibilityLabel("Back to the treatise")
-                .offset(x: left + tile + 2, y: top + 1)
+                .offset(x: left + tile + 2, y: top + 1 + (contentTop - 46))
                 SummaTabBar(dark: true)
                     .frame(width: full.width, height: 60)
                     .offset(y: full.height - barHeight)
