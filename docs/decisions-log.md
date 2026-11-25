@@ -9,6 +9,14 @@ Choices Claude made while building unattended, starting 2026-11-24. Each one is 
 - Term cards advance by button and by swipe.
 - The plain-words recap is out of v1.
 
+After trying the app (2026-11-24):
+
+- "I answer that" gets a thin green rule like the section labels.
+- No minutes ticker at the top right of lesson screens. This replaces the build plan's "top bar shows minutes left". The hand-off screen still says how many minutes are left.
+- No "Keep reading" button.
+- On reading pages the next button does not appear until the reader reaches the end. This replaces the locked outline button in the designs.
+- A right quiz answer shows no "Your answer · Right" label.
+
 ## Project setup
 
 | # | Decision | Why |

@@ -63,7 +63,11 @@ final class MasteryTests: XCTestCase {
 
     private func finishArticle() {
         for _ in 0..<120 {
-            XCTAssertTrue(primary.waitForExistence(timeout: 5))
+            // On a reading page the button only appears at the end: scroll until it does.
+            if !primary.waitForExistence(timeout: 1) {
+                app.swipeUp()
+                continue
+            }
             switch primary.label {
             case "Continue", "Next article":
                 return
@@ -74,8 +78,6 @@ final class MasteryTests: XCTestCase {
             default:
                 if primary.isEnabled {
                     primary.tap()
-                } else if app.buttons["keepReading"].exists && app.buttons["keepReading"].isHittable {
-                    app.buttons["keepReading"].tap()
                 } else {
                     app.swipeUp()
                 }

@@ -237,17 +237,9 @@ struct LessonHeader<Center: View>: View {
             Spacer(minLength: 0)
             center
             Spacer(minLength: 0)
-            Group {
-                if let minutesLeft {
-                    Text("\(minutesLeft) min")
-                        .font(Theme.serif(13, weight: .semibold))
-                        .dynamicTypeSize(...DynamicTypeSize.large)
-                        .foregroundStyle(Theme.quiet)
-                        .accessibilityLabel("\(minutesLeft) minutes left today")
-                        .accessibilityIdentifier("minutesLeft")
-                }
-            }
-            .frame(width: 52, height: 44)
+            Color.clear
+                .frame(width: 52, height: 44)
+                .accessibilityHidden(true)
         }
         .padding(.horizontal, 12)
         .padding(.top, 6)

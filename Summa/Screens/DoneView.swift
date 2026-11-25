@@ -32,6 +32,7 @@ struct HandoffView: View {
                     .font(Theme.serif(17))
                     .foregroundStyle(Theme.quiet)
                     .padding(.top, 16)
+                    .accessibilityIdentifier("handoffMinutes")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, Theme.pagePadding)

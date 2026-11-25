@@ -65,7 +65,11 @@ final class LargeTextScreenshots: XCTestCase {
         var captured = Set<String>()
         var question = 0
         for _ in 0..<120 {
-            XCTAssertTrue(primary.waitForExistence(timeout: 5))
+            // On a reading page the button only appears at the end: scroll until it does.
+            if !primary.waitForExistence(timeout: 1) {
+                app.swipeUp()
+                continue
+            }
             let label = primary.label
             let step = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Step '")).firstMatch
             let stepLabel = step.exists ? step.label : ""
@@ -96,8 +100,6 @@ final class LargeTextScreenshots: XCTestCase {
                 continue
             } else if primary.isEnabled {
                 primary.tap()
-            } else if app.buttons["keepReading"].exists && app.buttons["keepReading"].isHittable {
-                app.buttons["keepReading"].tap()
             } else {
                 app.swipeUp()
             }

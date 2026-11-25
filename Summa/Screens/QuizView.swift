@@ -133,7 +133,7 @@ struct QuizView: View {
         VStack(spacing: 10) {
             ForEach(Array(question.options.enumerated()), id: \.offset) { optionIndex, option in
                 if optionIndex == question.correctIndex {
-                    answerRow(option, label: wasRight ? "Your answer · Right" : "Right answer", style: .right)
+                    answerRow(option, label: wasRight ? nil : "Right answer", style: .right)
                 } else if optionIndex == chosen {
                     answerRow(option, label: "Your answer", style: .picked)
                 } else {

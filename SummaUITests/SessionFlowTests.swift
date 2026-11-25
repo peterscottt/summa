@@ -60,7 +60,11 @@ final class SessionFlowTests: XCTestCase {
     private func walkArticle(answers: [Int] = [0, 0, 0], stopAtFirstFeedback: Bool = false) -> Stop {
         var question = 0
         for _ in 0..<120 {
-            XCTAssertTrue(primary.waitForExistence(timeout: 5))
+            // On a reading page the button only appears at the end: scroll until it does.
+            if !primary.waitForExistence(timeout: 1) {
+                app.swipeUp()
+                continue
+            }
             let label = primary.label
             switch label {
             case "Next article":
@@ -77,12 +81,7 @@ final class SessionFlowTests: XCTestCase {
                 if primary.isEnabled {
                     primary.tap()
                 } else {
-                    let keepReading = app.buttons["keepReading"]
-                    if keepReading.exists && keepReading.isHittable {
-                        keepReading.tap()
-                    } else {
-                        app.swipeUp()
-                    }
+                    app.swipeUp()
                 }
             }
             // Let the next screen settle.
@@ -92,8 +91,8 @@ final class SessionFlowTests: XCTestCase {
         return .done
     }
 
-    private func minutesLeft() -> Int {
-        let element = app.staticTexts["minutesLeft"]
+    private func handoffMinutes() -> Int {
+        let element = app.staticTexts["handoffMinutes"]
         XCTAssertTrue(element.waitForExistence(timeout: 5))
         return Int(element.label.split(separator: " ").first ?? "") ?? -1
     }
@@ -156,21 +155,21 @@ final class SessionFlowTests: XCTestCase {
     }
 
     func testClockPausesInTheBackground() {
-        // One real second is one session minute.
-        launch(reset: true, clockSpeed: 60)
-        begin(minutes: 30)
-        sleep(2)
-        let before = minutesLeft()
+        // One real second is ten session seconds, so a minute passes every 6 seconds.
+        launch(reset: true, clockSpeed: 10)
+        begin(minutes: 60)
+        XCTAssertEqual(walkArticle(), .handoff)
+        let before = handoffMinutes()
 
         XCUIDevice.shared.press(.home)
-        sleep(6)
+        sleep(30)
         app.activate()
         XCTAssertTrue(primary.waitForExistence(timeout: 5))
-        let afterBackground = minutesLeft()
-        XCTAssertGreaterThanOrEqual(afterBackground, before - 2, "Six seconds in the background must not cost six minutes")
+        let afterBackground = handoffMinutes()
+        XCTAssertGreaterThanOrEqual(afterBackground, before - 1, "Thirty seconds in the background must not cost five minutes")
 
-        sleep(5)
-        XCTAssertLessThanOrEqual(minutesLeft(), afterBackground - 3, "The clock must run again in the foreground")
+        sleep(15)
+        XCTAssertLessThanOrEqual(handoffMinutes(), afterBackground - 1, "The clock must run again in the foreground")
     }
 
     func testSessionResumesAtTheSameStepAfterTheAppIsKilled() {

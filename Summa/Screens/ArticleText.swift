@@ -45,7 +45,10 @@ struct ArticleText: View {
                     )
                     .padding(.bottom, 4)
                 }
-                Text("I answer that").summaLabel(tracking: 1.7)
+                HStack(spacing: 12) {
+                    Text("I answer that").summaLabel(tracking: 1.7)
+                    Rectangle().fill(Theme.green).frame(height: 1)
+                }
                 ForEach(passages.filter { $0.kind == .answer }) { passage in
                     paragraphs(passage, leadIn: nil, raisedInitial: true, occurrences: occurrences)
                 }

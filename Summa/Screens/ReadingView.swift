@@ -68,33 +68,22 @@ struct ReadingView: View {
             }
             PinnedBottom(progress: reachedEnd ? 1 : metrics.progress, progressLabel: "\(part.title) read") {
                 VStack(spacing: 2) {
-                    Button {
-                        withAnimation(.easeInOut(duration: 0.35)) {
-                            position.scrollTo(y: metrics.offset + metrics.viewport * 0.85)
+                    if reachedEnd {
+                        Button {
+                            model.advance()
+                        } label: {
+                            ArrowLabel(title: nextTitle)
                         }
-                    } label: {
-                        HStack(spacing: 8) {
-                            ChevronDown().stroke(style: StrokeStyle(lineWidth: 1.8)).frame(width: 13, height: 7)
-                            Text("Keep reading").font(Theme.serif(15, weight: .semibold))
+                        .buttonStyle(MainButtonStyle())
+                        .accessibilityIdentifier("primaryButton")
+                    } else {
+                        // Reserves the button's space so the text does not jump.
+                        Button {} label: {
+                            ArrowLabel(title: nextTitle)
                         }
-                        .foregroundStyle(Theme.green)
-                        .frame(minHeight: 44)
-                        .padding(.horizontal, 16)
-                        .contentShape(Rectangle())
+                        .buttonStyle(MainButtonStyle())
+                        .hidden()
                     }
-                    .accessibilityIdentifier("keepReading")
-                    .opacity(reachedEnd ? 0 : 1)
-                    .disabled(reachedEnd)
-                    .accessibilityHidden(reachedEnd)
-                    Button {
-                        model.advance()
-                    } label: {
-                        ArrowLabel(title: nextTitle)
-                    }
-                    .buttonStyle(MainButtonStyle())
-                    .disabled(!reachedEnd)
-                    .accessibilityIdentifier("primaryButton")
-                    .accessibilityHint(reachedEnd ? "" : "Read to the end to unlock")
                 }
                 .padding(.top, 4)
             }
@@ -115,15 +104,5 @@ struct ScrollMetrics: Equatable {
         guard content > 0, viewport > 0 else { return 0 }
         if content <= viewport + 1 { return 1 }
         return Double(min(1, max(0, (offset + viewport) / content)))
-    }
-}
-
-private struct ChevronDown: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        path.move(to: CGPoint(x: rect.minX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
-        return path
     }
 }
