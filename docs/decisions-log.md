@@ -91,6 +91,7 @@ After trying the app (2026-11-24):
 | 48 | The six draft concepts sit in one branch, "Action". Their links were sketched by Claude and need redrawing by someone who knows Aquinas. | Concept doc: sample links are made up. |
 | 49 | The concept page leads with the plain definition, then a line from the Summa that uses the term. A concept's uses open in the Book. | Term cards keep the drawn layout for now (Peter, 2026-11-24). |
 | 50 | The machine checks for quiz questions (pipeline step 4) live in scripts/quiz_rules.py and run in the content build and in scripts/check_questions.py. "Rare word" means 6 letters or more; option lengths may differ by up to 1.5 times. | Build plan section 5. The two numbers are starting values. |
+| 51 | In the Book, an article page ends with previous and next links, and a sideways swipe does the same. The last article of a question leads to the next question's page. The question page swipes the same way. | Peter asked for tap or swipe to the next one (2026-11-25). |
 
 ## Known rough edges
 

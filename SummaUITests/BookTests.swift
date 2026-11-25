@@ -51,6 +51,62 @@ final class BookTests: XCTestCase {
         XCTAssertEqual(app.buttons["todayButton"].label, "Begin")
     }
 
+    private func scrollToBottom(until element: XCUIElement) {
+        var tries = 0
+        while !(element.exists && element.isHittable) && tries < 12 {
+            app.swipeUp(velocity: .fast)
+            tries += 1
+        }
+        let hittable = NSPredicate(format: "exists == true AND hittable == true")
+        let wait = XCTWaiter().wait(for: [expectation(for: hittable, evaluatedWith: element)], timeout: 5)
+        XCTAssertEqual(wait, .completed)
+    }
+
+    func testNextAndPreviousAtTheBottomOfAnArticle() {
+        app.buttons["tab-book"].tap()
+        app.buttons["question-I-II.1"].tap()
+        app.buttons["article-I-II.1.1"].tap()
+        XCTAssertTrue(text(containing: "Belongs to Man").waitForExistence(timeout: 5))
+        scrollToBottom(until: app.buttons["bookNext"])
+        XCTAssertFalse(app.buttons["bookPrevious"].exists)
+        app.buttons["bookNext"].tap()
+
+        XCTAssertTrue(text(containing: "Rational Nature").waitForExistence(timeout: 5))
+        XCTAssertTrue(text(containing: "It would seem that it is proper to the rational nature").waitForExistence(timeout: 5))
+        scrollToBottom(until: app.buttons["bookPrevious"])
+        app.buttons["bookPrevious"].tap()
+        XCTAssertTrue(text(containing: "Belongs to Man").waitForExistence(timeout: 5))
+
+        app.buttons["backLink"].tap()
+        XCTAssertTrue(app.buttons["article-I-II.1.8"].waitForExistence(timeout: 5))
+    }
+
+    func testLastArticleLeadsToTheNextQuestion() {
+        app.buttons["tab-book"].tap()
+        app.buttons["question-I-II.1"].tap()
+        app.buttons["article-I-II.1.8"].tap()
+        scrollToBottom(until: app.buttons["bookNext"])
+        XCTAssertTrue(app.buttons["bookNext"].label.contains("Question 2"))
+        app.buttons["bookNext"].tap()
+        XCTAssertTrue(app.buttons["article-I-II.2.1"].waitForExistence(timeout: 5))
+    }
+
+    func testSwipingMovesBetweenArticlesAndQuestions() {
+        app.buttons["tab-book"].tap()
+        app.buttons["question-I-II.1"].tap()
+        app.buttons["article-I-II.1.1"].tap()
+        XCTAssertTrue(text(containing: "Belongs to Man").waitForExistence(timeout: 5))
+        app.swipeLeft()
+        XCTAssertTrue(text(containing: "Rational Nature").waitForExistence(timeout: 5))
+        app.swipeRight()
+        XCTAssertTrue(text(containing: "Belongs to Man").waitForExistence(timeout: 5))
+
+        app.buttons["backLink"].tap()
+        XCTAssertTrue(app.buttons["article-I-II.1.8"].waitForExistence(timeout: 5))
+        app.swipeLeft()
+        XCTAssertTrue(app.buttons["article-I-II.2.1"].waitForExistence(timeout: 5))
+    }
+
     func testSearchByCitationAndByWord() {
         app.buttons["tab-book"].tap()
         let field = app.textFields["bookSearch"]
