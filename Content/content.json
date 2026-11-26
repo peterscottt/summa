@@ -131,7 +131,7 @@
    "number": 1,
    "title": "Whether Man's Happiness Consists in Wealth?",
    "wordCount": 716,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.2.2",
@@ -139,7 +139,7 @@
    "number": 2,
    "title": "Whether Man's Happiness Consists in Honors?",
    "wordCount": 405,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.2.3",
@@ -147,7 +147,7 @@
    "number": 3,
    "title": "Whether Man's Happiness Consists in Fame or Glory?",
    "wordCount": 637,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.2.4",
@@ -155,7 +155,7 @@
    "number": 4,
    "title": "Whether Man's Happiness Consists in Power?",
    "wordCount": 596,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.2.5",
@@ -163,7 +163,7 @@
    "number": 5,
    "title": "Whether Man's Happiness Consists in Any Bodily Good?",
    "wordCount": 770,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.2.6",
@@ -171,7 +171,7 @@
    "number": 6,
    "title": "Whether Man's Happiness Consists in Pleasure?",
    "wordCount": 896,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.2.7",
@@ -179,7 +179,7 @@
    "number": 7,
    "title": "Whether Some Good of the Soul Constitutes Man's Happiness?",
    "wordCount": 713,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.2.8",
@@ -187,7 +187,7 @@
    "number": 8,
    "title": "Whether Any Created Good Constitutes Man's Happiness?",
    "wordCount": 571,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.3.1",
@@ -3894,6 +3894,214 @@
     "end": 203
    },
    "conceptID": null
+  },
+  {
+   "id": "natural-wealth",
+   "latin": "divitiae naturales",
+   "english": "natural wealth",
+   "definition": "Goods that meet the body's needs directly, such as food, clothing and shelter.",
+   "example": "A warm coat is natural wealth. It keeps a person from the cold.",
+   "sourceQuote": {
+    "passageID": "I-II.2.1.answer",
+    "start": 150,
+    "end": 223
+   },
+   "conceptID": null
+  },
+  {
+   "id": "artificial-wealth",
+   "latin": "divitiae artificiales",
+   "english": "artificial wealth",
+   "definition": "Goods that people invented to make trade easy, such as money. They do not meet a bodily need directly.",
+   "example": "A coin cannot be eaten or worn. It is only useful because it can be swapped for bread or a coat.",
+   "sourceQuote": {
+    "passageID": "I-II.2.1.answer",
+    "start": 886,
+    "end": 967
+   },
+   "conceptID": null
+  },
+  {
+   "id": "honor",
+   "latin": "honor",
+   "english": "honor",
+   "definition": "A sign of respect that others give to a person for some excellence in him.",
+   "example": "A school gives a prize to a student who worked hard all year.",
+   "sourceQuote": {
+    "passageID": "I-II.2.2.answer",
+    "start": 135,
+    "end": 211
+   },
+   "conceptID": null
+  },
+  {
+   "id": "excellence",
+   "latin": "excellentia",
+   "english": "excellence",
+   "definition": "A quality that makes a person stand out as good at what a person is meant to be.",
+   "example": "A nurse known across town for her steady care of the sick.",
+   "sourceQuote": {
+    "passageID": "I-II.2.2.answer",
+    "start": 56,
+    "end": 116
+   },
+   "conceptID": null
+  },
+  {
+   "id": "glory",
+   "latin": "gloria",
+   "english": "glory",
+   "definition": "Here it means being well known and praised by many people. It is human fame, not splendor.",
+   "example": "A singer whose name is known in every house and whose songs everyone praises.",
+   "sourceQuote": {
+    "passageID": "I-II.2.3.answer",
+    "start": 59,
+    "end": 108
+   },
+   "conceptID": null
+  },
+  {
+   "id": "gods-knowledge",
+   "latin": "scientia Dei",
+   "english": "God's knowledge",
+   "definition": "Knowledge that causes the things it knows. Human knowledge works the other way, because it is caused by the things known.",
+   "example": "A builder's plan makes the house. A visitor's glance only takes in a house that already stands.",
+   "sourceQuote": {
+    "passageID": "I-II.2.3.answer",
+    "start": 257,
+    "end": 360
+   },
+   "conceptID": null
+  },
+  {
+   "id": "principle",
+   "latin": "principium",
+   "english": "principle",
+   "definition": "A starting point from which something comes.",
+   "example": "A seed is where a plant begins. It is not where the plant is headed.",
+   "sourceQuote": {
+    "passageID": "I-II.2.4.answer",
+    "start": 92,
+    "end": 125
+   },
+   "conceptID": null
+  },
+  {
+   "id": "goods-of-fortune",
+   "latin": "bona fortunae",
+   "english": "goods of fortune",
+   "definition": "Goods that come mostly from outside causes and luck, and not from what a man is within himself.",
+   "example": "A man inherits a farm from a distant cousin. He did nothing to earn it.",
+   "sourceQuote": {
+    "passageID": "I-II.2.4.answer",
+    "start": 1409,
+    "end": 1507
+   },
+   "conceptID": null
+  },
+  {
+   "id": "bodily-goods",
+   "latin": "bona corporis",
+   "english": "goods of the body",
+   "definition": "Good things of the body itself, such as health, strength and long life.",
+   "example": "A runner's strong legs and healthy heart.",
+   "sourceQuote": {
+    "passageID": "I-II.2.5.answer",
+    "start": 1341,
+    "end": 1417
+   },
+   "conceptID": null
+  },
+  {
+   "id": "external-goods",
+   "latin": "bona exteriora",
+   "english": "external goods",
+   "definition": "Things outside a man that serve his body, such as food, a house or money.",
+   "example": "A house and a stocked pantry keep a family healthy.",
+   "sourceQuote": {
+    "passageID": "I-II.2.5.reply1",
+    "start": 54,
+    "end": 103
+   },
+   "conceptID": null
+  },
+  {
+   "id": "delight",
+   "latin": "delectatio",
+   "english": "delight",
+   "definition": "The rest of the appetite in a good it has gained. Pleasure is one kind of it.",
+   "example": "A hungry man sits down to a good meal, and his wanting settles into contentment.",
+   "sourceQuote": {
+    "passageID": "I-II.2.6.reply1",
+    "start": 55,
+    "end": 118
+   },
+   "conceptID": null
+  },
+  {
+   "id": "proper-accident",
+   "latin": "proprium",
+   "english": "proper accident",
+   "definition": "A trait that always goes with a kind of thing but is not what the thing is.",
+   "example": "Being able to laugh goes with being human, but it is not what makes a man a man.",
+   "sourceQuote": {
+    "passageID": "I-II.2.6.answer",
+    "start": 225,
+    "end": 296
+   },
+   "conceptID": null
+  },
+  {
+   "id": "potentiality",
+   "latin": "potentia",
+   "english": "potentiality",
+   "definition": "The ability to become something that one is not yet.",
+   "example": "A student who can learn Latin but has not begun has the potentiality to know it.",
+   "sourceQuote": {
+    "passageID": "I-II.2.7.answer",
+    "start": 302,
+    "end": 374
+   },
+   "conceptID": null
+  },
+  {
+   "id": "universal-good",
+   "latin": "bonum universale",
+   "english": "universal good",
+   "definition": "Good without limit, which is the object the will is made for.",
+   "example": "A cup holds only so much water, but a thirst for water in general is never filled by one cup.",
+   "sourceQuote": {
+    "passageID": "I-II.2.7.answer",
+    "start": 847,
+    "end": 913
+   },
+   "conceptID": null
+  },
+  {
+   "id": "created-good",
+   "latin": "bonum creatum",
+   "english": "created good",
+   "definition": "Any good that God has made, such as a person, an angel or the whole universe.",
+   "example": "A fine harvest, a friend and a star are all created goods.",
+   "sourceQuote": {
+    "passageID": "I-II.2.8.answer",
+    "start": 0,
+    "end": 68
+   },
+   "conceptID": null
+  },
+  {
+   "id": "participated-good",
+   "latin": "bonum participatum",
+   "english": "participated good",
+   "definition": "A good held as a limited share of a greater good, and not in full.",
+   "example": "A lamp gives light, but only a share of the light that the sun gives.",
+   "sourceQuote": {
+    "passageID": "I-II.2.8.reply3",
+    "start": 209,
+    "end": 311
+   },
+   "conceptID": null
   }
  ],
  "termOccurrences": [
@@ -4424,6 +4632,350 @@
     "start": 449,
     "end": 457
    }
+  },
+  {
+   "termID": "natural-wealth",
+   "pointer": {
+    "passageID": "I-II.2.1.answer",
+    "start": 150,
+    "end": 164
+   }
+  },
+  {
+   "termID": "artificial-wealth",
+   "pointer": {
+    "passageID": "I-II.2.1.answer",
+    "start": 294,
+    "end": 311
+   }
+  },
+  {
+   "termID": "artificial-wealth",
+   "pointer": {
+    "passageID": "I-II.2.1.reply3",
+    "start": 120,
+    "end": 137
+   }
+  },
+  {
+   "termID": "honor",
+   "pointer": {
+    "passageID": "I-II.2.2.obj1",
+    "start": 148,
+    "end": 153
+   }
+  },
+  {
+   "termID": "honor",
+   "pointer": {
+    "passageID": "I-II.2.2.obj2",
+    "start": 143,
+    "end": 148
+   }
+  },
+  {
+   "termID": "honor",
+   "pointer": {
+    "passageID": "I-II.2.2.obj3",
+    "start": 101,
+    "end": 106
+   }
+  },
+  {
+   "termID": "honor",
+   "pointer": {
+    "passageID": "I-II.2.2.contra",
+    "start": 31,
+    "end": 36
+   }
+  },
+  {
+   "termID": "honor",
+   "pointer": {
+    "passageID": "I-II.2.2.answer",
+    "start": 45,
+    "end": 50
+   }
+  },
+  {
+   "termID": "honor",
+   "pointer": {
+    "passageID": "I-II.2.2.reply1",
+    "start": 39,
+    "end": 44
+   }
+  },
+  {
+   "termID": "honor",
+   "pointer": {
+    "passageID": "I-II.2.2.reply2",
+    "start": 0,
+    "end": 5
+   }
+  },
+  {
+   "termID": "honor",
+   "pointer": {
+    "passageID": "I-II.2.2.reply3",
+    "start": 17,
+    "end": 22
+   }
+  },
+  {
+   "termID": "excellence",
+   "pointer": {
+    "passageID": "I-II.2.2.obj2",
+    "start": 59,
+    "end": 69
+   }
+  },
+  {
+   "termID": "excellence",
+   "pointer": {
+    "passageID": "I-II.2.2.answer",
+    "start": 99,
+    "end": 109
+   }
+  },
+  {
+   "termID": "excellence",
+   "pointer": {
+    "passageID": "I-II.2.2.reply2",
+    "start": 44,
+    "end": 54
+   }
+  },
+  {
+   "termID": "glory",
+   "pointer": {
+    "passageID": "I-II.2.3.obj1",
+    "start": 47,
+    "end": 52
+   }
+  },
+  {
+   "termID": "glory",
+   "pointer": {
+    "passageID": "I-II.2.3.obj2",
+    "start": 139,
+    "end": 144
+   }
+  },
+  {
+   "termID": "glory",
+   "pointer": {
+    "passageID": "I-II.2.3.obj3",
+    "start": 75,
+    "end": 80
+   }
+  },
+  {
+   "termID": "glory",
+   "pointer": {
+    "passageID": "I-II.2.3.contra",
+    "start": 58,
+    "end": 63
+   }
+  },
+  {
+   "termID": "glory",
+   "pointer": {
+    "passageID": "I-II.2.3.answer",
+    "start": 48,
+    "end": 53
+   }
+  },
+  {
+   "termID": "glory",
+   "pointer": {
+    "passageID": "I-II.2.3.reply1",
+    "start": 37,
+    "end": 42
+   }
+  },
+  {
+   "termID": "glory",
+   "pointer": {
+    "passageID": "I-II.2.3.reply2",
+    "start": 36,
+    "end": 41
+   }
+  },
+  {
+   "termID": "gods-knowledge",
+   "pointer": {
+    "passageID": "I-II.2.3.answer",
+    "start": 236,
+    "end": 251
+   }
+  },
+  {
+   "termID": "principle",
+   "pointer": {
+    "passageID": "I-II.2.4.answer",
+    "start": 116,
+    "end": 125
+   }
+  },
+  {
+   "termID": "goods-of-fortune",
+   "pointer": {
+    "passageID": "I-II.2.4.answer",
+    "start": 1542,
+    "end": 1558
+   }
+  },
+  {
+   "termID": "bodily-goods",
+   "pointer": {
+    "passageID": "I-II.2.5.contra",
+    "start": 250,
+    "end": 267
+   }
+  },
+  {
+   "termID": "bodily-goods",
+   "pointer": {
+    "passageID": "I-II.2.5.answer",
+    "start": 55,
+    "end": 72
+   }
+  },
+  {
+   "termID": "external-goods",
+   "pointer": {
+    "passageID": "I-II.2.5.reply1",
+    "start": 61,
+    "end": 75
+   }
+  },
+  {
+   "termID": "delight",
+   "pointer": {
+    "passageID": "I-II.2.6.obj1",
+    "start": 363,
+    "end": 370
+   }
+  },
+  {
+   "termID": "delight",
+   "pointer": {
+    "passageID": "I-II.2.6.obj2",
+    "start": 312,
+    "end": 319
+   }
+  },
+  {
+   "termID": "delight",
+   "pointer": {
+    "passageID": "I-II.2.6.obj3",
+    "start": 89,
+    "end": 96
+   }
+  },
+  {
+   "termID": "delight",
+   "pointer": {
+    "passageID": "I-II.2.6.answer",
+    "start": 442,
+    "end": 449
+   }
+  },
+  {
+   "termID": "delight",
+   "pointer": {
+    "passageID": "I-II.2.6.reply1",
+    "start": 55,
+    "end": 62
+   }
+  },
+  {
+   "termID": "delight",
+   "pointer": {
+    "passageID": "I-II.2.6.reply2",
+    "start": 37,
+    "end": 44
+   }
+  },
+  {
+   "termID": "delight",
+   "pointer": {
+    "passageID": "I-II.2.6.reply3",
+    "start": 11,
+    "end": 18
+   }
+  },
+  {
+   "termID": "proper-accident",
+   "pointer": {
+    "passageID": "I-II.2.6.answer",
+    "start": 281,
+    "end": 296
+   }
+  },
+  {
+   "termID": "potentiality",
+   "pointer": {
+    "passageID": "I-II.2.7.answer",
+    "start": 362,
+    "end": 374
+   }
+  },
+  {
+   "termID": "universal-good",
+   "pointer": {
+    "passageID": "I-II.2.7.answer",
+    "start": 898,
+    "end": 912
+   }
+  },
+  {
+   "termID": "created-good",
+   "pointer": {
+    "passageID": "I-II.2.8.obj1",
+    "start": 24,
+    "end": 36
+   }
+  },
+  {
+   "termID": "created-good",
+   "pointer": {
+    "passageID": "I-II.2.8.obj3",
+    "start": 287,
+    "end": 299
+   }
+  },
+  {
+   "termID": "created-good",
+   "pointer": {
+    "passageID": "I-II.2.8.answer",
+    "start": 25,
+    "end": 37
+   }
+  },
+  {
+   "termID": "created-good",
+   "pointer": {
+    "passageID": "I-II.2.8.reply3",
+    "start": 0,
+    "end": 12
+   }
+  },
+  {
+   "termID": "participated-good",
+   "pointer": {
+    "passageID": "I-II.2.8.reply3",
+    "start": 213,
+    "end": 230
+   }
+  },
+  {
+   "termID": "universal-good",
+   "pointer": {
+    "passageID": "I-II.2.8.answer",
+    "start": 276,
+    "end": 290
+   }
   }
  ],
  "articleKeyTerms": [
@@ -4485,6 +5037,63 @@
     "end-for-which",
     "end-by-which",
     "last-end"
+   ]
+  },
+  {
+   "articleID": "I-II.2.1",
+   "termIDs": [
+    "natural-wealth",
+    "artificial-wealth"
+   ]
+  },
+  {
+   "articleID": "I-II.2.2",
+   "termIDs": [
+    "honor",
+    "excellence"
+   ]
+  },
+  {
+   "articleID": "I-II.2.3",
+   "termIDs": [
+    "glory",
+    "gods-knowledge"
+   ]
+  },
+  {
+   "articleID": "I-II.2.4",
+   "termIDs": [
+    "principle",
+    "goods-of-fortune"
+   ]
+  },
+  {
+   "articleID": "I-II.2.5",
+   "termIDs": [
+    "bodily-goods",
+    "external-goods"
+   ]
+  },
+  {
+   "articleID": "I-II.2.6",
+   "termIDs": [
+    "delight",
+    "proper-accident"
+   ]
+  },
+  {
+   "articleID": "I-II.2.7",
+   "termIDs": [
+    "potentiality",
+    "universal-good"
+   ]
+  },
+  {
+   "articleID": "I-II.2.8",
+   "termIDs": [
+    "created-good",
+    "participated-good",
+    "universal-good"
    ]
   }
  ],
@@ -5016,6 +5625,534 @@
    "checker1": null,
    "checker2": null,
    "version": 1
+  },
+  {
+   "id": "I-II.2.1.says",
+   "articleID": "I-II.2.1",
+   "type": "says",
+   "prompt": "Why does Aquinas rule out wealth as man's happiness?",
+   "options": [
+    "Wealth is gained unjustly more often than by honest labor",
+    "Wealth is only sought for something else, so it cannot be a last end",
+    "Wealth is too uncommon for most men to reach it at all"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.2.1.answer",
+    "start": 545,
+    "end": 686
+   },
+   "why": "Natural wealth serves the body and artificial wealth serves natural wealth, so neither can be the goal itself.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.1.means",
+   "articleID": "I-II.2.1",
+   "type": "means",
+   "prompt": "Aquinas separates natural wealth from artificial wealth. Which case is artificial wealth?",
+   "options": [
+    "A loaf of bread kept for eating",
+    "A coat kept for winter weather",
+    "Coins kept to trade for bread"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.2.1.answer",
+    "start": 288,
+    "end": 434
+   },
+   "why": "Money does not meet a bodily need directly but was invented to make exchange easy, while bread and coats serve the body at once.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.1.argues",
+   "articleID": "I-II.2.1",
+   "type": "argues",
+   "prompt": "Objection 2 says money can obtain whatever man desires. How does Aquinas reply?",
+   "options": [
+    "Money can buy every good, yet no man keeps it for long",
+    "Money buys little, because most goods are given freely",
+    "Money cannot buy spiritual things, which are not for sale"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.2.1.reply2",
+    "start": 0,
+    "end": 87
+   },
+   "why": "Goods such as wisdom are not for sale, so money does not reach everything a man desires.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.2.says",
+   "articleID": "I-II.2.2",
+   "type": "says",
+   "prompt": "Why does Aquinas rule out honor as man's happiness?",
+   "options": [
+    "Honor is often false, so it misleads men about happiness",
+    "Honor is a sign of excellence, so it results from happiness",
+    "Honor is sinful in itself, so the happy man refuses it"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.2.2.answer",
+    "start": 52,
+    "end": 212
+   },
+   "why": "Honor only marks a goodness that is already there, so it comes after happiness and cannot be its source.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.2.means",
+   "articleID": "I-II.2.2",
+   "type": "means",
+   "prompt": "Aquinas says honor attests to the excellence a man has first. Which case fits?",
+   "options": [
+    "A cheer from a crowd turns a poor firefighter into a good one",
+    "A firefighter does a rescue only so a crowd will cheer him",
+    "A town cheers a firefighter for a rescue done yesterday"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.2.2.reply2",
+    "start": 0,
+    "end": 148
+   },
+   "why": "Honor follows the excellence and does not create it, so the rescue comes first and the cheer after.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.2.argues",
+   "articleID": "I-II.2.2",
+   "type": "argues",
+   "prompt": "Objection 1 says honor is what the virtuous earn for their lives. How does Aquinas reply?",
+   "options": [
+    "They work for honor, which is their true and final reward",
+    "They work for happiness itself, and honor is only what men offer",
+    "They work for pleasure, and honor is a pleasant extra to it"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.2.2.reply1",
+    "start": 205,
+    "end": 278
+   },
+   "why": "If the virtuous worked for honor, their virtue would turn into ambition, so honor is only a gift that men add.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.3.says",
+   "articleID": "I-II.2.3",
+   "type": "says",
+   "prompt": "Why does Aquinas rule out glory as what makes a man happy?",
+   "options": [
+    "Glory is enjoyed only after death, so no living man has it",
+    "Glory is a sin of pride, so a man should never seek it",
+    "Men's praise follows a man's good, so it cannot cause it"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.2.3.answer",
+    "start": 372,
+    "end": 464
+   },
+   "why": "Human knowledge is caused by the things it knows, so it comes after a man's good and cannot produce it.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.3.means",
+   "articleID": "I-II.2.3",
+   "type": "means",
+   "prompt": "What does Aquinas mean here by glory?",
+   "options": [
+    "Being thanked in private by a few close friends",
+    "Being well known and praised by many people",
+    "Holding high office and being obeyed by many"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.2.3.answer",
+    "start": 59,
+    "end": 108
+   },
+   "why": "Glory here means being known and praised by others, so it depends on what other men think.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.3.argues",
+   "articleID": "I-II.2.3",
+   "type": "argues",
+   "prompt": "Objection 3 says happiness is the most enduring good, and fame seems to last. How does Aquinas reply?",
+   "options": [
+    "Fame lasts as long as happiness, but it is less pleasant",
+    "Fame has no stability, while happiness endures of itself",
+    "Fame is a true good that endures, so it is a part of happiness"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.2.3.reply3",
+    "start": 0,
+    "end": 68
+   },
+   "why": "A good that a false report can ruin cannot last, while happiness lasts by its own nature.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.4.says",
+   "articleID": "I-II.2.4",
+   "type": "says",
+   "prompt": "Why does Aquinas rule out power as man's happiness?",
+   "options": [
+    "Power can be used for evil as well as good, so it is no perfect good",
+    "Power always corrupts its holder, so every ruler is evil",
+    "Power is held by so few that most men could never share it"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.2.4.answer",
+    "start": 224,
+    "end": 311
+   },
+   "why": "Happiness is man's perfect good, and power is as ready to serve evil as good.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.4.means",
+   "articleID": "I-II.2.4",
+   "type": "means",
+   "prompt": "What does Aquinas mean by saying power has the nature of principle?",
+   "options": [
+    "A rule of conduct that every ruler should follow",
+    "A starting point from which actions come",
+    "A firm belief that guides a ruler's choices"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.2.4.answer",
+    "start": 92,
+    "end": 204
+   },
+   "why": "A principle in this sense is where something starts, while happiness is where action ends.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.4.argues",
+   "articleID": "I-II.2.4",
+   "type": "argues",
+   "prompt": "Objection 1 says men in power are most like God. How does Aquinas reply?",
+   "options": [
+    "Likeness in power is not enough without likeness in goodness",
+    "Rulers are like God, so their happiness is a share of His",
+    "Rulers are never like God, since no man shares His power"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.2.4.reply1",
+    "start": 120,
+    "end": 235
+   },
+   "why": "God cannot use his power badly but men can, so power without goodness does not make them like him.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.5.says",
+   "articleID": "I-II.2.5",
+   "type": "says",
+   "prompt": "Why does Aquinas rule out goods of the body as man's happiness?",
+   "options": [
+    "The body exists for the soul, so its goods serve the soul's goods",
+    "Bodily goods are shameful, so a wise man should despise them",
+    "Bodily goods belong to the animals alone, so man has none"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.2.5.answer",
+    "start": 1341,
+    "end": 1417
+   },
+   "why": "The body is there for the soul as a tool is for its user, so bodily goods serve something higher.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.5.means",
+   "articleID": "I-II.2.5",
+   "type": "means",
+   "prompt": "Aquinas says external goods are ordained to the body. Which case is an external good?",
+   "options": [
+    "A man's own sharp mind and good memory",
+    "A man's own strong legs and healthy heart",
+    "A house and food kept to protect a man's health"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.2.5.reply1",
+    "start": 0,
+    "end": 104
+   },
+   "why": "External goods are things outside a man, like a house or food, that serve his body.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.5.argues",
+   "articleID": "I-II.2.5",
+   "type": "argues",
+   "prompt": "Objection 2 says being is better than living, and living better than all that follows. How does Aquinas reply?",
+   "options": [
+    "Life is better than being, so health is the highest good",
+    "Bare being is always better than life, so health comes first",
+    "In a creature, being plus life or mind is better than bare being"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.2.5.reply2",
+    "start": 361,
+    "end": 454
+   },
+   "why": "Dionysius means being in the full sense, but a creature has only part of being, so adding life makes it better.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.6.says",
+   "articleID": "I-II.2.6",
+   "type": "says",
+   "prompt": "Why does Aquinas rule out pleasure as the thing that makes man happy?",
+   "options": [
+    "Delight results from a good and is not the essence of happiness",
+    "Delight ends at once, so a man cannot stay happy for long",
+    "Delight is a sin that leads men away from all good things"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.2.6.answer",
+    "start": 874,
+    "end": 1018
+   },
+   "why": "A man is delighted because he has a fitting good, so the delight comes after the good and is not the good itself.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.6.means",
+   "articleID": "I-II.2.6",
+   "type": "means",
+   "prompt": "What does Aquinas mean by calling delight a proper accident of happiness?",
+   "options": [
+    "It follows from happiness without being what happiness is",
+    "It is the core that makes happiness what it is",
+    "It happens by chance and may or may not go with happiness"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.2.6.answer",
+    "start": 209,
+    "end": 402
+   },
+   "why": "A trait that goes with a thing is different from what the thing is, just as laughing goes with being human without defining a man.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.6.argues",
+   "articleID": "I-II.2.6",
+   "type": "argues",
+   "prompt": "Objection 3 says all creatures want pleasure, so it must be best. How does Aquinas reply?",
+   "options": [
+    "They want delight because of a good, and not the reverse",
+    "They want delight because it is the best good there is",
+    "They want it by mistake, since beasts cannot want any good"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.2.6.reply3",
+    "start": 64,
+    "end": 124
+   },
+   "why": "Delight rests on some good that is wanted first, so wanting delight does not make delight the supreme good.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.7.says",
+   "articleID": "I-II.2.7",
+   "type": "says",
+   "prompt": "In what way does Aquinas say happiness belongs to the soul?",
+   "options": [
+    "Happiness lies wholly outside man, so the soul has no part in it",
+    "Happiness is the soul's attaining of a thing that lies outside the soul",
+    "Happiness is the soul itself, since the soul is man's highest good"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.2.7.answer",
+    "start": 1483,
+    "end": 1626
+   },
+   "why": "The attaining happens in the soul, but the thing attained, which makes him happy, is not part of the soul.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.7.means",
+   "articleID": "I-II.2.7",
+   "type": "means",
+   "prompt": "Aquinas says the soul is in potentiality. Which case fits this?",
+   "options": [
+    "A student who can learn Latin but does not know it yet",
+    "A scholar who is reading Latin aloud right now",
+    "A scholar who has forgotten Latin and cannot relearn it"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.2.7.answer",
+    "start": 302,
+    "end": 439
+   },
+   "why": "Being able to know something is not yet knowing it, and the soul can become both knowing and virtuous.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.7.argues",
+   "articleID": "I-II.2.7",
+   "type": "argues",
+   "prompt": "Objection 2 says man loves himself more than the good he wants for himself. How does Aquinas reply?",
+   "options": [
+    "He loves happiness as the good he wants and himself as the one he wants it for",
+    "He loves happiness most, because it is a part of himself",
+    "He loves himself most, so happiness must lie in his own soul"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.2.7.reply2",
+    "start": 47,
+    "end": 157
+   },
+   "why": "These are two kinds of love, so loving himself as a friend does not make happiness a good of himself.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.8.says",
+   "articleID": "I-II.2.8",
+   "type": "says",
+   "prompt": "Why does Aquinas rule out any created good as man's happiness?",
+   "options": [
+    "Created goods are shared by all men, so none is man's own",
+    "Only the universal good can quiet the will, and only God is that",
+    "Created goods perish, so no one may rely on any of them"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.2.8.answer",
+    "start": 376,
+    "end": 487
+   },
+   "why": "The will wants good without limit and every creature has only a limited share of goodness.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.8.means",
+   "articleID": "I-II.2.8",
+   "type": "means",
+   "prompt": "What does Aquinas mean by a participated good?",
+   "options": [
+    "A good that a man shares out freely among his friends",
+    "A good a thing has in a limited share, not in full",
+    "A good that several people are able to own together"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.2.8.reply3",
+    "start": 209,
+    "end": 311
+   },
+   "why": "A participated good is only a limited share of goodness, like the goodness of an angel or of the whole universe.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.2.8.argues",
+   "articleID": "I-II.2.8",
+   "type": "argues",
+   "prompt": "Objection 3 says man's desire cannot go past his capacity. How does Aquinas reply?",
+   "options": [
+    "Man can hold only a finite good, so his desire is also finite",
+    "Man can hold a created good in himself, but he can desire an infinite one",
+    "Man's desire is greater than his capacity, so it is never filled"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.2.8.reply3",
+    "start": 116,
+    "end": 203
+   },
+   "why": "A created good fills what a man can hold inside himself, but his will aims at a good without limit outside himself.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
   }
  ],
  "readingOrder": [
@@ -5058,6 +6195,46 @@
    "section": "happiness",
    "order": 8,
    "articleID": "I-II.1.8"
+  },
+  {
+   "section": "happiness",
+   "order": 9,
+   "articleID": "I-II.2.1"
+  },
+  {
+   "section": "happiness",
+   "order": 10,
+   "articleID": "I-II.2.2"
+  },
+  {
+   "section": "happiness",
+   "order": 11,
+   "articleID": "I-II.2.3"
+  },
+  {
+   "section": "happiness",
+   "order": 12,
+   "articleID": "I-II.2.4"
+  },
+  {
+   "section": "happiness",
+   "order": 13,
+   "articleID": "I-II.2.5"
+  },
+  {
+   "section": "happiness",
+   "order": 14,
+   "articleID": "I-II.2.6"
+  },
+  {
+   "section": "happiness",
+   "order": 15,
+   "articleID": "I-II.2.7"
+  },
+  {
+   "section": "happiness",
+   "order": 16,
+   "articleID": "I-II.2.8"
   }
  ],
  "concepts": [
@@ -5162,6 +6339,118 @@
    "branch": "Last End",
    "parentIDs": [
     "end-for-which"
+   ]
+  },
+  {
+   "id": "natural-wealth",
+   "branch": "False Happiness",
+   "parentIDs": [
+    "happiness"
+   ]
+  },
+  {
+   "id": "artificial-wealth",
+   "branch": "False Happiness",
+   "parentIDs": [
+    "natural-wealth"
+   ]
+  },
+  {
+   "id": "honor",
+   "branch": "False Happiness",
+   "parentIDs": [
+    "happiness"
+   ]
+  },
+  {
+   "id": "excellence",
+   "branch": "False Happiness",
+   "parentIDs": [
+    "honor"
+   ]
+  },
+  {
+   "id": "glory",
+   "branch": "False Happiness",
+   "parentIDs": [
+    "honor"
+   ]
+  },
+  {
+   "id": "gods-knowledge",
+   "branch": "False Happiness",
+   "parentIDs": [
+    "glory"
+   ]
+  },
+  {
+   "id": "principle",
+   "branch": "False Happiness",
+   "parentIDs": [
+    "happiness"
+   ]
+  },
+  {
+   "id": "goods-of-fortune",
+   "branch": "False Happiness",
+   "parentIDs": [
+    "happiness"
+   ]
+  },
+  {
+   "id": "bodily-goods",
+   "branch": "False Happiness",
+   "parentIDs": [
+    "happiness"
+   ]
+  },
+  {
+   "id": "external-goods",
+   "branch": "False Happiness",
+   "parentIDs": [
+    "bodily-goods"
+   ]
+  },
+  {
+   "id": "delight",
+   "branch": "False Happiness",
+   "parentIDs": [
+    "happiness"
+   ]
+  },
+  {
+   "id": "proper-accident",
+   "branch": "False Happiness",
+   "parentIDs": [
+    "delight"
+   ]
+  },
+  {
+   "id": "potentiality",
+   "branch": "Last End",
+   "parentIDs": [
+    "last-end"
+   ]
+  },
+  {
+   "id": "universal-good",
+   "branch": "Last End",
+   "parentIDs": [
+    "perfect-good"
+   ]
+  },
+  {
+   "id": "created-good",
+   "branch": "Last End",
+   "parentIDs": [
+    "universal-good"
+   ]
+  },
+  {
+   "id": "participated-good",
+   "branch": "Last End",
+   "parentIDs": [
+    "created-good"
    ]
   }
  ]
