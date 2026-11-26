@@ -195,7 +195,7 @@
    "number": 1,
    "title": "Whether Happiness Is Something Uncreated?",
    "wordCount": 410,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.3.2",
@@ -203,7 +203,7 @@
    "number": 2,
    "title": "Whether Happiness Is an Operation?",
    "wordCount": 1008,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.3.3",
@@ -211,7 +211,7 @@
    "number": 3,
    "title": "Whether Happiness Is an Operation of the Sensitive Part, or of the Intellective Part Only?",
    "wordCount": 522,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.3.4",
@@ -219,7 +219,7 @@
    "number": 4,
    "title": "Whether, If Happiness Is in the Intellective Part, It Is an Operation of the Intellect or of the Will?",
    "wordCount": 967,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.3.5",
@@ -227,7 +227,7 @@
    "number": 5,
    "title": "Whether Happiness Is an Operation of the Speculative, or of the Practical Intellect?",
    "wordCount": 728,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.3.6",
@@ -235,7 +235,7 @@
    "number": 6,
    "title": "Whether Happiness Consists in the Consideration of Speculative Sciences?",
    "wordCount": 655,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.3.7",
@@ -243,7 +243,7 @@
    "number": 7,
    "title": "Whether Happiness Consists in the Knowledge of Separate Substances, Namely, Angels?",
    "wordCount": 617,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.3.8",
@@ -251,7 +251,7 @@
    "number": 8,
    "title": "Whether Man's Happiness Consists in the Vision of the Divine Essence?",
    "wordCount": 622,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.4.1",
@@ -4102,6 +4102,227 @@
     "end": 311
    },
    "conceptID": null
+  },
+  {
+   "id": "uncreated-good",
+   "latin": "bonum increatum",
+   "english": "uncreated good",
+   "definition": "A good that no one made. It is God, who is the goal man is reaching for.",
+   "example": "A farmer works for a harvest that is made. A believer prays to God, who was never made.",
+   "sourceQuote": {
+    "passageID": "I-II.3.1.answer",
+    "start": 391,
+    "end": 466
+   },
+   "conceptID": null
+  },
+  {
+   "id": "participation",
+   "latin": "participatio",
+   "english": "participation",
+   "definition": "Having something by sharing in what belongs to another by nature, and not by being it oneself.",
+   "example": "A room is warm because it shares a fire's heat. The fire is hot by its own nature.",
+   "sourceQuote": {
+    "passageID": "I-II.3.1.reply1",
+    "start": 143,
+    "end": 209
+   },
+   "conceptID": null
+  },
+  {
+   "id": "operation",
+   "latin": "operatio",
+   "english": "operation",
+   "definition": "What a being does when it uses a power it has, such as to see, understand or will.",
+   "example": "Working out a puzzle in your head is an operation of the mind.",
+   "sourceQuote": {
+    "passageID": "I-II.3.2.answer",
+    "start": 651,
+    "end": 719
+   },
+   "conceptID": null
+  },
+  {
+   "id": "second-act",
+   "latin": "actus secundus",
+   "english": "second act",
+   "definition": "A power at work, as against merely having the power.",
+   "example": "Knowing French is the first act. Speaking French at this moment is the second act.",
+   "sourceQuote": {
+    "passageID": "I-II.3.2.answer",
+    "start": 399,
+    "end": 420
+   },
+   "conceptID": null
+  },
+  {
+   "id": "phantasm",
+   "latin": "phantasma",
+   "english": "phantasm",
+   "definition": "An image in the mind formed from what the senses took in.",
+   "example": "With your eyes closed, you picture your mother's kitchen.",
+   "sourceQuote": {
+    "passageID": "I-II.3.3.obj1",
+    "start": 252,
+    "end": 291
+   },
+   "conceptID": null
+  },
+  {
+   "id": "imperfect-happiness",
+   "latin": "beatitudo imperfecta",
+   "english": "imperfect happiness",
+   "definition": "A real but partial share of happiness, of the kind a man can have in this present life.",
+   "example": "A man who loves his work and his family has a part of what happiness is, but not all of it.",
+   "sourceQuote": {
+    "passageID": "I-II.3.3.reply1",
+    "start": 27,
+    "end": 136
+   },
+   "conceptID": null
+  },
+  {
+   "id": "intellect",
+   "latin": "intellectus",
+   "english": "intellect",
+   "definition": "The power by which a person understands what things are. It is not the same as cleverness.",
+   "example": "Seeing why a triangle has three sides is the intellect at work.",
+   "sourceQuote": {
+    "passageID": "I-II.3.4.reply3",
+    "start": 0,
+    "end": 53
+   },
+   "conceptID": null
+  },
+  {
+   "id": "peace",
+   "latin": "pax",
+   "english": "peace",
+   "definition": "The rest of desire once whatever hindered a person has gone and he has what he wanted.",
+   "example": "After the last exam is handed in, the student's worry stops and he can rest.",
+   "sourceQuote": {
+    "passageID": "I-II.3.4.reply1",
+    "start": 0,
+    "end": 32
+   },
+   "conceptID": null
+  },
+  {
+   "id": "speculative-intellect",
+   "latin": "intellectus speculativus",
+   "english": "speculative intellect",
+   "definition": "The intellect when it seeks to know what is true for its own sake, without aiming at any action.",
+   "example": "Wondering what the stars are made of, with no plan to do anything about it.",
+   "sourceQuote": {
+    "passageID": "I-II.3.5.answer",
+    "start": 316,
+    "end": 467
+   },
+   "conceptID": null
+  },
+  {
+   "id": "practical-intellect",
+   "latin": "intellectus practicus",
+   "english": "practical intellect",
+   "definition": "The intellect when it works out how to act. Its knowing serves a deed.",
+   "example": "Planning how to repair a leaking roof before the rain comes.",
+   "sourceQuote": {
+    "passageID": "I-II.3.5.answer",
+    "start": 865,
+    "end": 957
+   },
+   "conceptID": null
+  },
+  {
+   "id": "contemplation",
+   "latin": "contemplatio",
+   "english": "contemplation",
+   "definition": "Gazing with the mind at the truth for its own sake.",
+   "example": "Sitting quietly and taking in a beautiful proof, with no use in mind.",
+   "sourceQuote": {
+    "passageID": "I-II.3.5.answer",
+    "start": 807,
+    "end": 859
+   },
+   "conceptID": null
+  },
+  {
+   "id": "perfect-happiness",
+   "latin": "beatitudo perfecta",
+   "english": "perfect happiness",
+   "definition": "Happiness that fully reaches what happiness truly is. It is not only a likeness of it.",
+   "example": "A traveler who has finally reached home is at the end of the road. Someone who has only found a good inn has a lesser rest.",
+   "sourceQuote": {
+    "passageID": "I-II.3.6.answer",
+    "start": 96,
+    "end": 188
+   },
+   "conceptID": null
+  },
+  {
+   "id": "speculative-science",
+   "latin": "scientia speculativa",
+   "english": "speculative science",
+   "definition": "A body of knowledge sought to know the truth, and not to guide action.",
+   "example": "Astronomy is studied to know the heavens, while carpentry is studied to build.",
+   "sourceQuote": {
+    "passageID": "I-II.3.6.answer",
+    "start": 683,
+    "end": 792
+   },
+   "conceptID": null
+  },
+  {
+   "id": "separate-substances",
+   "latin": "substantiae separatae",
+   "english": "separate substances",
+   "definition": "Beings with no body, which Aquinas here names as the angels.",
+   "example": "A mind that thinks and wills but has no hands, eyes or brain, such as an angel.",
+   "sourceQuote": {
+    "passageID": "I-II.3.7.obj1",
+    "start": 47,
+    "end": 99
+   },
+   "conceptID": null
+  },
+  {
+   "id": "formal-object",
+   "latin": "obiectum formale",
+   "english": "formal object",
+   "definition": "What a power is made to reach, so that it is perfected by getting it.",
+   "example": "Color is what sight is made for. A sight that sees color is a sight at work.",
+   "sourceQuote": {
+    "passageID": "I-II.3.7.answer",
+    "start": 241,
+    "end": 279
+   },
+   "conceptID": null
+  },
+  {
+   "id": "divine-essence-vision",
+   "latin": "visio divinae essentiae",
+   "english": "vision of the Divine Essence",
+   "definition": "Knowing what God is, and not only that He is. Here the mind is joined to God as he is in himself.",
+   "example": "A man who sees an eclipse and learns what causes it has more than a man who only knows it has some cause.",
+   "sourceQuote": {
+    "passageID": "I-II.3.8.answer",
+    "start": 0,
+    "end": 94
+   },
+   "conceptID": null
+  },
+  {
+   "id": "comprehension",
+   "latin": "comprehensio",
+   "english": "comprehension",
+   "definition": "Grasping a thing fully. To see a thing is less than to comprehend it.",
+   "example": "A visitor on the shore sees the ocean but cannot take in all of it.",
+   "sourceQuote": {
+    "passageID": "I-II.3.8.reply2",
+    "start": 465,
+    "end": 509
+   },
+   "conceptID": null
   }
  ],
  "termOccurrences": [
@@ -4976,6 +5197,470 @@
     "start": 276,
     "end": 290
    }
+  },
+  {
+   "termID": "uncreated-good",
+   "pointer": {
+    "passageID": "I-II.3.1.answer",
+    "start": 439,
+    "end": 453
+   }
+  },
+  {
+   "termID": "participation",
+   "pointer": {
+    "passageID": "I-II.3.1.reply1",
+    "start": 71,
+    "end": 84
+   }
+  },
+  {
+   "termID": "operation",
+   "pointer": {
+    "passageID": "I-II.3.2.obj1",
+    "start": 39,
+    "end": 48
+   }
+  },
+  {
+   "termID": "operation",
+   "pointer": {
+    "passageID": "I-II.3.2.obj2",
+    "start": 146,
+    "end": 155
+   }
+  },
+  {
+   "termID": "operation",
+   "pointer": {
+    "passageID": "I-II.3.2.obj3",
+    "start": 121,
+    "end": 130
+   }
+  },
+  {
+   "termID": "operation",
+   "pointer": {
+    "passageID": "I-II.3.2.obj4",
+    "start": 49,
+    "end": 58
+   }
+  },
+  {
+   "termID": "operation",
+   "pointer": {
+    "passageID": "I-II.3.2.obj5",
+    "start": 99,
+    "end": 108
+   }
+  },
+  {
+   "termID": "operation",
+   "pointer": {
+    "passageID": "I-II.3.2.obj6",
+    "start": 66,
+    "end": 75
+   }
+  },
+  {
+   "termID": "operation",
+   "pointer": {
+    "passageID": "I-II.3.2.contra",
+    "start": 58,
+    "end": 67
+   }
+  },
+  {
+   "termID": "operation",
+   "pointer": {
+    "passageID": "I-II.3.2.answer",
+    "start": 100,
+    "end": 109
+   }
+  },
+  {
+   "termID": "operation",
+   "pointer": {
+    "passageID": "I-II.3.2.reply1",
+    "start": 312,
+    "end": 321
+   }
+  },
+  {
+   "termID": "operation",
+   "pointer": {
+    "passageID": "I-II.3.2.reply2",
+    "start": 448,
+    "end": 457
+   }
+  },
+  {
+   "termID": "operation",
+   "pointer": {
+    "passageID": "I-II.3.2.reply3",
+    "start": 141,
+    "end": 150
+   }
+  },
+  {
+   "termID": "operation",
+   "pointer": {
+    "passageID": "I-II.3.2.reply4",
+    "start": 270,
+    "end": 279
+   }
+  },
+  {
+   "termID": "second-act",
+   "pointer": {
+    "passageID": "I-II.3.2.answer",
+    "start": 409,
+    "end": 419
+   }
+  },
+  {
+   "termID": "phantasm",
+   "pointer": {
+    "passageID": "I-II.3.3.obj1",
+    "start": 283,
+    "end": 291
+   }
+  },
+  {
+   "termID": "imperfect-happiness",
+   "pointer": {
+    "passageID": "I-II.3.3.answer",
+    "start": 680,
+    "end": 699
+   }
+  },
+  {
+   "termID": "imperfect-happiness",
+   "pointer": {
+    "passageID": "I-II.3.3.reply1",
+    "start": 84,
+    "end": 103
+   }
+  },
+  {
+   "termID": "imperfect-happiness",
+   "pointer": {
+    "passageID": "I-II.3.3.reply2",
+    "start": 195,
+    "end": 214
+   }
+  },
+  {
+   "termID": "imperfect-happiness",
+   "pointer": {
+    "passageID": "I-II.3.3.reply3",
+    "start": 126,
+    "end": 145
+   }
+  },
+  {
+   "termID": "intellect",
+   "pointer": {
+    "passageID": "I-II.3.4.obj4",
+    "start": 213,
+    "end": 222
+   }
+  },
+  {
+   "termID": "intellect",
+   "pointer": {
+    "passageID": "I-II.3.4.contra",
+    "start": 242,
+    "end": 251
+   }
+  },
+  {
+   "termID": "intellect",
+   "pointer": {
+    "passageID": "I-II.3.4.answer",
+    "start": 1508,
+    "end": 1517
+   }
+  },
+  {
+   "termID": "intellect",
+   "pointer": {
+    "passageID": "I-II.3.4.reply3",
+    "start": 4,
+    "end": 13
+   }
+  },
+  {
+   "termID": "intellect",
+   "pointer": {
+    "passageID": "I-II.3.4.reply4",
+    "start": 223,
+    "end": 232
+   }
+  },
+  {
+   "termID": "peace",
+   "pointer": {
+    "passageID": "I-II.3.4.obj1",
+    "start": 140,
+    "end": 145
+   }
+  },
+  {
+   "termID": "peace",
+   "pointer": {
+    "passageID": "I-II.3.4.reply1",
+    "start": 0,
+    "end": 5
+   }
+  },
+  {
+   "termID": "speculative-intellect",
+   "pointer": {
+    "passageID": "I-II.3.5.obj1",
+    "start": 243,
+    "end": 264
+   }
+  },
+  {
+   "termID": "speculative-intellect",
+   "pointer": {
+    "passageID": "I-II.3.5.obj2",
+    "start": 110,
+    "end": 131
+   }
+  },
+  {
+   "termID": "speculative-intellect",
+   "pointer": {
+    "passageID": "I-II.3.5.obj3",
+    "start": 53,
+    "end": 74
+   }
+  },
+  {
+   "termID": "speculative-intellect",
+   "pointer": {
+    "passageID": "I-II.3.5.answer",
+    "start": 446,
+    "end": 467
+   }
+  },
+  {
+   "termID": "speculative-intellect",
+   "pointer": {
+    "passageID": "I-II.3.5.reply1",
+    "start": 204,
+    "end": 225
+   }
+  },
+  {
+   "termID": "speculative-intellect",
+   "pointer": {
+    "passageID": "I-II.3.5.reply2",
+    "start": 76,
+    "end": 97
+   }
+  },
+  {
+   "termID": "speculative-intellect",
+   "pointer": {
+    "passageID": "I-II.3.5.reply3",
+    "start": 268,
+    "end": 289
+   }
+  },
+  {
+   "termID": "practical-intellect",
+   "pointer": {
+    "passageID": "I-II.3.5.obj1",
+    "start": 52,
+    "end": 71
+   }
+  },
+  {
+   "termID": "practical-intellect",
+   "pointer": {
+    "passageID": "I-II.3.5.obj2",
+    "start": 50,
+    "end": 69
+   }
+  },
+  {
+   "termID": "practical-intellect",
+   "pointer": {
+    "passageID": "I-II.3.5.obj3",
+    "start": 130,
+    "end": 149
+   }
+  },
+  {
+   "termID": "practical-intellect",
+   "pointer": {
+    "passageID": "I-II.3.5.answer",
+    "start": 73,
+    "end": 92
+   }
+  },
+  {
+   "termID": "practical-intellect",
+   "pointer": {
+    "passageID": "I-II.3.5.reply1",
+    "start": 29,
+    "end": 48
+   }
+  },
+  {
+   "termID": "practical-intellect",
+   "pointer": {
+    "passageID": "I-II.3.5.reply2",
+    "start": 4,
+    "end": 23
+   }
+  },
+  {
+   "termID": "practical-intellect",
+   "pointer": {
+    "passageID": "I-II.3.5.reply3",
+    "start": 391,
+    "end": 410
+   }
+  },
+  {
+   "termID": "contemplation",
+   "pointer": {
+    "passageID": "I-II.3.5.contra",
+    "start": 37,
+    "end": 50
+   }
+  },
+  {
+   "termID": "contemplation",
+   "pointer": {
+    "passageID": "I-II.3.5.answer",
+    "start": 547,
+    "end": 560
+   }
+  },
+  {
+   "termID": "contemplation",
+   "pointer": {
+    "passageID": "I-II.3.5.reply2",
+    "start": 127,
+    "end": 140
+   }
+  },
+  {
+   "termID": "perfect-happiness",
+   "pointer": {
+    "passageID": "I-II.3.6.answer",
+    "start": 99,
+    "end": 116
+   }
+  },
+  {
+   "termID": "perfect-happiness",
+   "pointer": {
+    "passageID": "I-II.3.6.reply2",
+    "start": 12,
+    "end": 29
+   }
+  },
+  {
+   "termID": "speculative-science",
+   "pointer": {
+    "passageID": "I-II.3.6.obj1",
+    "start": 68,
+    "end": 88
+   }
+  },
+  {
+   "termID": "speculative-science",
+   "pointer": {
+    "passageID": "I-II.3.6.obj2",
+    "start": 117,
+    "end": 137
+   }
+  },
+  {
+   "termID": "speculative-science",
+   "pointer": {
+    "passageID": "I-II.3.6.obj3",
+    "start": 194,
+    "end": 214
+   }
+  },
+  {
+   "termID": "speculative-science",
+   "pointer": {
+    "passageID": "I-II.3.6.contra",
+    "start": 104,
+    "end": 124
+   }
+  },
+  {
+   "termID": "speculative-science",
+   "pointer": {
+    "passageID": "I-II.3.6.answer",
+    "start": 625,
+    "end": 645
+   }
+  },
+  {
+   "termID": "speculative-science",
+   "pointer": {
+    "passageID": "I-II.3.6.reply3",
+    "start": 71,
+    "end": 91
+   }
+  },
+  {
+   "termID": "separate-substances",
+   "pointer": {
+    "passageID": "I-II.3.7.obj1",
+    "start": 64,
+    "end": 83
+   }
+  },
+  {
+   "termID": "formal-object",
+   "pointer": {
+    "passageID": "I-II.3.7.answer",
+    "start": 252,
+    "end": 265
+   }
+  },
+  {
+   "termID": "formal-object",
+   "pointer": {
+    "passageID": "I-II.3.7.reply3",
+    "start": 366,
+    "end": 379
+   }
+  },
+  {
+   "termID": "divine-essence-vision",
+   "pointer": {
+    "passageID": "I-II.3.8.obj1",
+    "start": 59,
+    "end": 87
+   }
+  },
+  {
+   "termID": "divine-essence-vision",
+   "pointer": {
+    "passageID": "I-II.3.8.answer",
+    "start": 65,
+    "end": 93
+   }
+  },
+  {
+   "termID": "comprehension",
+   "pointer": {
+    "passageID": "I-II.3.8.reply2",
+    "start": 495,
+    "end": 506
+   }
   }
  ],
  "articleKeyTerms": [
@@ -5094,6 +5779,63 @@
     "created-good",
     "participated-good",
     "universal-good"
+   ]
+  },
+  {
+   "articleID": "I-II.3.1",
+   "termIDs": [
+    "uncreated-good",
+    "participation"
+   ]
+  },
+  {
+   "articleID": "I-II.3.2",
+   "termIDs": [
+    "operation",
+    "second-act"
+   ]
+  },
+  {
+   "articleID": "I-II.3.3",
+   "termIDs": [
+    "phantasm",
+    "imperfect-happiness"
+   ]
+  },
+  {
+   "articleID": "I-II.3.4",
+   "termIDs": [
+    "intellect",
+    "peace"
+   ]
+  },
+  {
+   "articleID": "I-II.3.5",
+   "termIDs": [
+    "speculative-intellect",
+    "practical-intellect",
+    "contemplation"
+   ]
+  },
+  {
+   "articleID": "I-II.3.6",
+   "termIDs": [
+    "perfect-happiness",
+    "speculative-science"
+   ]
+  },
+  {
+   "articleID": "I-II.3.7",
+   "termIDs": [
+    "separate-substances",
+    "formal-object"
+   ]
+  },
+  {
+   "articleID": "I-II.3.8",
+   "termIDs": [
+    "divine-essence-vision",
+    "comprehension"
    ]
   }
  ],
@@ -6153,6 +6895,534 @@
    "checker1": null,
    "checker2": null,
    "version": 1
+  },
+  {
+   "id": "I-II.3.1.says",
+   "articleID": "I-II.3.1",
+   "type": "says",
+   "prompt": "Is man's happiness something created or uncreated, according to Aquinas?",
+   "options": [
+    "It is wholly created, since it is something that exists in man himself",
+    "It is wholly uncreated, since man's happiness is the same as God",
+    "It is uncreated as to its object, God, and created as to man's attaining of him"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.3.1.answer",
+    "start": 727,
+    "end": 914
+   },
+   "why": "God is the thing man desires, which is uncreated, while the attaining of him happens in man and so is created.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.1.means",
+   "articleID": "I-II.3.1",
+   "type": "means",
+   "prompt": "Aquinas says men are happy by participation, but God by His Essence. Which case fits men's way?",
+   "options": [
+    "A room that is warm because it shares a fire's heat",
+    "A painted stove that only looks hot to the eye",
+    "A fire that is hot by its very own nature"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.3.1.reply1",
+    "start": 124,
+    "end": 209
+   },
+   "why": "A room is warm by sharing the fire's heat, as men are happy by sharing in a happiness that belongs to God by his essence.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.1.argues",
+   "articleID": "I-II.3.1",
+   "type": "argues",
+   "prompt": "Objection 2 says happiness is the supreme good, and only God is that. How does Aquinas reply?",
+   "options": [
+    "Happiness is called the supreme good because it is the attaining of it",
+    "Happiness is called the supreme good because it is the chief of man's own goods",
+    "Happiness is called the supreme good because it is God himself in man"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.3.1.reply2",
+    "start": 0,
+    "end": 102
+   },
+   "why": "Happiness is the having of the supreme good, so it can be called supreme without being a second God.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.2.says",
+   "articleID": "I-II.3.2",
+   "type": "says",
+   "prompt": "What does Aquinas conclude about the happiness that exists in man?",
+   "options": [
+    "It is a settled state, since a happy man simply possesses all good things",
+    "It is a feeling of joy, since all men judge happiness by their delight",
+    "It is an operation, since an operation is the last act of the one acting"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.3.2.answer",
+    "start": 307,
+    "end": 371
+   },
+   "why": "A thing is perfect as far as it is actual, and an operation is a being's final act, so happiness must be an operation.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.2.means",
+   "articleID": "I-II.3.2",
+   "type": "means",
+   "prompt": "Aquinas calls operation a thing's second act. Which case is the second act?",
+   "options": [
+    "A man who could learn geometry but has never tried",
+    "A man who is thinking about geometry at this moment",
+    "A man who knows geometry but is fast asleep"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.3.2.answer",
+    "start": 447,
+    "end": 546
+   },
+   "why": "Knowing something is only the ability to think about it, and the act of thinking is the second act.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.2.argues",
+   "articleID": "I-II.3.2",
+   "type": "argues",
+   "prompt": "Objection 3 says an operation goes out from a man, so it cannot be his perfection. How does Aquinas reply?",
+   "options": [
+    "Every action goes out into matter, but it still perfects the agent",
+    "Only actions that burn or cut can be the perfection of the agent",
+    "Some actions remain in the agent, such as to understand and to will"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.3.2.reply3",
+    "start": 304,
+    "end": 458
+   },
+   "why": "Understanding and willing stay inside the one who does them, so they can perfect him, unlike burning or cutting.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.3.says",
+   "articleID": "I-II.3.3",
+   "type": "says",
+   "prompt": "What part does Aquinas give the operation of the senses in happiness?",
+   "options": [
+    "It is the essence of happiness, since the senses are the surest way to a good",
+    "It has no place at all, since happiness belongs to the mind alone",
+    "It is not the essence, but it comes before happiness here and follows it in heaven"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.3.3.answer",
+    "start": 549,
+    "end": 650
+   },
+   "why": "Happiness is essentially union with God, which the senses cannot give, though the mind needs them here and the body shares in heaven.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.3.means",
+   "articleID": "I-II.3.3",
+   "type": "means",
+   "prompt": "What does Aquinas mean here by imperfect happiness?",
+   "options": [
+    "A happiness that lasts only a few days before it ends",
+    "A real but partial happiness, such as a man can have now",
+    "A false happiness that only pretends to be the real thing"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.3.3.answer",
+    "start": 680,
+    "end": 732
+   },
+   "why": "Imperfect happiness is a real share in happiness that can be had in this life, though it falls short of the full thing.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.3.argues",
+   "articleID": "I-II.3.3",
+   "type": "argues",
+   "prompt": "Objection 3 says happiness perfects a man in all his parts, so the senses must be perfected too. How does Aquinas reply?",
+   "options": [
+    "In perfect happiness the lower part is perfected first and the higher after it",
+    "In perfect happiness the lower part is perfected by an overflow from the higher",
+    "In perfect happiness the lower part is left behind as of no use to a man"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.3.3.reply3",
+    "start": 0,
+    "end": 114
+   },
+   "why": "In heaven the soul's happiness overflows into the body, while in this life a man is perfected from the lower part upward.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.4.says",
+   "articleID": "I-II.3.4",
+   "type": "says",
+   "prompt": "What does Aquinas say the essence of happiness consists in?",
+   "options": [
+    "An act of the will, with the intellect's knowledge following it",
+    "An act of the intellect alone, without any delight in it",
+    "An act of the intellect, with the will's delight following it"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.3.4.answer",
+    "start": 1579,
+    "end": 1721
+   },
+   "why": "The end must be made present by knowing it, and then the will rests in it with delight.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.4.means",
+   "articleID": "I-II.3.4",
+   "type": "means",
+   "prompt": "Aquinas says wishing for an end is different from attaining it. Which case fits?",
+   "options": [
+    "A hungry man is fed at the moment he decides to want bread",
+    "A hungry man wants bread but is fed only when he eats it",
+    "A hungry man is fed as soon as he knows where bread is sold"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.3.4.answer",
+    "start": 1241,
+    "end": 1345
+   },
+   "why": "Wanting something does not put it in your hands, so a man has what he wants only when he gets hold of it.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.4.argues",
+   "articleID": "I-II.3.4",
+   "type": "argues",
+   "prompt": "Objection 1 says happiness is peace, and peace belongs to the will. How does Aquinas reply?",
+   "options": [
+    "Peace belongs to the will, so it is the whole of happiness",
+    "Peace comes before and after happiness but is not its essence",
+    "Peace is the essence of happiness, but it is found in the intellect"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.3.4.reply1",
+    "start": 0,
+    "end": 138
+   },
+   "why": "Peace is the removal of what hinders the end before it is reached, and the rest of desire after it is reached.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.5.says",
+   "articleID": "I-II.3.5",
+   "type": "says",
+   "prompt": "In which use of the intellect does Aquinas say happiness chiefly consists?",
+   "options": [
+    "In both kinds of intellect together and in equal measure",
+    "In the practical intellect rather than the speculative one",
+    "In the speculative intellect rather than the practical one"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.3.5.answer",
+    "start": 0,
+    "end": 93
+   },
+   "why": "Man's highest power is the intellect and its highest object is the Divine Good, which is reached by contemplating and not by acting.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.5.means",
+   "articleID": "I-II.3.5",
+   "type": "means",
+   "prompt": "What does Aquinas mean by contemplation here?",
+   "options": [
+    "Asking God for the help a man needs in daily trouble",
+    "Gazing with the mind at the highest truth for its own sake",
+    "Working out how best to carry out a plan of action"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.3.5.answer",
+    "start": 807,
+    "end": 957
+   },
+   "why": "Contemplation is wanted for itself, while planning is wanted only for the deed it leads to.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.5.argues",
+   "articleID": "I-II.3.5",
+   "type": "argues",
+   "prompt": "Objection 3 says the practical intellect deals with man himself, so it gives happiness. How does Aquinas reply?",
+   "options": [
+    "Man's last end is the good of his city, so the practical intellect reaches it",
+    "Man's last end is himself, so the practical intellect is the one that reaches it",
+    "Man's last end is God, outside himself, so the speculative intellect reaches it"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.3.5.reply3",
+    "start": 157,
+    "end": 289
+   },
+   "why": "The practical intellect would give happiness only if man were his own end, but his end is God, whom he reaches by contemplating.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.6.says",
+   "articleID": "I-II.3.6",
+   "type": "says",
+   "prompt": "What does Aquinas say about speculative sciences and man's final happiness?",
+   "options": [
+    "They give no share in happiness at all, since they only use the senses",
+    "They cannot make perfect happiness, though they give a share in it",
+    "They are perfect happiness, since the mind is perfected by knowing truth"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.3.6.answer",
+    "start": 2052,
+    "end": 2346
+   },
+   "why": "Their first principles come from the senses, so they cannot lead past sensible things to God, yet they give a taste of true happiness.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.6.means",
+   "articleID": "I-II.3.6",
+   "type": "means",
+   "prompt": "What does Aquinas mean by perfect happiness?",
+   "options": [
+    "A happiness that fully reaches what happiness really is",
+    "A happiness that a man earns by his own best effort",
+    "A happiness that a man feels with no pain at all"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.3.6.answer",
+    "start": 92,
+    "end": 188
+   },
+   "why": "Perfect happiness is the one that reaches the true meaning of happiness, while imperfect happiness only shares some likeness of it.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.6.argues",
+   "articleID": "I-II.3.6",
+   "type": "argues",
+   "prompt": "Objection 2 says men naturally desire to know, so knowing is happiness. How does Aquinas reply?",
+   "options": [
+    "Men naturally desire not only perfect happiness but any likeness of it",
+    "Men naturally desire only perfect happiness and nothing short of it",
+    "Men naturally desire knowing only as a means to wealth and honor"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.3.6.reply2",
+    "start": 0,
+    "end": 96
+   },
+   "why": "A taste of happiness is also wanted by nature, so wanting to know shows only that knowing is a likeness of happiness.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.7.says",
+   "articleID": "I-II.3.7",
+   "type": "says",
+   "prompt": "What does Aquinas say about contemplating the angels and man's happiness?",
+   "options": [
+    "It gives an imperfect happiness above science, while only God makes man perfectly happy",
+    "It gives a perfect happiness, because angels stand just above man in nature",
+    "It gives no happiness at all, because angels are only creatures"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.3.7.answer",
+    "start": 752,
+    "end": 1001
+   },
+   "why": "Angels have being and truth only by participation, so they cannot fully perfect the mind, though knowing them is still a higher good than science.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.7.means",
+   "articleID": "I-II.3.7",
+   "type": "means",
+   "prompt": "What does Aquinas mean by the proper formal object of a power?",
+   "options": [
+    "The first thing a power happens to meet, as sight meets a wall",
+    "The kind of thing a power is made for, as sight is made for color",
+    "The tool a power uses to do its work, as sight uses a lens"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.3.7.answer",
+    "start": 165,
+    "end": 293
+   },
+   "why": "A power is perfected by getting what it is made for, as the eye is by color, so the mind is perfected by truth.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.7.argues",
+   "articleID": "I-II.3.7",
+   "type": "argues",
+   "prompt": "Objection 2 says man's knowledge begins from the angels, so he is perfected by uniting with them. How does Aquinas reply?",
+   "options": [
+    "The soul has no source above itself, and gets its light from its own work",
+    "The angels are the first source of the soul and its light, and God only guides them",
+    "God is the first source of the soul and its light, and angels only serve"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.3.7.reply2",
+    "start": 296,
+    "end": 490
+   },
+   "why": "God made the soul and lights its mind, while an angel only helps as his servant.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.8.says",
+   "articleID": "I-II.3.8",
+   "type": "says",
+   "prompt": "Why does Aquinas place perfect happiness in the vision of God's essence?",
+   "options": [
+    "Because a man who knows only that God is still wants to know what he is",
+    "Because a man who sees God's essence comes to know all that God knows",
+    "Because God has promised that men will see him, which no reason can show"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.3.8.answer",
+    "start": 905,
+    "end": 989
+   },
+   "why": "While he knows only that a cause exists, his desire is not at rest, so only seeing what God is can complete him.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.8.means",
+   "articleID": "I-II.3.8",
+   "type": "means",
+   "prompt": "In Aquinas's eclipse example, which man has what the vision of God's essence gives?",
+   "options": [
+    "A man who knows the eclipse has a cause, so his wondering goes on",
+    "A man who learns what causes the eclipse, so his wondering ends",
+    "A man who forgets the eclipse, so his wondering ends"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.3.8.answer",
+    "start": 1297,
+    "end": 1384
+   },
+   "why": "Wonder stops only when a man learns what the cause is, just as desire about God stops only when he sees what God is.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.3.8.argues",
+   "articleID": "I-II.3.8",
+   "type": "argues",
+   "prompt": "Objection 2 says seeing God's Essence is the perfection of the Divine intellect, so man cannot have it. How does Aquinas reply?",
+   "options": [
+    "Man sees something other than God sees, so his happiness is another kind",
+    "Man does not see it at all, and rests content with a lesser good",
+    "Man sees the same thing God sees, but he does not comprehend it as God does"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.3.8.reply2",
+    "start": 427,
+    "end": 592
+   },
+   "why": "The end is the same thing for all, but God grasps it fully while a man or angel sees it without fully grasping it.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
   }
  ],
  "readingOrder": [
@@ -6235,6 +7505,46 @@
    "section": "happiness",
    "order": 16,
    "articleID": "I-II.2.8"
+  },
+  {
+   "section": "happiness",
+   "order": 17,
+   "articleID": "I-II.3.1"
+  },
+  {
+   "section": "happiness",
+   "order": 18,
+   "articleID": "I-II.3.2"
+  },
+  {
+   "section": "happiness",
+   "order": 19,
+   "articleID": "I-II.3.3"
+  },
+  {
+   "section": "happiness",
+   "order": 20,
+   "articleID": "I-II.3.4"
+  },
+  {
+   "section": "happiness",
+   "order": 21,
+   "articleID": "I-II.3.5"
+  },
+  {
+   "section": "happiness",
+   "order": 22,
+   "articleID": "I-II.3.6"
+  },
+  {
+   "section": "happiness",
+   "order": 23,
+   "articleID": "I-II.3.7"
+  },
+  {
+   "section": "happiness",
+   "order": 24,
+   "articleID": "I-II.3.8"
   }
  ],
  "concepts": [
@@ -6451,6 +7761,125 @@
    "branch": "Last End",
    "parentIDs": [
     "created-good"
+   ]
+  },
+  {
+   "id": "uncreated-good",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "end-for-which"
+   ]
+  },
+  {
+   "id": "participation",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "uncreated-good"
+   ]
+  },
+  {
+   "id": "operation",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "happiness"
+   ]
+  },
+  {
+   "id": "second-act",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "operation"
+   ]
+  },
+  {
+   "id": "phantasm",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "operation"
+   ]
+  },
+  {
+   "id": "imperfect-happiness",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "happiness"
+   ]
+  },
+  {
+   "id": "intellect",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "operation"
+   ]
+  },
+  {
+   "id": "peace",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "delight"
+   ]
+  },
+  {
+   "id": "speculative-intellect",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "intellect"
+   ]
+  },
+  {
+   "id": "practical-intellect",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "intellect"
+   ]
+  },
+  {
+   "id": "contemplation",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "speculative-intellect"
+   ]
+  },
+  {
+   "id": "perfect-happiness",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "happiness"
+   ]
+  },
+  {
+   "id": "speculative-science",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "speculative-intellect"
+   ]
+  },
+  {
+   "id": "separate-substances",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "created-good"
+   ]
+  },
+  {
+   "id": "formal-object",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "intellect"
+   ]
+  },
+  {
+   "id": "divine-essence-vision",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "perfect-happiness"
+   ]
+  },
+  {
+   "id": "comprehension",
+   "branch": "What Happiness Is",
+   "parentIDs": [
+    "divine-essence-vision"
    ]
   }
  ]
