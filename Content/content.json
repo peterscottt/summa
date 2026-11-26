@@ -83,7 +83,7 @@
    "number": 3,
    "title": "Whether Human Acts Are Specified by Their End?",
    "wordCount": 713,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.1.4",
@@ -91,7 +91,7 @@
    "number": 4,
    "title": "Whether There Is One Last End of Human Life?",
    "wordCount": 888,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.1.5",
@@ -99,7 +99,7 @@
    "number": 5,
    "title": "Whether One Man Can Have Several Last Ends?",
    "wordCount": 764,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.1.6",
@@ -107,7 +107,7 @@
    "number": 6,
    "title": "Whether Man Wills All, Whatsoever He Wills, for the Last End?",
    "wordCount": 467,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.1.7",
@@ -115,7 +115,7 @@
    "number": 7,
    "title": "Whether All Men Have the Same Last End?",
    "wordCount": 390,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.1.8",
@@ -123,7 +123,7 @@
    "number": 8,
    "title": "Whether Other Creatures Concur in That Last End?",
    "wordCount": 382,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.2.1",
@@ -3777,6 +3777,123 @@
     "end": 921
    },
    "conceptID": null
+  },
+  {
+   "id": "species",
+   "latin": "species",
+   "english": "species",
+   "definition": "The kind a thing belongs to. It tells you what the thing is.",
+   "example": "Paying a debt and bribing a judge are different kinds of act, even if both hand over money.",
+   "sourceQuote": {
+    "passageID": "I-II.1.3.answer",
+    "start": 0,
+    "end": 87
+   },
+   "conceptID": null
+  },
+  {
+   "id": "last-end",
+   "latin": "finis ultimus",
+   "english": "last end",
+   "definition": "The final goal behind everything a person wants. Nothing further is wanted beyond it.",
+   "example": "You study to pass, pass to get work, and get work to live well. Living well is where the wanting stops.",
+   "sourceQuote": {
+    "passageID": "I-II.1.4.answer",
+    "start": 1260,
+    "end": 1311
+   },
+   "conceptID": null
+  },
+  {
+   "id": "order-of-intention",
+   "latin": "ordo intentionis",
+   "english": "order of intention",
+   "definition": "The order in which ends move a person to act, starting from the last end. It runs opposite to the order in which things get done.",
+   "example": "You want a warm house, so you buy wood, so you walk to the shop. The warm house moved you first, but you reach it last.",
+   "sourceQuote": {
+    "passageID": "I-II.1.4.answer",
+    "start": 642,
+    "end": 701
+   },
+   "conceptID": null
+  },
+  {
+   "id": "perfect-good",
+   "latin": "bonum perfectum",
+   "english": "perfect good",
+   "definition": "A good that is complete, so that nothing more is needed to fulfil a person.",
+   "example": "A snack can be tasty and still leave you wanting more. A perfect good would leave you wanting nothing.",
+   "sourceQuote": {
+    "passageID": "I-II.1.5.answer",
+    "start": 664,
+    "end": 776
+   },
+   "conceptID": null
+  },
+  {
+   "id": "first-intention",
+   "latin": "prima intentio",
+   "english": "first intention",
+   "definition": "The aim you set at the start. Its pull keeps working in later steps without being thought of again.",
+   "example": "You set off to see your sister. On the road you chat about music, yet every step still takes you to her.",
+   "sourceQuote": {
+    "passageID": "I-II.1.6.reply3",
+    "start": 93,
+    "end": 221
+   },
+   "conceptID": null
+  },
+  {
+   "id": "last-end-aspect",
+   "latin": "ratio ultimi finis",
+   "english": "aspect of last end",
+   "definition": "What makes something a last end: it is the fulfilment of a person's perfection. All people want this, whatever thing they pick to supply it.",
+   "example": "Everyone wants to be well fed. One person picks bread and another picks rice.",
+   "sourceQuote": {
+    "passageID": "I-II.1.7.answer",
+    "start": 249,
+    "end": 294
+   },
+   "conceptID": null
+  },
+  {
+   "id": "happiness",
+   "latin": "beatitudo",
+   "english": "happiness",
+   "definition": "The gaining of the last end, which every person wants.",
+   "example": "Everyone wants a life that feels complete and settled. People differ on where to find it.",
+   "sourceQuote": {
+    "passageID": "I-II.1.7.contra",
+    "start": 39,
+    "end": 97
+   },
+   "conceptID": null
+  },
+  {
+   "id": "end-for-which",
+   "latin": "finis cuius",
+   "english": "end as thing",
+   "definition": "The thing itself that is the goal.",
+   "example": "For a miser, the money. For a falling stone, a lower place.",
+   "sourceQuote": {
+    "passageID": "I-II.1.8.answer",
+    "start": 108,
+    "end": 161
+   },
+   "conceptID": null
+  },
+  {
+   "id": "end-by-which",
+   "latin": "finis quo",
+   "english": "end as use",
+   "definition": "Getting and having the thing that is the goal.",
+   "example": "For a miser, owning the money. For a falling stone, being in the lower place.",
+   "sourceQuote": {
+    "passageID": "I-II.1.8.answer",
+    "start": 167,
+    "end": 203
+   },
+   "conceptID": null
   }
  ],
  "termOccurrences": [
@@ -3931,6 +4048,382 @@
     "start": 202,
     "end": 218
    }
+  },
+  {
+   "termID": "species",
+   "pointer": {
+    "passageID": "I-II.1.3.obj2",
+    "start": 38,
+    "end": 45
+   }
+  },
+  {
+   "termID": "species",
+   "pointer": {
+    "passageID": "I-II.1.3.obj3",
+    "start": 46,
+    "end": 53
+   }
+  },
+  {
+   "termID": "species",
+   "pointer": {
+    "passageID": "I-II.1.3.answer",
+    "start": 24,
+    "end": 31
+   }
+  },
+  {
+   "termID": "species",
+   "pointer": {
+    "passageID": "I-II.1.3.reply2",
+    "start": 139,
+    "end": 146
+   }
+  },
+  {
+   "termID": "species",
+   "pointer": {
+    "passageID": "I-II.1.3.reply3",
+    "start": 128,
+    "end": 135
+   }
+  },
+  {
+   "termID": "end",
+   "pointer": {
+    "passageID": "I-II.1.3.obj1",
+    "start": 57,
+    "end": 60
+   }
+  },
+  {
+   "termID": "end",
+   "pointer": {
+    "passageID": "I-II.1.3.obj2",
+    "start": 78,
+    "end": 81
+   }
+  },
+  {
+   "termID": "end",
+   "pointer": {
+    "passageID": "I-II.1.3.obj3",
+    "start": 137,
+    "end": 140
+   }
+  },
+  {
+   "termID": "end",
+   "pointer": {
+    "passageID": "I-II.1.3.contra",
+    "start": 70,
+    "end": 73
+   }
+  },
+  {
+   "termID": "end",
+   "pointer": {
+    "passageID": "I-II.1.3.answer",
+    "start": 831,
+    "end": 834
+   }
+  },
+  {
+   "termID": "end",
+   "pointer": {
+    "passageID": "I-II.1.3.reply1",
+    "start": 4,
+    "end": 7
+   }
+  },
+  {
+   "termID": "end",
+   "pointer": {
+    "passageID": "I-II.1.3.reply2",
+    "start": 4,
+    "end": 7
+   }
+  },
+  {
+   "termID": "end",
+   "pointer": {
+    "passageID": "I-II.1.3.reply3",
+    "start": 101,
+    "end": 104
+   }
+  },
+  {
+   "termID": "will",
+   "pointer": {
+    "passageID": "I-II.1.3.answer",
+    "start": 1040,
+    "end": 1044
+   }
+  },
+  {
+   "termID": "will",
+   "pointer": {
+    "passageID": "I-II.1.3.reply2",
+    "start": 70,
+    "end": 74
+   }
+  },
+  {
+   "termID": "will",
+   "pointer": {
+    "passageID": "I-II.1.3.reply3",
+    "start": 342,
+    "end": 346
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.4.obj1",
+    "start": 31,
+    "end": 39
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.4.obj3",
+    "start": 271,
+    "end": 279
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.4.contra",
+    "start": 272,
+    "end": 280
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.4.answer",
+    "start": 1090,
+    "end": 1098
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.4.reply1",
+    "start": 172,
+    "end": 180
+   }
+  },
+  {
+   "termID": "order-of-intention",
+   "pointer": {
+    "passageID": "I-II.1.4.answer",
+    "start": 595,
+    "end": 613
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.5.obj1",
+    "start": 168,
+    "end": 176
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.5.obj2",
+    "start": 195,
+    "end": 203
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.5.obj3",
+    "start": 40,
+    "end": 48
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.5.contra",
+    "start": 36,
+    "end": 44
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.5.answer",
+    "start": 504,
+    "end": 512
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.5.reply1",
+    "start": 115,
+    "end": 123
+   }
+  },
+  {
+   "termID": "perfect-good",
+   "pointer": {
+    "passageID": "I-II.1.5.answer",
+    "start": 763,
+    "end": 775
+   }
+  },
+  {
+   "termID": "perfect-good",
+   "pointer": {
+    "passageID": "I-II.1.5.reply1",
+    "start": 49,
+    "end": 61
+   }
+  },
+  {
+   "termID": "perfect-good",
+   "pointer": {
+    "passageID": "I-II.1.5.reply2",
+    "start": 123,
+    "end": 135
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.6.obj1",
+    "start": 71,
+    "end": 79
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.6.obj2",
+    "start": 185,
+    "end": 193
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.6.obj3",
+    "start": 105,
+    "end": 113
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.6.answer",
+    "start": 67,
+    "end": 75
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.6.reply1",
+    "start": 185,
+    "end": 193
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.6.reply3",
+    "start": 39,
+    "end": 47
+   }
+  },
+  {
+   "termID": "first-intention",
+   "pointer": {
+    "passageID": "I-II.1.6.reply3",
+    "start": 111,
+    "end": 126
+   }
+  },
+  {
+   "termID": "last-end-aspect",
+   "pointer": {
+    "passageID": "I-II.1.7.answer",
+    "start": 70,
+    "end": 88
+   }
+  },
+  {
+   "termID": "happiness",
+   "pointer": {
+    "passageID": "I-II.1.7.contra",
+    "start": 88,
+    "end": 97
+   }
+  },
+  {
+   "termID": "end-for-which",
+   "pointer": {
+    "passageID": "I-II.1.8.answer",
+    "start": 68,
+    "end": 77
+   }
+  },
+  {
+   "termID": "end-by-which",
+   "pointer": {
+    "passageID": "I-II.1.8.answer",
+    "start": 92,
+    "end": 100
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.8.obj1",
+    "start": 55,
+    "end": 63
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.8.obj2",
+    "start": 89,
+    "end": 97
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.8.obj3",
+    "start": 15,
+    "end": 23
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.8.contra",
+    "start": 6,
+    "end": 14
+   }
+  },
+  {
+   "termID": "last-end",
+   "pointer": {
+    "passageID": "I-II.1.8.answer",
+    "start": 449,
+    "end": 457
+   }
   }
  ],
  "articleKeyTerms": [
@@ -3948,6 +4441,50 @@
     "final-cause",
     "rational-nature",
     "natural-appetite"
+   ]
+  },
+  {
+   "articleID": "I-II.1.3",
+   "termIDs": [
+    "species",
+    "end",
+    "will"
+   ]
+  },
+  {
+   "articleID": "I-II.1.4",
+   "termIDs": [
+    "last-end",
+    "order-of-intention"
+   ]
+  },
+  {
+   "articleID": "I-II.1.5",
+   "termIDs": [
+    "last-end",
+    "perfect-good"
+   ]
+  },
+  {
+   "articleID": "I-II.1.6",
+   "termIDs": [
+    "last-end",
+    "first-intention"
+   ]
+  },
+  {
+   "articleID": "I-II.1.7",
+   "termIDs": [
+    "last-end-aspect",
+    "happiness"
+   ]
+  },
+  {
+   "articleID": "I-II.1.8",
+   "termIDs": [
+    "end-for-which",
+    "end-by-which",
+    "last-end"
    ]
   }
  ],
@@ -4083,6 +4620,402 @@
    "checker1": null,
    "checker2": null,
    "version": 1
+  },
+  {
+   "id": "I-II.1.3.says",
+   "articleID": "I-II.1.3",
+   "type": "says",
+   "prompt": "From what do human acts receive their species, according to Aquinas?",
+   "options": [
+    "From the end the will intends",
+    "From the place and time of the act",
+    "From the material the act works upon"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.1.3.answer",
+    "start": 1486,
+    "end": 1549
+   },
+   "why": "The end is both where a human act starts, as the will's object, and where it finishes, so it defines the act.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.3.means",
+   "articleID": "I-II.1.3",
+   "type": "means",
+   "prompt": "Aquinas says acts the same in natural kind can differ in moral kind by their end. Which case fits?",
+   "options": [
+    "Giving money to repay a debt or to bribe a judge",
+    "Paying for bread in cash one day and by card another",
+    "Paying one debt on Monday and another debt on Friday"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.1.3.reply3",
+    "start": 967,
+    "end": 1107
+   },
+   "why": "The same outward act is a different moral act when the will aims it at a different end.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.3.argues",
+   "articleID": "I-II.1.3",
+   "type": "argues",
+   "prompt": "Objection 1 says the end is an extrinsic cause, so it cannot specify an act. How does Aquinas reply?",
+   "options": [
+    "The end is outside the act but still names its kind",
+    "The end is only a label we add after the act is done",
+    "The end is where the act starts from and heads toward"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.1.3.reply1",
+    "start": 0,
+    "end": 105
+   },
+   "why": "An act by its nature proceeds from a source and toward a goal, so the end belongs to it.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.4.says",
+   "articleID": "I-II.1.4",
+   "type": "says",
+   "prompt": "What does Aquinas conclude about a last end of human life?",
+   "options": [
+    "Ends can go on forever, so no last end is needed",
+    "There must be a last end, since ends cannot go on forever",
+    "Each man may pick a last end or go without one"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.1.4.answer",
+    "start": 0,
+    "end": 110
+   },
+   "why": "If nothing came first among ends, nothing would move the appetite and nothing would ever begin.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.4.means",
+   "articleID": "I-II.1.4",
+   "type": "means",
+   "prompt": "In the order of intention the last end comes first. Which case fits this?",
+   "options": [
+    "You buy the flour first, then decide what the party needs",
+    "You bake the cake, then find out who is coming to eat",
+    "You decide to bake a cake for a party, then buy flour"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.1.4.answer",
+    "start": 1048,
+    "end": 1190
+   },
+   "why": "The goal you aim at moves you to start, even though you reach it last.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.4.argues",
+   "articleID": "I-II.1.4",
+   "type": "argues",
+   "prompt": "Objection 1 says good spreads itself without end, so ends go on forever. How does Aquinas reply?",
+   "options": [
+    "Good flows out without end, but ends still have a last one",
+    "Good flows out only in a fixed measure, so it has a limit",
+    "Good does not flow out at all, so nothing is diffused"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.1.4.reply1",
+    "start": 618,
+    "end": 707
+   },
+   "why": "The good flows out through the mind, which gives it a fixed form and so a limit.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.5.says",
+   "articleID": "I-II.1.5",
+   "type": "says",
+   "prompt": "Can a man's will aim at several last ends at once, according to Aquinas?",
+   "options": [
+    "No, a man's will can have only one last end",
+    "Yes, because the will stays free to choose again",
+    "Yes, if the ends do not oppose each other"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.1.5.answer",
+    "start": 0,
+    "end": 100
+   },
+   "why": "The last end must fill the appetite so fully that nothing else is left to desire.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.5.means",
+   "articleID": "I-II.1.5",
+   "type": "means",
+   "prompt": "What does Aquinas mean by a man's \"perfect good\"?",
+   "options": [
+    "Something that leaves nothing else to want",
+    "Something good that you hope to get more of",
+    "Something very pleasant that you want today"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.1.5.answer",
+    "start": 470,
+    "end": 590
+   },
+   "why": "A perfect good is complete, so wanting anything more would show that it was not yet perfect.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.5.argues",
+   "articleID": "I-II.1.5",
+   "type": "argues",
+   "prompt": "Objection 2 says things that can stand side by side can both be last ends. How does Aquinas reply?",
+   "options": [
+    "A perfect good needs nothing besides it to complete it",
+    "Only goods that oppose each other can be last ends",
+    "Two goods that agree can share one last end between them"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.1.5.reply2",
+    "start": 95,
+    "end": 198
+   },
+   "why": "If a second thing were needed to complete you, the first would not be your perfect good.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.6.says",
+   "articleID": "I-II.1.6",
+   "type": "says",
+   "prompt": "What does Aquinas conclude about the things a man wants?",
+   "options": [
+    "He wants some things for it and others for themselves",
+    "He wants only his main aims for the last end",
+    "He wants everything he wants for the last end"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.1.6.answer",
+    "start": 0,
+    "end": 76
+   },
+   "why": "Whatever he wants, he wants as good, and so as a step toward the complete good.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.6.means",
+   "articleID": "I-II.1.6",
+   "type": "means",
+   "prompt": "Aquinas says we can act for the last end while giving it no thought at each step. Which case fits this?",
+   "options": [
+    "You walk to the town only while you picture the town",
+    "You turn back each time the town slips out of mind",
+    "You keep walking to a town while chatting about other things"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.1.6.reply3",
+    "start": 292,
+    "end": 380
+   },
+   "why": "The first aim keeps working in each later step even when you are not thinking of it.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.6.argues",
+   "articleID": "I-II.1.6",
+   "type": "argues",
+   "prompt": "Objection 1 says jests are foreign to serious matter and so lie outside the last end. How does Aquinas reply?",
+   "options": [
+    "A jest serves the jester's own good through relaxation",
+    "A jest is a serious task dressed up as a joke",
+    "A jest is the one thing a man wants for no reason"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.1.6.reply1",
+    "start": 65,
+    "end": 150
+   },
+   "why": "A jest is done for the good of the one jesting, and his complete good is his last end.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.7.says",
+   "articleID": "I-II.1.7",
+   "type": "says",
+   "prompt": "In what way do all men share the same last end?",
+   "options": [
+    "All men desire the fulfilment of their own perfection",
+    "All men will in fact reach the same last end at death",
+    "All men seek their fulfilment in the very same thing"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.1.7.answer",
+    "start": 177,
+    "end": 241
+   },
+   "why": "Everyone wants his own fulfilment, but people look for it in different things.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.7.means",
+   "articleID": "I-II.1.7",
+   "type": "means",
+   "prompt": "Aquinas compares the last end to the taste of sweet things. What does the comparison show?",
+   "options": [
+    "All want the same kind of good in different things",
+    "Every man tastes the same sweetness in sweet things",
+    "Only a man with poor taste seeks a last end at all"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.1.7.answer",
+    "start": 578,
+    "end": 732
+   },
+   "why": "Everyone likes sweetness but one prefers wine and another honey, just as all men want fulfilment and differ on what gives it.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.7.argues",
+   "articleID": "I-II.1.7",
+   "type": "argues",
+   "prompt": "Objection 2 says men follow many pursuits, so they cannot share one last end. How does Aquinas reply?",
+   "options": [
+    "Pursuits differ because men have different last ends by nature",
+    "Pursuits differ because men seek the same end in different things",
+    "Pursuits differ because some men have no last end at all"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.1.7.reply2",
+    "start": 0,
+    "end": 117
+   },
+   "why": "The pursuits differ in what men chase, while the aim of finding fulfilment is the same in all.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.8.says",
+   "articleID": "I-II.1.8",
+   "type": "says",
+   "prompt": "How do other creatures relate to man's last end, according to Aquinas?",
+   "options": [
+    "They share neither the thing nor a way of gaining it",
+    "They share the thing and also man's way of gaining it",
+    "They share the thing, but not man's way of gaining it"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.1.8.answer",
+    "start": 497,
+    "end": 596
+   },
+   "why": "God is the last end of every creature, but only reasoning beings gain Him by knowing and loving Him.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.8.means",
+   "articleID": "I-II.1.8",
+   "type": "means",
+   "prompt": "Aquinas says the end of a miser is money as \"thing\" and something else as \"use.\" What is the \"use\"?",
+   "options": [
+    "Counting the money each day",
+    "Having possession of the money",
+    "Spending the money on others"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.1.8.answer",
+    "start": 341,
+    "end": 415
+   },
+   "why": "The use of an end is getting and having it, so for the miser it is owning the money.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.1.8.argues",
+   "articleID": "I-II.1.8",
+   "type": "argues",
+   "prompt": "Objection 1 says man and other things share one beginning, so they share one end. What difference does Aquinas point to?",
+   "options": [
+    "Man reaches God by merely existing and living",
+    "Man reaches God by ruling the other creatures",
+    "Man reaches God by knowing and loving Him"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.1.8.answer",
+    "start": 735,
+    "end": 822
+   },
+   "why": "Creatures without reason reach their end only by being like God in existing or living, which is a different way of gaining it.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
   }
  ],
  "readingOrder": [
@@ -4095,6 +5028,36 @@
    "section": "happiness",
    "order": 2,
    "articleID": "I-II.1.2"
+  },
+  {
+   "section": "happiness",
+   "order": 3,
+   "articleID": "I-II.1.3"
+  },
+  {
+   "section": "happiness",
+   "order": 4,
+   "articleID": "I-II.1.4"
+  },
+  {
+   "section": "happiness",
+   "order": 5,
+   "articleID": "I-II.1.5"
+  },
+  {
+   "section": "happiness",
+   "order": 6,
+   "articleID": "I-II.1.6"
+  },
+  {
+   "section": "happiness",
+   "order": 7,
+   "articleID": "I-II.1.7"
+  },
+  {
+   "section": "happiness",
+   "order": 8,
+   "articleID": "I-II.1.8"
   }
  ],
  "concepts": [
@@ -4136,6 +5099,69 @@
    "branch": "Action",
    "parentIDs": [
     "final-cause"
+   ]
+  },
+  {
+   "id": "species",
+   "branch": "Action",
+   "parentIDs": [
+    "human-action"
+   ]
+  },
+  {
+   "id": "last-end",
+   "branch": "Last End",
+   "parentIDs": [
+    "end"
+   ]
+  },
+  {
+   "id": "order-of-intention",
+   "branch": "Last End",
+   "parentIDs": [
+    "last-end"
+   ]
+  },
+  {
+   "id": "perfect-good",
+   "branch": "Last End",
+   "parentIDs": [
+    "last-end"
+   ]
+  },
+  {
+   "id": "first-intention",
+   "branch": "Last End",
+   "parentIDs": [
+    "last-end"
+   ]
+  },
+  {
+   "id": "last-end-aspect",
+   "branch": "Last End",
+   "parentIDs": [
+    "perfect-good"
+   ]
+  },
+  {
+   "id": "happiness",
+   "branch": "Last End",
+   "parentIDs": [
+    "last-end"
+   ]
+  },
+  {
+   "id": "end-for-which",
+   "branch": "Last End",
+   "parentIDs": [
+    "last-end"
+   ]
+  },
+  {
+   "id": "end-by-which",
+   "branch": "Last End",
+   "parentIDs": [
+    "end-for-which"
    ]
   }
  ]

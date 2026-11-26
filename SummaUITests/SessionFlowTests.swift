@@ -142,15 +142,23 @@ final class SessionFlowTests: XCTestCase {
 
     func testReaderIsHandedToTheNextArticleWhenTimeIsLeft() {
         launch(reset: true)
-        begin(minutes: 10)
+        begin(minutes: 60)
 
         XCTAssertEqual(walkArticle(), .handoff)
         XCTAssertEqual(app.staticTexts["handoffCount"].label.lowercased(), "1 article read")
         primary.tap()
 
-        // Only two articles have lessons so far, so the section ends here.
-        XCTAssertEqual(walkArticle(), .done)
-        XCTAssertEqual(app.staticTexts["doneHeadline"].label.lowercased(), "2 articles read")
+        // Keep going with plenty of time left until the lessons run out and the section ends.
+        var articlesRead = 1
+        var stop = walkArticle()
+        articlesRead += 1
+        while stop == .handoff && articlesRead < 20 {
+            primary.tap()
+            stop = walkArticle()
+            articlesRead += 1
+        }
+        XCTAssertEqual(stop, .done)
+        XCTAssertEqual(app.staticTexts["doneHeadline"].label.lowercased(), "\(articlesRead) articles read")
         XCTAssertTrue(app.staticTexts["sectionFinished"].exists)
     }
 

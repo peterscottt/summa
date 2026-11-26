@@ -124,7 +124,7 @@ class QuizTests(unittest.TestCase):
         lesson = json.loads((ROOT / "Content/lessons/I-II.1.json").read_text(encoding="utf-8"))
         parsed = json.loads((ROOT / "scripts/out/I-II.1.json").read_text(encoding="utf-8"))
         passages = {p["id"]: p for p in parsed["passages"]}
-        self.assertEqual(len(lesson["articles"]), 2)
+        self.assertEqual(len(lesson["articles"]), 8)
         for article in lesson["articles"]:
             self.assertEqual(check_quiz(article["questions"], passages), [], article["id"])
 

@@ -92,6 +92,7 @@ After trying the app (2026-11-24):
 | 49 | The concept page leads with the plain definition, then a line from the Summa that uses the term. A concept's uses open in the Book. | Term cards keep the drawn layout for now (Peter, 2026-11-24). |
 | 50 | The machine checks for quiz questions (pipeline step 4) live in scripts/quiz_rules.py and run in the content build and in scripts/check_questions.py. "Rare word" means 6 letters or more; option lengths may differ by up to 1.5 times. | Build plan section 5. The two numbers are starting values. |
 | 51 | In the Book, an article page ends with previous and next links, and a sideways swipe does the same. The last article of a question leads to the next question's page. The question page swipes the same way. | Peter asked for tap or swipe to the next one (2026-11-25). |
+| 52 | Lessons for I-II.1 Articles 3 to 8 are drafted by Claude as placeholders, like Articles 1 and 2: nine new terms and a new "Last End" branch in the Mastery tree (Article 3 adds one term to the "Action" branch). None of it is checked by Peter or an Aquinas reader. | SUM-25. Article 8 has no replies in the text, so its "argues" question uses the answer. |
 
 ## Known rough edges
 
