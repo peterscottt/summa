@@ -104,6 +104,8 @@ final class SessionFlowTests: XCTestCase {
         app.buttons["todayButton"].tap()
         XCTAssertTrue(primary.waitForExistence(timeout: 5))
         XCTAssertFalse(primary.isEnabled)
+        // The pace chosen at signup is shown as a reminder; the minutes still start blank.
+        XCTAssertEqual(app.staticTexts["paceGoal"].label, "Your goal is 15 minutes a day")
 
         app.otherElements["minutesBar"].coordinate(withNormalizedOffset: CGVector(dx: 10.0 / 60, dy: 0.25)).tap()
         XCTAssertFalse(primary.isEnabled, "Minutes alone must not unlock Begin")

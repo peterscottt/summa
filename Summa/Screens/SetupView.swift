@@ -39,6 +39,12 @@ struct SetupView: View {
                     .accessibilityHidden(true)
                     MinutesBar(minutes: $minutes)
                         .padding(.top, 8)
+                    Text("Your goal is \(model.minutesPerDay) minutes a day")
+                        .font(Theme.serif(15))
+                        .foregroundStyle(Theme.quiet)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 10)
+                        .accessibilityIdentifier("paceGoal")
                     SectionLabel(title: "Intention").padding(.top, 30)
                     TextField(
                         "",
