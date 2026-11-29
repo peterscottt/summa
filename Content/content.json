@@ -259,7 +259,7 @@
    "number": 1,
    "title": "Whether Delight Is Required for Happiness?",
    "wordCount": 429,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.4.2",
@@ -267,7 +267,7 @@
    "number": 2,
    "title": "Whether in Happiness Vision Ranks Before Delight?",
    "wordCount": 518,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.4.3",
@@ -275,7 +275,7 @@
    "number": 3,
    "title": "Whether Comprehension Is Necessary for Happiness?",
    "wordCount": 642,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.4.4",
@@ -283,7 +283,7 @@
    "number": 4,
    "title": "Whether Rectitude of the Will Is Necessary for Happiness?",
    "wordCount": 551,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.4.5",
@@ -291,7 +291,7 @@
    "number": 5,
    "title": "Whether the Body Is Necessary for Man's Happiness?",
    "wordCount": 1540,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.4.6",
@@ -299,7 +299,7 @@
    "number": 6,
    "title": "Whether Perfection of the Body Is Necessary for Happiness?",
    "wordCount": 655,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.4.7",
@@ -307,7 +307,7 @@
    "number": 7,
    "title": "Whether Any External Goods Are Necessary for Happiness?",
    "wordCount": 642,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.4.8",
@@ -315,7 +315,7 @@
    "number": 8,
    "title": "Whether the Fellowship of Friends Is Necessary for Happiness?",
    "wordCount": 474,
-   "hasLesson": false
+   "hasLesson": true
   },
   {
    "id": "I-II.5.1",
@@ -4323,6 +4323,214 @@
     "end": 509
    },
    "conceptID": null
+  },
+  {
+   "id": "concomitant",
+   "latin": "concomitans",
+   "english": "concomitant (going along with)",
+   "definition": "Something that comes along with another thing and cannot be left out of it, though it is not the thing itself.",
+   "example": "Heat goes along with a fire. A fire without heat would not be a fire.",
+   "sourceQuote": {
+    "passageID": "I-II.4.1.answer",
+    "start": 317,
+    "end": 345
+   },
+   "conceptID": null
+  },
+  {
+   "id": "appetite-at-rest",
+   "latin": "quies appetitus",
+   "english": "appetite at rest",
+   "definition": "The settled feeling of wanting nothing more because the good you wanted is now yours.",
+   "example": "A boy who wanted bread sits back content once the bread is in his hands.",
+   "sourceQuote": {
+    "passageID": "I-II.4.1.answer",
+    "start": 454,
+    "end": 517
+   },
+   "conceptID": null
+  },
+  {
+   "id": "vision",
+   "latin": "visio",
+   "english": "vision",
+   "definition": "The act of the intellect that sees its goal, and so makes the goal present to the mind.",
+   "example": "Seeing a friend at the station is what first makes the meeting real.",
+   "sourceQuote": {
+    "passageID": "I-II.4.2.answer",
+    "start": 121,
+    "end": 167
+   },
+   "conceptID": null
+  },
+  {
+   "id": "sensitive-appetite",
+   "latin": "appetitus sensitivus",
+   "english": "sensitive appetite",
+   "definition": "The desire that follows the senses, which reach only a particular pleasant thing.",
+   "example": "A dog wants the smell of meat, and does not ask what is good in general.",
+   "sourceQuote": {
+    "passageID": "I-II.4.2.reply2",
+    "start": 137,
+    "end": 192
+   },
+   "conceptID": null
+  },
+  {
+   "id": "holding-present",
+   "latin": "comprehensio",
+   "english": "comprehension as holding",
+   "definition": "Here comprehension means holding something that is already present and yours. It does not mean grasping every part of it.",
+   "example": "A runner who catches the one he chased now has him in hand.",
+   "sourceQuote": {
+    "passageID": "I-II.4.3.reply1",
+    "start": 227,
+    "end": 313
+   },
+   "conceptID": null
+  },
+  {
+   "id": "hope",
+   "latin": "spes",
+   "english": "hope",
+   "definition": "The leaning of a person toward a good that he can reach but cannot yet have.",
+   "example": "A student who is sure he can pass, but has not yet sat the exam.",
+   "sourceQuote": {
+    "passageID": "I-II.4.3.answer",
+    "start": 883,
+    "end": 949
+   },
+   "conceptID": null
+  },
+  {
+   "id": "rectitude-of-will",
+   "latin": "rectitudo voluntatis",
+   "english": "rectitude of will",
+   "definition": "A will that is rightly ordered, so that it loves things in the right place under the last end.",
+   "example": "A man who loves his job but puts his family first has a rightly ordered will.",
+   "sourceQuote": {
+    "passageID": "I-II.4.4.answer",
+    "start": 0,
+    "end": 80
+   },
+   "conceptID": null
+  },
+  {
+   "id": "ordained-to-end",
+   "latin": "ordo ad finem",
+   "english": "ordered to the end",
+   "definition": "Being rightly directed toward a goal, so that one can reach it.",
+   "example": "A traveler who faces the right road is ordered to the town he seeks.",
+   "sourceQuote": {
+    "passageID": "I-II.4.4.answer",
+    "start": 350,
+    "end": 406
+   },
+   "conceptID": null
+  },
+  {
+   "id": "separated-soul",
+   "latin": "anima separata",
+   "english": "separated soul",
+   "definition": "The human soul after death, when it lives apart from its body.",
+   "example": "A person's soul in the time between death and the rising of the body.",
+   "sourceQuote": {
+    "passageID": "I-II.4.5.answer",
+    "start": 2151,
+    "end": 2189
+   },
+   "conceptID": null
+  },
+  {
+   "id": "well-being",
+   "latin": "bene esse",
+   "english": "well-being",
+   "definition": "What a thing needs, not to be what it is, but to be at its best.",
+   "example": "A runner is still a runner with a sore leg, but he runs best when it is well.",
+   "sourceQuote": {
+    "passageID": "I-II.4.5.answer",
+    "start": 2382,
+    "end": 2413
+   },
+   "conceptID": null
+  },
+  {
+   "id": "spiritual-body",
+   "latin": "corpus spirituale",
+   "english": "spiritual body",
+   "definition": "The risen body of the blessed, which no longer weighs on the soul because it is wholly under the spirit.",
+   "example": "A horse that obeys its rider at a touch, with no struggle.",
+   "sourceQuote": {
+    "passageID": "I-II.4.6.reply3",
+    "start": 156,
+    "end": 218
+   },
+   "conceptID": null
+  },
+  {
+   "id": "overflow",
+   "latin": "redundantia",
+   "english": "overflow",
+   "definition": "The happiness of the soul spilling over into the body, so the body shares in it.",
+   "example": "A full cup runs over and wets the table beneath.",
+   "sourceQuote": {
+    "passageID": "I-II.4.6.answer",
+    "start": 1562,
+    "end": 1602
+   },
+   "conceptID": null
+  },
+  {
+   "id": "instrument",
+   "latin": "instrumentum",
+   "english": "instrument",
+   "definition": "A thing used to help do some work, but which is not itself the aim of the work.",
+   "example": "A hammer helps a man build, but he does not build in order to have a hammer.",
+   "sourceQuote": {
+    "passageID": "I-II.4.7.answer",
+    "start": 138,
+    "end": 176
+   },
+   "conceptID": null
+  },
+  {
+   "id": "animal-life",
+   "latin": "vita animalis",
+   "english": "animal life",
+   "definition": "Life of the body as it is now, which needs food and shelter and works through the animal body.",
+   "example": "Eating, sleeping and keeping warm belong to the animal life.",
+   "sourceQuote": {
+    "passageID": "I-II.4.7.answer",
+    "start": 1078,
+    "end": 1114
+   },
+   "conceptID": null
+  },
+  {
+   "id": "fellowship-of-friends",
+   "latin": "consortium amicorum",
+   "english": "fellowship of friends",
+   "definition": "The company of friends, who help one another to do good.",
+   "example": "Friends who study together help each other finish the work.",
+   "sourceQuote": {
+    "passageID": "I-II.4.8.answer",
+    "start": 787,
+    "end": 852
+   },
+   "conceptID": null
+  },
+  {
+   "id": "charity",
+   "latin": "caritas",
+   "english": "charity",
+   "definition": "The love by which a person loves God above all and loves his neighbor for God's sake.",
+   "example": "A man who helps a stranger because he loves God is acting from charity.",
+   "sourceQuote": {
+    "passageID": "I-II.4.8.reply3",
+    "start": 0,
+    "end": 110
+   },
+   "conceptID": null
   }
  ],
  "termOccurrences": [
@@ -5661,6 +5869,358 @@
     "start": 495,
     "end": 506
    }
+  },
+  {
+   "termID": "concomitant",
+   "pointer": {
+    "passageID": "I-II.4.1.answer",
+    "start": 330,
+    "end": 339
+   }
+  },
+  {
+   "termID": "concomitant",
+   "pointer": {
+    "passageID": "I-II.4.1.reply3",
+    "start": 16,
+    "end": 25
+   }
+  },
+  {
+   "termID": "appetite-at-rest",
+   "pointer": {
+    "passageID": "I-II.4.1.answer",
+    "start": 474,
+    "end": 496
+   }
+  },
+  {
+   "termID": "vision",
+   "pointer": {
+    "passageID": "I-II.4.2.obj1",
+    "start": 54,
+    "end": 60
+   }
+  },
+  {
+   "termID": "vision",
+   "pointer": {
+    "passageID": "I-II.4.2.obj2",
+    "start": 417,
+    "end": 423
+   }
+  },
+  {
+   "termID": "vision",
+   "pointer": {
+    "passageID": "I-II.4.2.obj3",
+    "start": 9,
+    "end": 15
+   }
+  },
+  {
+   "termID": "vision",
+   "pointer": {
+    "passageID": "I-II.4.2.contra",
+    "start": 42,
+    "end": 48
+   }
+  },
+  {
+   "termID": "vision",
+   "pointer": {
+    "passageID": "I-II.4.2.answer",
+    "start": 161,
+    "end": 167
+   }
+  },
+  {
+   "termID": "vision",
+   "pointer": {
+    "passageID": "I-II.4.2.reply1",
+    "start": 177,
+    "end": 183
+   }
+  },
+  {
+   "termID": "vision",
+   "pointer": {
+    "passageID": "I-II.4.2.reply3",
+    "start": 204,
+    "end": 210
+   }
+  },
+  {
+   "termID": "sensitive-appetite",
+   "pointer": {
+    "passageID": "I-II.4.2.reply2",
+    "start": 154,
+    "end": 172
+   }
+  },
+  {
+   "termID": "holding-present",
+   "pointer": {
+    "passageID": "I-II.4.3.obj1",
+    "start": 19,
+    "end": 32
+   }
+  },
+  {
+   "termID": "holding-present",
+   "pointer": {
+    "passageID": "I-II.4.3.obj2",
+    "start": 308,
+    "end": 321
+   }
+  },
+  {
+   "termID": "holding-present",
+   "pointer": {
+    "passageID": "I-II.4.3.obj3",
+    "start": 246,
+    "end": 259
+   }
+  },
+  {
+   "termID": "holding-present",
+   "pointer": {
+    "passageID": "I-II.4.3.contra",
+    "start": 313,
+    "end": 326
+   }
+  },
+  {
+   "termID": "holding-present",
+   "pointer": {
+    "passageID": "I-II.4.3.answer",
+    "start": 1407,
+    "end": 1420
+   }
+  },
+  {
+   "termID": "holding-present",
+   "pointer": {
+    "passageID": "I-II.4.3.reply1",
+    "start": 0,
+    "end": 13
+   }
+  },
+  {
+   "termID": "holding-present",
+   "pointer": {
+    "passageID": "I-II.4.3.reply2",
+    "start": 146,
+    "end": 159
+   }
+  },
+  {
+   "termID": "holding-present",
+   "pointer": {
+    "passageID": "I-II.4.3.reply3",
+    "start": 0,
+    "end": 13
+   }
+  },
+  {
+   "termID": "hope",
+   "pointer": {
+    "passageID": "I-II.4.3.answer",
+    "start": 916,
+    "end": 921
+   }
+  },
+  {
+   "termID": "hope",
+   "pointer": {
+    "passageID": "I-II.4.3.reply2",
+    "start": 8,
+    "end": 12
+   }
+  },
+  {
+   "termID": "rectitude-of-will",
+   "pointer": {
+    "passageID": "I-II.4.4.obj1",
+    "start": 19,
+    "end": 40
+   }
+  },
+  {
+   "termID": "rectitude-of-will",
+   "pointer": {
+    "passageID": "I-II.4.4.obj2",
+    "start": 216,
+    "end": 237
+   }
+  },
+  {
+   "termID": "rectitude-of-will",
+   "pointer": {
+    "passageID": "I-II.4.4.obj3",
+    "start": 157,
+    "end": 174
+   }
+  },
+  {
+   "termID": "rectitude-of-will",
+   "pointer": {
+    "passageID": "I-II.4.4.answer",
+    "start": 0,
+    "end": 17
+   }
+  },
+  {
+   "termID": "ordained-to-end",
+   "pointer": {
+    "passageID": "I-II.4.4.obj3",
+    "start": 23,
+    "end": 31
+   }
+  },
+  {
+   "termID": "ordained-to-end",
+   "pointer": {
+    "passageID": "I-II.4.4.answer",
+    "start": 149,
+    "end": 156
+   }
+  },
+  {
+   "termID": "ordained-to-end",
+   "pointer": {
+    "passageID": "I-II.4.4.reply3",
+    "start": 23,
+    "end": 31
+   }
+  },
+  {
+   "termID": "separated-soul",
+   "pointer": {
+    "passageID": "I-II.4.5.obj5",
+    "start": 91,
+    "end": 105
+   }
+  },
+  {
+   "termID": "separated-soul",
+   "pointer": {
+    "passageID": "I-II.4.5.reply5",
+    "start": 18,
+    "end": 32
+   }
+  },
+  {
+   "termID": "separated-soul",
+   "pointer": {
+    "passageID": "I-II.4.5.reply6",
+    "start": 478,
+    "end": 493
+   }
+  },
+  {
+   "termID": "well-being",
+   "pointer": {
+    "passageID": "I-II.4.5.answer",
+    "start": 2403,
+    "end": 2413
+   }
+  },
+  {
+   "termID": "spiritual-body",
+   "pointer": {
+    "passageID": "I-II.4.6.reply3",
+    "start": 160,
+    "end": 174
+   }
+  },
+  {
+   "termID": "overflow",
+   "pointer": {
+    "passageID": "I-II.4.6.answer",
+    "start": 1579,
+    "end": 1587
+   }
+  },
+  {
+   "termID": "instrument",
+   "pointer": {
+    "passageID": "I-II.4.7.answer",
+    "start": 152,
+    "end": 163
+   }
+  },
+  {
+   "termID": "animal-life",
+   "pointer": {
+    "passageID": "I-II.4.7.answer",
+    "start": 1103,
+    "end": 1114
+   }
+  },
+  {
+   "termID": "animal-life",
+   "pointer": {
+    "passageID": "I-II.4.7.reply2",
+    "start": 31,
+    "end": 42
+   }
+  },
+  {
+   "termID": "fellowship-of-friends",
+   "pointer": {
+    "passageID": "I-II.4.8.obj1",
+    "start": 226,
+    "end": 247
+   }
+  },
+  {
+   "termID": "fellowship-of-friends",
+   "pointer": {
+    "passageID": "I-II.4.8.obj2",
+    "start": 187,
+    "end": 208
+   }
+  },
+  {
+   "termID": "fellowship-of-friends",
+   "pointer": {
+    "passageID": "I-II.4.8.obj3",
+    "start": 126,
+    "end": 147
+   }
+  },
+  {
+   "termID": "fellowship-of-friends",
+   "pointer": {
+    "passageID": "I-II.4.8.answer",
+    "start": 565,
+    "end": 586
+   }
+  },
+  {
+   "termID": "charity",
+   "pointer": {
+    "passageID": "I-II.4.8.obj3",
+    "start": 9,
+    "end": 16
+   }
+  },
+  {
+   "termID": "charity",
+   "pointer": {
+    "passageID": "I-II.4.8.answer",
+    "start": 1002,
+    "end": 1009
+   }
+  },
+  {
+   "termID": "charity",
+   "pointer": {
+    "passageID": "I-II.4.8.reply3",
+    "start": 14,
+    "end": 21
+   }
   }
  ],
  "articleKeyTerms": [
@@ -5836,6 +6396,62 @@
    "termIDs": [
     "divine-essence-vision",
     "comprehension"
+   ]
+  },
+  {
+   "articleID": "I-II.4.1",
+   "termIDs": [
+    "concomitant",
+    "appetite-at-rest"
+   ]
+  },
+  {
+   "articleID": "I-II.4.2",
+   "termIDs": [
+    "vision",
+    "sensitive-appetite"
+   ]
+  },
+  {
+   "articleID": "I-II.4.3",
+   "termIDs": [
+    "holding-present",
+    "hope"
+   ]
+  },
+  {
+   "articleID": "I-II.4.4",
+   "termIDs": [
+    "rectitude-of-will",
+    "ordained-to-end"
+   ]
+  },
+  {
+   "articleID": "I-II.4.5",
+   "termIDs": [
+    "separated-soul",
+    "well-being"
+   ]
+  },
+  {
+   "articleID": "I-II.4.6",
+   "termIDs": [
+    "spiritual-body",
+    "overflow"
+   ]
+  },
+  {
+   "articleID": "I-II.4.7",
+   "termIDs": [
+    "instrument",
+    "animal-life"
+   ]
+  },
+  {
+   "articleID": "I-II.4.8",
+   "termIDs": [
+    "fellowship-of-friends",
+    "charity"
    ]
   }
  ],
@@ -7423,6 +8039,534 @@
    "checker1": null,
    "checker2": null,
    "version": 1
+  },
+  {
+   "id": "I-II.4.1.says",
+   "articleID": "I-II.4.1",
+   "type": "says",
+   "prompt": "In what way does Aquinas say delight is required for happiness?",
+   "options": [
+    "As the thing that makes the vision of God perfect in its own kind",
+    "As something that goes along with it, since gaining the Sovereign Good brings enjoyment",
+    "As a preparation that must come first, before the Sovereign Good can be gained"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.4.1.answer",
+    "start": 519,
+    "end": 645
+   },
+   "why": "Delight comes from resting in the good gained, so happiness always brings it along.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.1.means",
+   "articleID": "I-II.4.1",
+   "type": "means",
+   "prompt": "Which case shows what Aquinas means by delight here?",
+   "options": [
+    "A hungry boy rests content once the bread he wanted is in his hands",
+    "A hungry boy feels nothing, because he wants nothing at all",
+    "A hungry boy searches busily for the bread that he still lacks"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.4.1.answer",
+    "start": 454,
+    "end": 517
+   },
+   "why": "Delight is the rest of desire in a good that has been gained.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.1.argues",
+   "articleID": "I-II.4.1",
+   "type": "argues",
+   "prompt": "Objection 3 says delight hinders the operation of the intellect. How does Aquinas reply?",
+   "options": [
+    "Delight does hinder it, so the happy man must be freed from every kind of delight",
+    "Delight never hinders anything, whether it goes with the operation or is foreign to it",
+    "Delight that goes with the operation perfects it, since we work with more care at what we enjoy"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.4.1.reply3",
+    "start": 0,
+    "end": 107
+   },
+   "why": "Only delight that is foreign to the operation gets in its way.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.2.says",
+   "articleID": "I-II.4.2",
+   "type": "says",
+   "prompt": "Which does Aquinas say ranks higher in happiness, vision or delight?",
+   "options": [
+    "Vision and delight rank equally, since the intellect and will work together",
+    "Delight ranks before vision, since delight is the perfection of the operation",
+    "Vision, the operation of the intellect, ranks before delight"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.4.2.answer",
+    "start": 121,
+    "end": 199
+   },
+   "why": "The will rests in the operation because it is good, so the operation comes before the resting.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.2.means",
+   "articleID": "I-II.4.2",
+   "type": "means",
+   "prompt": "What does Aquinas mean by the sensitive appetite in animals?",
+   "options": [
+    "The desire that follows the intellect, which reaches the good in general",
+    "The desire that moves the body at rest, which seeks no pleasant thing",
+    "The desire that follows the senses, which reach only a particular pleasant thing"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.4.2.reply2",
+    "start": 119,
+    "end": 240
+   },
+   "why": "Animals seek operations for delight, but the intellect seeks the good and delight follows.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.2.argues",
+   "articleID": "I-II.4.2",
+   "type": "argues",
+   "prompt": "Objection 3 says delight goes with charity, and charity ranks before faith, so delight ranks before vision. How does Aquinas reply?",
+   "options": [
+    "Charity seeks the good for the sake of delight, but vision still ranks before it",
+    "Vision goes with charity and delight goes with faith, so the objection turns round",
+    "Charity seeks the good for itself and delight follows, while vision first makes the end present to charity"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.4.2.reply3",
+    "start": 148,
+    "end": 266
+   },
+   "why": "Charity loves the good itself, and only afterward does it delight in having it.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.3.says",
+   "articleID": "I-II.4.3",
+   "type": "says",
+   "prompt": "Which three things does Aquinas say must come together with happiness?",
+   "options": [
+    "Faith, hope and charity, with vision left out",
+    "Vision, comprehension and delight",
+    "Vision and delight, with comprehension left out"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.4.3.answer",
+    "start": 1285,
+    "end": 1539
+   },
+   "why": "They match the knowing, the possessing and the loving by which man is ordered to his end.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.3.means",
+   "articleID": "I-II.4.3",
+   "type": "means",
+   "prompt": "What does comprehension mean as Aquinas uses it for happiness?",
+   "options": [
+    "Taking a thing wholly inside the mind, so that nothing of it is left out",
+    "Knowing a thing a little, as the first step in a long search",
+    "Holding something already present, as a runner catches the one he chased"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.4.3.reply1",
+    "start": 227,
+    "end": 313
+   },
+   "why": "In the first sense God cannot be comprehended, but in this second sense happiness needs it.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.3.argues",
+   "articleID": "I-II.4.3",
+   "type": "argues",
+   "prompt": "Objection 3 says the true and the good are the only two objects, so comprehension is a needless third. How does Aquinas reply?",
+   "options": [
+    "Comprehension is the same as delight, since both are acts of the will alone",
+    "Comprehension is a third operation, with an object of its own beside the true and the good",
+    "Comprehension is a relation to the end already gained, and is not a separate operation from vision"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.4.3.reply3",
+    "start": 0,
+    "end": 104
+   },
+   "why": "So the thing seen, as it is present, is also what comprehension reaches.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.4.says",
+   "articleID": "I-II.4.4",
+   "type": "says",
+   "prompt": "When does Aquinas say rectitude of will is needed for happiness?",
+   "options": [
+    "Before happiness only, and no longer once it is gained",
+    "Both before happiness and along with it",
+    "Along with happiness only, and never before it is gained"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.4.4.answer",
+    "start": 0,
+    "end": 81
+   },
+   "why": "A man must be rightly ordered to gain the end, and the one who sees God loves all things under God.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.4.means",
+   "articleID": "I-II.4.4",
+   "type": "means",
+   "prompt": "Aquinas says nothing gains an end unless it is duly ordained to it, as matter must be ready for a form. What does this mean?",
+   "options": [
+    "A man must be rightly directed toward happiness before he can gain it",
+    "A man loses his will on reaching happiness, as matter loses a form",
+    "A man gains happiness by his own effort, as a craftsman shapes wood"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.4.4.answer",
+    "start": 273,
+    "end": 406
+   },
+   "why": "Wood must be made ready to take a shape, and in the same way a will must be set right to reach happiness.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.4.argues",
+   "articleID": "I-II.4.4",
+   "type": "argues",
+   "prompt": "Objection 3 says a means is no longer needed once the end is gained, as a ship is once in port. How does Aquinas reply?",
+   "options": [
+    "Right will ends on arrival, like a ship, so happiness no longer needs it",
+    "Every means stays needed forever, including the movement toward the end",
+    "Only what involves imperfection, such as movement, ends with the end, while the due order to it stays"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.4.4.reply3",
+    "start": 0,
+    "end": 140
+   },
+   "why": "Movement is a sign of lacking the end, but the right order to it remains once it is had.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.5.says",
+   "articleID": "I-II.4.5",
+   "type": "says",
+   "prompt": "Can the soul be happy without the body, according to Aquinas?",
+   "options": [
+    "No, because a soul without its body is not a man and cannot be perfected",
+    "Yes, because the Divine Essence is seen without phantasms, so the body is not needed",
+    "No, because the saints must wait until the Day of Judgment to be happy"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.4.5.answer",
+    "start": 2018,
+    "end": 2190
+   },
+   "why": "The body is needed only for phantasms, and God cannot be seen by phantasms.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.5.means",
+   "articleID": "I-II.4.5",
+   "type": "means",
+   "prompt": "Aquinas says the body belongs to happiness's perfection in the second way, as needed for well-being. What does this mean?",
+   "options": [
+    "The body is the essence of happiness, as the soul is the essence of a man",
+    "The body is not what makes happiness what it is, but it helps the soul to act more perfectly",
+    "The body has no bearing at all on happiness, even on how well it is enjoyed"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.4.5.answer",
+    "start": 2491,
+    "end": 2618
+   },
+   "why": "A better nature acts better, so a perfect body helps the soul even though it is not the essence.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.5.argues",
+   "articleID": "I-II.4.5",
+   "type": "argues",
+   "prompt": "Objection 5 says happiness satisfies desire, but the separated soul still desires its body. How does Aquinas reply?",
+   "options": [
+    "Its desire is wholly at rest in every way, so it wishes nothing at all for its body",
+    "Its desire is at rest as to the thing desired, so happiness later grows in extent and not in intensity",
+    "Its desire for God is left unsatisfied, so happiness later grows in intensity"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.4.5.reply5",
+    "start": 277,
+    "end": 376
+   },
+   "why": "The soul has what suffices it in God, though it would still wish the body to share.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.6.says",
+   "articleID": "I-II.4.6",
+   "type": "says",
+   "prompt": "How does Aquinas say the soul's happiness affects the body in perfect happiness?",
+   "options": [
+    "It cuts itself off from the body, since the soul must be severed from all that is bodily",
+    "It overflows into the body, so that the body too obtains its perfection",
+    "It leaves the body as it was, since the body has no share in the soul's happiness"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.4.6.answer",
+    "start": 1509,
+    "end": 1648
+   },
+   "why": "It is natural for the soul to be joined to the body, so its perfection cannot shut the body out.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.6.means",
+   "articleID": "I-II.4.6",
+   "type": "means",
+   "prompt": "What does Aquinas mean by the spiritual body in perfect happiness?",
+   "options": [
+    "A body that still weighs on the soul, as the corruptible body does now",
+    "A body wholly subject to the spirit, so that it no longer weighs on the soul",
+    "A body left behind for good, so that the soul has no body at all"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.4.6.reply3",
+    "start": 143,
+    "end": 218
+   },
+   "why": "The soul must be freed from the heavy body of this life, but not from the body that obeys the spirit.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.6.argues",
+   "articleID": "I-II.4.6",
+   "type": "argues",
+   "prompt": "Objection 2 says the body has no part in the vision of God, so no disposition of the body is needed. How does Aquinas reply?",
+   "options": [
+    "The body must be set aside entirely, so that it can never hinder the mind in its work",
+    "The body takes part in the vision through phantasms, so it must be well disposed for that work",
+    "The body has no part in it but could hinder it, so its perfection is required to keep the mind rising"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.4.6.reply2",
+    "start": 141,
+    "end": 237
+   },
+   "why": "A body that is well disposed does not keep the mind from rising to God.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.7.says",
+   "articleID": "I-II.4.7",
+   "type": "says",
+   "prompt": "In what way does Aquinas say external goods are needed for imperfect happiness in this life?",
+   "options": [
+    "As instruments that serve happiness, and not as part of its essence",
+    "As part of the essence of happiness, in this life and the next",
+    "As rewards that are needed only in the next life, when the saints are repaid"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.4.7.answer",
+    "start": 0,
+    "end": 176
+   },
+   "why": "A man in this life needs the necessities of the body to carry out the operation of virtue.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.7.means",
+   "articleID": "I-II.4.7",
+   "type": "means",
+   "prompt": "What does Aquinas mean by the animal life that external goods serve?",
+   "options": [
+    "The life of prayer and contemplation, which the soul lives with God",
+    "The life of the soul alone, which lives on with God after the body is gone",
+    "The life of the body as it is now, which needs support and works through the body"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.4.7.answer",
+    "start": 628,
+    "end": 811
+   },
+   "why": "Perfect happiness is beyond this animal life, so these goods are nowise needed for it.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.7.argues",
+   "articleID": "I-II.4.7",
+   "type": "argues",
+   "prompt": "Objection 1 says food, drink, wealth and a kingdom are promised to the saints. How does Aquinas reply?",
+   "options": [
+    "The promises are metaphors for spiritual things, as food and drink stand for delight",
+    "The promises are empty words with no spiritual meaning behind them",
+    "The promises are meant literally, so the saints will need food and drink"
+   ],
+   "correctIndex": 0,
+   "evidence": {
+    "passageID": "I-II.4.7.reply1",
+    "start": 0,
+    "end": 92
+   },
+   "why": "Scripture names spiritual things by bodily ones, so that from things we know we may rise to things unknown.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.8.says",
+   "articleID": "I-II.4.8",
+   "type": "says",
+   "prompt": "What does Aquinas say about friends and perfect happiness in heaven?",
+   "options": [
+    "Their fellowship is a hindrance to it, since man finds his fullness in God alone",
+    "Their fellowship is essential to it, since happiness is empty without someone to share it",
+    "Their fellowship is not essential to it, but it adds to its well-being"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.4.8.answer",
+    "start": 667,
+    "end": 853
+   },
+   "why": "Man has his whole perfection in God, though seeing one another rejoice in God adds to it.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.8.means",
+   "articleID": "I-II.4.8",
+   "type": "means",
+   "prompt": "What does Aquinas mean by the glory that is essential to happiness?",
+   "options": [
+    "The praise of many men who hear of a man's good",
+    "The glory a man has with God, and not with other men",
+    "The renown a man wins among the other saints in heaven"
+   ],
+   "correctIndex": 1,
+   "evidence": {
+    "passageID": "I-II.4.8.reply1",
+    "start": 0,
+    "end": 93
+   },
+   "why": "Happiness needs the glory that man has with God, not the fame that comes from others.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
+  },
+  {
+   "id": "I-II.4.8.argues",
+   "articleID": "I-II.4.8",
+   "type": "argues",
+   "prompt": "Objection 3 says charity is perfected in happiness and includes love of neighbor, so friends are needed. How does Aquinas reply?",
+   "options": [
+    "Love of a neighbor is as essential as love of God, so a lone soul would lack happiness",
+    "Perfect charity is never reached in happiness, so the objection fails from the start",
+    "Perfect charity is essential to love of God, not of a neighbor, so a lone soul would be happy"
+   ],
+   "correctIndex": 2,
+   "evidence": {
+    "passageID": "I-II.4.8.reply3",
+    "start": 112,
+    "end": 216
+   },
+   "why": "Love of a neighbor results from perfect love of God, and so goes along with happiness.",
+   "status": "draft",
+   "checker1": null,
+   "checker2": null,
+   "version": 1
   }
  ],
  "readingOrder": [
@@ -7545,6 +8689,46 @@
    "section": "happiness",
    "order": 24,
    "articleID": "I-II.3.8"
+  },
+  {
+   "section": "happiness",
+   "order": 25,
+   "articleID": "I-II.4.1"
+  },
+  {
+   "section": "happiness",
+   "order": 26,
+   "articleID": "I-II.4.2"
+  },
+  {
+   "section": "happiness",
+   "order": 27,
+   "articleID": "I-II.4.3"
+  },
+  {
+   "section": "happiness",
+   "order": 28,
+   "articleID": "I-II.4.4"
+  },
+  {
+   "section": "happiness",
+   "order": 29,
+   "articleID": "I-II.4.5"
+  },
+  {
+   "section": "happiness",
+   "order": 30,
+   "articleID": "I-II.4.6"
+  },
+  {
+   "section": "happiness",
+   "order": 31,
+   "articleID": "I-II.4.7"
+  },
+  {
+   "section": "happiness",
+   "order": 32,
+   "articleID": "I-II.4.8"
   }
  ],
  "concepts": [
@@ -7880,6 +9064,118 @@
    "branch": "What Happiness Is",
    "parentIDs": [
     "divine-essence-vision"
+   ]
+  },
+  {
+   "id": "concomitant",
+   "branch": "What Happiness Requires",
+   "parentIDs": [
+    "delight"
+   ]
+  },
+  {
+   "id": "appetite-at-rest",
+   "branch": "What Happiness Requires",
+   "parentIDs": [
+    "delight"
+   ]
+  },
+  {
+   "id": "vision",
+   "branch": "What Happiness Requires",
+   "parentIDs": [
+    "divine-essence-vision"
+   ]
+  },
+  {
+   "id": "sensitive-appetite",
+   "branch": "What Happiness Requires",
+   "parentIDs": [
+    "natural-appetite"
+   ]
+  },
+  {
+   "id": "holding-present",
+   "branch": "What Happiness Requires",
+   "parentIDs": [
+    "comprehension"
+   ]
+  },
+  {
+   "id": "hope",
+   "branch": "What Happiness Requires",
+   "parentIDs": [
+    "will"
+   ]
+  },
+  {
+   "id": "rectitude-of-will",
+   "branch": "What Happiness Requires",
+   "parentIDs": [
+    "will"
+   ]
+  },
+  {
+   "id": "ordained-to-end",
+   "branch": "What Happiness Requires",
+   "parentIDs": [
+    "last-end"
+   ]
+  },
+  {
+   "id": "separated-soul",
+   "branch": "What Happiness Requires",
+   "parentIDs": [
+    "perfect-happiness"
+   ]
+  },
+  {
+   "id": "well-being",
+   "branch": "What Happiness Requires",
+   "parentIDs": [
+    "perfect-happiness"
+   ]
+  },
+  {
+   "id": "spiritual-body",
+   "branch": "What Happiness Requires",
+   "parentIDs": [
+    "separated-soul"
+   ]
+  },
+  {
+   "id": "overflow",
+   "branch": "What Happiness Requires",
+   "parentIDs": [
+    "spiritual-body"
+   ]
+  },
+  {
+   "id": "instrument",
+   "branch": "What Happiness Requires",
+   "parentIDs": [
+    "imperfect-happiness"
+   ]
+  },
+  {
+   "id": "animal-life",
+   "branch": "What Happiness Requires",
+   "parentIDs": [
+    "instrument"
+   ]
+  },
+  {
+   "id": "fellowship-of-friends",
+   "branch": "What Happiness Requires",
+   "parentIDs": [
+    "external-goods"
+   ]
+  },
+  {
+   "id": "charity",
+   "branch": "What Happiness Requires",
+   "parentIDs": [
+    "will"
    ]
   }
  ]

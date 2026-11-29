@@ -1,0 +1,813 @@
+{
+  "note": "DRAFT placeholders written by Claude for SUM-30. Not checked by Peter or an Aquinas reader. Not shipped content. Quotes are written here as exact text; the build turns them into pointers and fails if the text is not found exactly once in the named passage. The Latin was written from memory and is unsure for: concomitans, quies appetitus, appetitus sensitivus, comprehensio (used as comprehension as holding), rectitudo voluntatis, ordo ad finem, anima separata, bene esse, corpus spirituale, redundantia, vita animalis, consortium amicorum.",
+  "section": "happiness",
+  "question": "I-II.4",
+  "terms": [
+    {
+      "id": "concomitant",
+      "latin": "concomitans",
+      "english": "concomitant (going along with)",
+      "definition": "Something that comes along with another thing and cannot be left out of it, though it is not the thing itself.",
+      "example": "Heat goes along with a fire. A fire without heat would not be a fire.",
+      "quote": {
+        "passage": "I-II.4.1.answer",
+        "text": "as something attendant on it"
+      },
+      "match": [
+        "concomitant",
+        "concomitantly",
+        "attendant"
+      ]
+    },
+    {
+      "id": "appetite-at-rest",
+      "latin": "quies appetitus",
+      "english": "appetite at rest",
+      "definition": "The settled feeling of wanting nothing more because the good you wanted is now yours.",
+      "example": "A boy who wanted bread sits back content once the bread is in his hands.",
+      "quote": {
+        "passage": "I-II.4.1.answer",
+        "text": "it is caused by the appetite being at rest in the good attained"
+      },
+      "match": [
+        "appetite being at rest",
+        "repose"
+      ]
+    },
+    {
+      "id": "vision",
+      "latin": "visio",
+      "english": "vision",
+      "definition": "The act of the intellect that sees its goal, and so makes the goal present to the mind.",
+      "example": "Seeing a friend at the station is what first makes the meeting real.",
+      "quote": {
+        "passage": "I-II.4.2.answer",
+        "text": "the operation of the intellect which is vision"
+      },
+      "match": [
+        "vision"
+      ]
+    },
+    {
+      "id": "sensitive-appetite",
+      "latin": "appetitus sensitivus",
+      "english": "sensitive appetite",
+      "definition": "The desire that follows the senses, which reach only a particular pleasant thing.",
+      "example": "A dog wants the smell of meat, and does not ask what is good in general.",
+      "quote": {
+        "passage": "I-II.4.2.reply2",
+        "text": "according to the sensitive appetite which is in animals"
+      },
+      "match": [
+        "sensitive appetite"
+      ]
+    },
+    {
+      "id": "holding-present",
+      "latin": "comprehensio",
+      "english": "comprehension as holding",
+      "definition": "Here comprehension means holding something that is already present and yours. It does not mean grasping every part of it.",
+      "example": "A runner who catches the one he chased now has him in hand.",
+      "quote": {
+        "passage": "I-II.4.3.reply1",
+        "text": "comprehension means nothing but the holding of something already present and possessed"
+      },
+      "match": [
+        "comprehension"
+      ]
+    },
+    {
+      "id": "hope",
+      "latin": "spes",
+      "english": "hope",
+      "definition": "The leaning of a person toward a good that he can reach but cannot yet have.",
+      "example": "A student who is sure he can pass, but has not yet sat the exam.",
+      "quote": {
+        "passage": "I-II.4.3.answer",
+        "text": "this is the relation of one that hopes, to that which he hopes for"
+      },
+      "match": [
+        "hope",
+        "hopes"
+      ]
+    },
+    {
+      "id": "rectitude-of-will",
+      "latin": "rectitudo voluntatis",
+      "english": "rectitude of will",
+      "definition": "A will that is rightly ordered, so that it loves things in the right place under the last end.",
+      "example": "A man who loves his job but puts his family first has a rightly ordered will.",
+      "quote": {
+        "passage": "I-II.4.4.answer",
+        "text": "Rectitude of will is necessary for Happiness both antecedently and concomitantly"
+      },
+      "match": [
+        "rectitude of will",
+        "rectitude of the will",
+        "right will"
+      ]
+    },
+    {
+      "id": "ordained-to-end",
+      "latin": "ordo ad finem",
+      "english": "ordered to the end",
+      "definition": "Being rightly directed toward a goal, so that one can reach it.",
+      "example": "A traveler who faces the right road is ordered to the town he seeks.",
+      "quote": {
+        "passage": "I-II.4.4.answer",
+        "text": "nothing gains an end, except it be duly ordained thereto"
+      },
+      "match": [
+        "ordained",
+        "ordered"
+      ]
+    },
+    {
+      "id": "separated-soul",
+      "latin": "anima separata",
+      "english": "separated soul",
+      "definition": "The human soul after death, when it lives apart from its body.",
+      "example": "A person's soul in the time between death and the rising of the body.",
+      "quote": {
+        "passage": "I-II.4.5.answer",
+        "text": "without the body the soul can be happy"
+      },
+      "match": [
+        "separated soul",
+        "separated souls"
+      ]
+    },
+    {
+      "id": "well-being",
+      "latin": "bene esse",
+      "english": "well-being",
+      "definition": "What a thing needs, not to be what it is, but to be at its best.",
+      "example": "A runner is still a runner with a sore leg, but he runs best when it is well.",
+      "quote": {
+        "passage": "I-II.4.5.answer",
+        "text": "as necessary for its well-being"
+      },
+      "match": [
+        "well-being"
+      ]
+    },
+    {
+      "id": "spiritual-body",
+      "latin": "corpus spirituale",
+      "english": "spiritual body",
+      "definition": "The risen body of the blessed, which no longer weighs on the soul because it is wholly under the spirit.",
+      "example": "A horse that obeys its rider at a touch, with no struggle.",
+      "quote": {
+        "passage": "I-II.4.6.reply3",
+        "text": "the spiritual body, which will be wholly subject to the spirit"
+      },
+      "match": [
+        "spiritual body"
+      ]
+    },
+    {
+      "id": "overflow",
+      "latin": "redundantia",
+      "english": "overflow",
+      "definition": "The happiness of the soul spilling over into the body, so the body shares in it.",
+      "example": "A full cup runs over and wets the table beneath.",
+      "quote": {
+        "passage": "I-II.4.6.answer",
+        "text": "there will be an overflow on to the body"
+      },
+      "match": [
+        "overflow"
+      ]
+    },
+    {
+      "id": "instrument",
+      "latin": "instrumentum",
+      "english": "instrument",
+      "definition": "A thing used to help do some work, but which is not itself the aim of the work.",
+      "example": "A hammer helps a man build, but he does not build in order to have a hammer.",
+      "quote": {
+        "passage": "I-II.4.7.answer",
+        "text": "by serving as instruments to happiness"
+      },
+      "match": [
+        "instruments",
+        "instrument"
+      ]
+    },
+    {
+      "id": "animal-life",
+      "latin": "vita animalis",
+      "english": "animal life",
+      "definition": "Life of the body as it is now, which needs food and shelter and works through the animal body.",
+      "example": "Eating, sleeping and keeping warm belong to the animal life.",
+      "quote": {
+        "passage": "I-II.4.7.answer",
+        "text": "they are ordained to the animal life"
+      },
+      "match": [
+        "animal life"
+      ]
+    },
+    {
+      "id": "fellowship-of-friends",
+      "latin": "consortium amicorum",
+      "english": "fellowship of friends",
+      "definition": "The company of friends, who help one another to do good.",
+      "example": "Friends who study together help each other finish the work.",
+      "quote": {
+        "passage": "I-II.4.8.answer",
+        "text": "the fellowship of friends conduces to the well-being of Happiness"
+      },
+      "match": [
+        "fellowship of friends"
+      ]
+    },
+    {
+      "id": "charity",
+      "latin": "caritas",
+      "english": "charity",
+      "definition": "The love by which a person loves God above all and loves his neighbor for God's sake.",
+      "example": "A man who helps a stranger because he loves God is acting from charity.",
+      "quote": {
+        "passage": "I-II.4.8.reply3",
+        "text": "Perfection of charity is essential to Happiness, as to the love of God, but not as to the love of our neighbor"
+      },
+      "match": [
+        "charity"
+      ]
+    }
+  ],
+  "conceptsNote": "DRAFT. The links between concepts were sketched by Claude for the Mastery tree. They need redrawing by someone who knows Aquinas well.",
+  "concepts": [
+    {
+      "id": "concomitant",
+      "branch": "What Happiness Requires",
+      "parents": [
+        "delight"
+      ]
+    },
+    {
+      "id": "appetite-at-rest",
+      "branch": "What Happiness Requires",
+      "parents": [
+        "delight"
+      ]
+    },
+    {
+      "id": "vision",
+      "branch": "What Happiness Requires",
+      "parents": [
+        "divine-essence-vision"
+      ]
+    },
+    {
+      "id": "sensitive-appetite",
+      "branch": "What Happiness Requires",
+      "parents": [
+        "natural-appetite"
+      ]
+    },
+    {
+      "id": "holding-present",
+      "branch": "What Happiness Requires",
+      "parents": [
+        "comprehension"
+      ]
+    },
+    {
+      "id": "hope",
+      "branch": "What Happiness Requires",
+      "parents": [
+        "will"
+      ]
+    },
+    {
+      "id": "rectitude-of-will",
+      "branch": "What Happiness Requires",
+      "parents": [
+        "will"
+      ]
+    },
+    {
+      "id": "ordained-to-end",
+      "branch": "What Happiness Requires",
+      "parents": [
+        "last-end"
+      ]
+    },
+    {
+      "id": "separated-soul",
+      "branch": "What Happiness Requires",
+      "parents": [
+        "perfect-happiness"
+      ]
+    },
+    {
+      "id": "well-being",
+      "branch": "What Happiness Requires",
+      "parents": [
+        "perfect-happiness"
+      ]
+    },
+    {
+      "id": "spiritual-body",
+      "branch": "What Happiness Requires",
+      "parents": [
+        "separated-soul"
+      ]
+    },
+    {
+      "id": "overflow",
+      "branch": "What Happiness Requires",
+      "parents": [
+        "spiritual-body"
+      ]
+    },
+    {
+      "id": "instrument",
+      "branch": "What Happiness Requires",
+      "parents": [
+        "imperfect-happiness"
+      ]
+    },
+    {
+      "id": "animal-life",
+      "branch": "What Happiness Requires",
+      "parents": [
+        "instrument"
+      ]
+    },
+    {
+      "id": "fellowship-of-friends",
+      "branch": "What Happiness Requires",
+      "parents": [
+        "external-goods"
+      ]
+    },
+    {
+      "id": "charity",
+      "branch": "What Happiness Requires",
+      "parents": [
+        "will"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "id": "I-II.4.1",
+      "keyTerms": [
+        "concomitant",
+        "appetite-at-rest"
+      ],
+      "questions": [
+        {
+          "id": "I-II.4.1.says",
+          "type": "says",
+          "prompt": "In what way does Aquinas say delight is required for happiness?",
+          "options": [
+            "As something that goes along with it, since gaining the Sovereign Good brings enjoyment",
+            "As a preparation that must come first, before the Sovereign Good can be gained",
+            "As the thing that makes the vision of God perfect in its own kind"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.1.answer",
+            "text": "Wherefore, since happiness is nothing else but the attainment of the Sovereign Good, it cannot be without concomitant delight."
+          },
+          "why": "Delight comes from resting in the good gained, so happiness always brings it along."
+        },
+        {
+          "id": "I-II.4.1.means",
+          "type": "means",
+          "prompt": "Which case shows what Aquinas means by delight here?",
+          "options": [
+            "A hungry boy rests content once the bread he wanted is in his hands",
+            "A hungry boy searches busily for the bread that he still lacks",
+            "A hungry boy feels nothing, because he wants nothing at all"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.1.answer",
+            "text": "it is caused by the appetite being at rest in the good attained"
+          },
+          "why": "Delight is the rest of desire in a good that has been gained."
+        },
+        {
+          "id": "I-II.4.1.argues",
+          "type": "argues",
+          "prompt": "Objection 3 says delight hinders the operation of the intellect. How does Aquinas reply?",
+          "options": [
+            "Delight that goes with the operation perfects it, since we work with more care at what we enjoy",
+            "Delight does hinder it, so the happy man must be freed from every kind of delight",
+            "Delight never hinders anything, whether it goes with the operation or is foreign to it"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.1.reply3",
+            "text": "Delight that is attendant upon the operation of the intellect does not hinder it, rather does it perfect it"
+          },
+          "why": "Only delight that is foreign to the operation gets in its way."
+        }
+      ]
+    },
+    {
+      "id": "I-II.4.2",
+      "keyTerms": [
+        "vision",
+        "sensitive-appetite"
+      ],
+      "questions": [
+        {
+          "id": "I-II.4.2.says",
+          "type": "says",
+          "prompt": "Which does Aquinas say ranks higher in happiness, vision or delight?",
+          "options": [
+            "Vision, the operation of the intellect, ranks before delight",
+            "Delight ranks before vision, since delight is the perfection of the operation",
+            "Vision and delight rank equally, since the intellect and will work together"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.2.answer",
+            "text": "the operation of the intellect which is vision, must needs rank before delight"
+          },
+          "why": "The will rests in the operation because it is good, so the operation comes before the resting."
+        },
+        {
+          "id": "I-II.4.2.means",
+          "type": "means",
+          "prompt": "What does Aquinas mean by the sensitive appetite in animals?",
+          "options": [
+            "The desire that follows the senses, which reach only a particular pleasant thing",
+            "The desire that follows the intellect, which reaches the good in general",
+            "The desire that moves the body at rest, which seeks no pleasant thing"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.2.reply2",
+            "text": "And consequently, according to the sensitive appetite which is in animals, operations are sought for the sake of delight."
+          },
+          "why": "Animals seek operations for delight, but the intellect seeks the good and delight follows."
+        },
+        {
+          "id": "I-II.4.2.argues",
+          "type": "argues",
+          "prompt": "Objection 3 says delight goes with charity, and charity ranks before faith, so delight ranks before vision. How does Aquinas reply?",
+          "options": [
+            "Charity seeks the good for itself and delight follows, while vision first makes the end present to charity",
+            "Charity seeks the good for the sake of delight, but vision still ranks before it",
+            "Vision goes with charity and delight goes with faith, so the objection turns round"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.2.reply3",
+            "text": "Thus delight does not answer to charity as its end, but vision does, whereby the end is first made present to charity."
+          },
+          "why": "Charity loves the good itself, and only afterward does it delight in having it."
+        }
+      ]
+    },
+    {
+      "id": "I-II.4.3",
+      "keyTerms": [
+        "holding-present",
+        "hope"
+      ],
+      "questions": [
+        {
+          "id": "I-II.4.3.says",
+          "type": "says",
+          "prompt": "Which three things does Aquinas say must come together with happiness?",
+          "options": [
+            "Vision, comprehension and delight",
+            "Vision and delight, with comprehension left out",
+            "Faith, hope and charity, with vision left out"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.3.answer",
+            "text": "And therefore these three must concur with Happiness; to wit, vision, which is perfect knowledge of the intelligible end; comprehension, which implies presence of the end; and delight or enjoyment, which implies repose of the lover in the object beloved."
+          },
+          "why": "They match the knowing, the possessing and the loving by which man is ordered to his end."
+        },
+        {
+          "id": "I-II.4.3.means",
+          "type": "means",
+          "prompt": "What does comprehension mean as Aquinas uses it for happiness?",
+          "options": [
+            "Holding something already present, as a runner catches the one he chased",
+            "Taking a thing wholly inside the mind, so that nothing of it is left out",
+            "Knowing a thing a little, as the first step in a long search"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.3.reply1",
+            "text": "comprehension means nothing but the holding of something already present and possessed"
+          },
+          "why": "In the first sense God cannot be comprehended, but in this second sense happiness needs it."
+        },
+        {
+          "id": "I-II.4.3.argues",
+          "type": "argues",
+          "prompt": "Objection 3 says the true and the good are the only two objects, so comprehension is a needless third. How does Aquinas reply?",
+          "options": [
+            "Comprehension is a relation to the end already gained, and is not a separate operation from vision",
+            "Comprehension is a third operation, with an object of its own beside the true and the good",
+            "Comprehension is the same as delight, since both are acts of the will alone"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.3.reply3",
+            "text": "Comprehension is not a distinct operation from vision; but a certain relation to the end already gained."
+          },
+          "why": "So the thing seen, as it is present, is also what comprehension reaches."
+        }
+      ]
+    },
+    {
+      "id": "I-II.4.4",
+      "keyTerms": [
+        "rectitude-of-will",
+        "ordained-to-end"
+      ],
+      "questions": [
+        {
+          "id": "I-II.4.4.says",
+          "type": "says",
+          "prompt": "When does Aquinas say rectitude of will is needed for happiness?",
+          "options": [
+            "Both before happiness and along with it",
+            "Before happiness only, and no longer once it is gained",
+            "Along with happiness only, and never before it is gained"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.4.answer",
+            "text": "Rectitude of will is necessary for Happiness both antecedently and concomitantly."
+          },
+          "why": "A man must be rightly ordered to gain the end, and the one who sees God loves all things under God."
+        },
+        {
+          "id": "I-II.4.4.means",
+          "type": "means",
+          "prompt": "Aquinas says nothing gains an end unless it is duly ordained to it, as matter must be ready for a form. What does this mean?",
+          "options": [
+            "A man must be rightly directed toward happiness before he can gain it",
+            "A man gains happiness by his own effort, as a craftsman shapes wood",
+            "A man loses his will on reaching happiness, as matter loses a form"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.4.answer",
+            "text": "just as matter cannot receive a form, unless it be duly disposed thereto, so nothing gains an end, except it be duly ordained thereto"
+          },
+          "why": "Wood must be made ready to take a shape, and in the same way a will must be set right to reach happiness."
+        },
+        {
+          "id": "I-II.4.4.argues",
+          "type": "argues",
+          "prompt": "Objection 3 says a means is no longer needed once the end is gained, as a ship is once in port. How does Aquinas reply?",
+          "options": [
+            "Only what involves imperfection, such as movement, ends with the end, while the due order to it stays",
+            "Right will ends on arrival, like a ship, so happiness no longer needs it",
+            "Every means stays needed forever, including the movement toward the end"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.4.reply3",
+            "text": "Not everything that is ordained to the end, ceases with the getting of the end: but only that which involves imperfection, such as movement."
+          },
+          "why": "Movement is a sign of lacking the end, but the right order to it remains once it is had."
+        }
+      ]
+    },
+    {
+      "id": "I-II.4.5",
+      "keyTerms": [
+        "separated-soul",
+        "well-being"
+      ],
+      "questions": [
+        {
+          "id": "I-II.4.5.says",
+          "type": "says",
+          "prompt": "Can the soul be happy without the body, according to Aquinas?",
+          "options": [
+            "Yes, because the Divine Essence is seen without phantasms, so the body is not needed",
+            "No, because the saints must wait until the Day of Judgment to be happy",
+            "No, because a soul without its body is not a man and cannot be perfected"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.5.answer",
+            "text": "Wherefore, since man's perfect Happiness consists in the vision of the Divine Essence, it does not depend on the body. Consequently, without the body the soul can be happy."
+          },
+          "why": "The body is needed only for phantasms, and God cannot be seen by phantasms."
+        },
+        {
+          "id": "I-II.4.5.means",
+          "type": "means",
+          "prompt": "Aquinas says the body belongs to happiness's perfection in the second way, as needed for well-being. What does this mean?",
+          "options": [
+            "The body is not what makes happiness what it is, but it helps the soul to act more perfectly",
+            "The body is the essence of happiness, as the soul is the essence of a man",
+            "The body has no bearing at all on happiness, even on how well it is enjoyed"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.5.answer",
+            "text": "Wherefore though the body does not belong in the first way to the perfection of human Happiness, yet it does in the second way."
+          },
+          "why": "A better nature acts better, so a perfect body helps the soul even though it is not the essence."
+        },
+        {
+          "id": "I-II.4.5.argues",
+          "type": "argues",
+          "prompt": "Objection 5 says happiness satisfies desire, but the separated soul still desires its body. How does Aquinas reply?",
+          "options": [
+            "Its desire is at rest as to the thing desired, so happiness later grows in extent and not in intensity",
+            "Its desire is wholly at rest in every way, so it wishes nothing at all for its body",
+            "Its desire for God is left unsatisfied, so happiness later grows in intensity"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.5.reply5",
+            "text": "Consequently, after the body has been resumed, Happiness increases not in intensity, but in extent."
+          },
+          "why": "The soul has what suffices it in God, though it would still wish the body to share."
+        }
+      ]
+    },
+    {
+      "id": "I-II.4.6",
+      "keyTerms": [
+        "spiritual-body",
+        "overflow"
+      ],
+      "questions": [
+        {
+          "id": "I-II.4.6.says",
+          "type": "says",
+          "prompt": "How does Aquinas say the soul's happiness affects the body in perfect happiness?",
+          "options": [
+            "It overflows into the body, so that the body too obtains its perfection",
+            "It cuts itself off from the body, since the soul must be severed from all that is bodily",
+            "It leaves the body as it was, since the body has no share in the soul's happiness"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.6.answer",
+            "text": "Consequently, because from the Happiness of the soul there will be an overflow on to the body, so that this too will obtain its perfection."
+          },
+          "why": "It is natural for the soul to be joined to the body, so its perfection cannot shut the body out."
+        },
+        {
+          "id": "I-II.4.6.means",
+          "type": "means",
+          "prompt": "What does Aquinas mean by the spiritual body in perfect happiness?",
+          "options": [
+            "A body wholly subject to the spirit, so that it no longer weighs on the soul",
+            "A body that still weighs on the soul, as the corruptible body does now",
+            "A body left behind for good, so that the soul has no body at all"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.6.reply3",
+            "text": "but not from the spiritual body, which will be wholly subject to the spirit"
+          },
+          "why": "The soul must be freed from the heavy body of this life, but not from the body that obeys the spirit."
+        },
+        {
+          "id": "I-II.4.6.argues",
+          "type": "argues",
+          "prompt": "Objection 2 says the body has no part in the vision of God, so no disposition of the body is needed. How does Aquinas reply?",
+          "options": [
+            "The body has no part in it but could hinder it, so its perfection is required to keep the mind rising",
+            "The body takes part in the vision through phantasms, so it must be well disposed for that work",
+            "The body must be set aside entirely, so that it can never hinder the mind in its work"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.6.reply2",
+            "text": "Consequently, perfection of the body is necessary, lest it hinder the mind from being lifted up."
+          },
+          "why": "A body that is well disposed does not keep the mind from rising to God."
+        }
+      ]
+    },
+    {
+      "id": "I-II.4.7",
+      "keyTerms": [
+        "instrument",
+        "animal-life"
+      ],
+      "questions": [
+        {
+          "id": "I-II.4.7.says",
+          "type": "says",
+          "prompt": "In what way does Aquinas say external goods are needed for imperfect happiness in this life?",
+          "options": [
+            "As instruments that serve happiness, and not as part of its essence",
+            "As part of the essence of happiness, in this life and the next",
+            "As rewards that are needed only in the next life, when the saints are repaid"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.7.answer",
+            "text": "For imperfect happiness, such as can be had in this life, external goods are necessary, not as belonging to the essence of happiness, but by serving as instruments to happiness"
+          },
+          "why": "A man in this life needs the necessities of the body to carry out the operation of virtue."
+        },
+        {
+          "id": "I-II.4.7.means",
+          "type": "means",
+          "prompt": "What does Aquinas mean by the animal life that external goods serve?",
+          "options": [
+            "The life of the body as it is now, which needs support and works through the body",
+            "The life of the soul alone, which lives on with God after the body is gone",
+            "The life of prayer and contemplation, which the soul lives with God"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.7.answer",
+            "text": "all suchlike external goods are requisite either for the support of the animal body; or for certain operations which belong to human life, which we perform by means of the animal body"
+          },
+          "why": "Perfect happiness is beyond this animal life, so these goods are nowise needed for it."
+        },
+        {
+          "id": "I-II.4.7.argues",
+          "type": "argues",
+          "prompt": "Objection 1 says food, drink, wealth and a kingdom are promised to the saints. How does Aquinas reply?",
+          "options": [
+            "The promises are metaphors for spiritual things, as food and drink stand for delight",
+            "The promises are meant literally, so the saints will need food and drink",
+            "The promises are empty words with no spiritual meaning behind them"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.7.reply1",
+            "text": "All those material promises contained in Holy Scripture, are to be understood metaphorically"
+          },
+          "why": "Scripture names spiritual things by bodily ones, so that from things we know we may rise to things unknown."
+        }
+      ]
+    },
+    {
+      "id": "I-II.4.8",
+      "keyTerms": [
+        "fellowship-of-friends",
+        "charity"
+      ],
+      "questions": [
+        {
+          "id": "I-II.4.8.says",
+          "type": "says",
+          "prompt": "What does Aquinas say about friends and perfect happiness in heaven?",
+          "options": [
+            "Their fellowship is not essential to it, but it adds to its well-being",
+            "Their fellowship is essential to it, since happiness is empty without someone to share it",
+            "Their fellowship is a hindrance to it, since man finds his fullness in God alone"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.8.answer",
+            "text": "the fellowship of friends is not essential to Happiness; since man has the entire fulness of his perfection in God. But the fellowship of friends conduces to the well-being of Happiness."
+          },
+          "why": "Man has his whole perfection in God, though seeing one another rejoice in God adds to it."
+        },
+        {
+          "id": "I-II.4.8.means",
+          "type": "means",
+          "prompt": "What does Aquinas mean by the glory that is essential to happiness?",
+          "options": [
+            "The glory a man has with God, and not with other men",
+            "The praise of many men who hear of a man's good",
+            "The renown a man wins among the other saints in heaven"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.8.reply1",
+            "text": "That glory which is essential to Happiness, is that which man has, not with man but with God."
+          },
+          "why": "Happiness needs the glory that man has with God, not the fame that comes from others."
+        },
+        {
+          "id": "I-II.4.8.argues",
+          "type": "argues",
+          "prompt": "Objection 3 says charity is perfected in happiness and includes love of neighbor, so friends are needed. How does Aquinas reply?",
+          "options": [
+            "Perfect charity is essential to love of God, not of a neighbor, so a lone soul would be happy",
+            "Perfect charity is never reached in happiness, so the objection fails from the start",
+            "Love of a neighbor is as essential as love of God, so a lone soul would lack happiness"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.4.8.reply3",
+            "text": "Wherefore if there were but one soul enjoying God, it would be happy, though having no neighbor to love."
+          },
+          "why": "Love of a neighbor results from perfect love of God, and so goes along with happiness."
+        }
+      ]
+    }
+  ]
+}
