@@ -316,17 +316,21 @@ def main():
     problems = []
     if sum(compared.values()) != 40 or expected != 40:
         problems.append(f"matched {sum(compared.values())} of {expected} articles (need 40)")
-    known = [d for d in diffs[3] if d["pid"] == "I-II.3.5.answer" and d["cls"] == "MISSING_IN_OURS"
-             and "in contemplation but secondarily" in " ".join(d["theirs"])]
-    if not known:
-        problems.append("known I-II.3.5.answer MISSING_IN_OURS difference not found")
+    detector = [d for d in diffs[4] if d["pid"] == "I-II.4.4.reply1" and d["cls"] == "EXTRA_IN_OURS"
+                and not d["minor"]]
+    if not detector:
+        problems.append("detector check failed: no check-class EXTRA_IN_OURS difference in I-II.4.4.reply1")
+    for q, pid in ((3, "I-II.3.5.answer"), (4, "I-II.4.5.answer")):
+        left = [d for d in diffs[q] if d["pid"] == pid and not d["minor"]]
+        if left:
+            problems.append(f"correction did not hold: {len(left)} check-class difference(s) remain in {pid}")
     n_check = sum(1 for q in diffs for d in diffs[q] if not d["minor"])
     n_minor = sum(1 for q in diffs for d in diffs[q] if d["minor"])
     if problems:
         print("SELF-CHECK FAILED: " + "; ".join(problems), file=sys.stderr)
         print(f"wrote {args.report}: {n_check} check, {n_minor} minor")
         return 1
-    print(f"OK: 40/40 articles matched, known 3.5 fault found; {n_check} check, {n_minor} minor; wrote {args.report}")
+    print(f"OK: 40/40 articles matched, detector still works (4.4 reply 1), corrected 3.5 and 4.5 answers clean; {n_check} check, {n_minor} minor; wrote {args.report}")
     return 0
 
 

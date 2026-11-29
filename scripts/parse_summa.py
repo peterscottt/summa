@@ -47,6 +47,41 @@ LABELS = [
 
 SMALL_WORDS = {"a", "an", "and", "for", "in", "of", "the", "to"}
 
+CORRECTIONS = Path(__file__).resolve().parent / "corrections.json"
+CORRECTION_KEYS = ("passage", "old", "new", "reason")
+
+
+def apply_corrections(passages, corrections, errors):
+    """Apply corrections whose passage is in `passages`. Return those applied.
+
+    Each `old` must occur exactly once across the passage's paragraphs.
+    Corrections for passages not in `passages` are ignored here.
+    """
+    by_id = {p["id"]: p for p in passages}
+    applied = []
+    for correction in corrections:
+        passage_id = correction.get("passage")
+        if passage_id not in by_id:
+            continue
+        missing = [k for k in CORRECTION_KEYS if not correction.get(k)]
+        if missing:
+            errors.append(f"{passage_id}: correction is missing or has empty {missing}")
+            continue
+        paragraphs = by_id[passage_id]["paragraphs"]
+        old = correction["old"]
+        count = sum(paragraph.count(old) for paragraph in paragraphs)
+        if count != 1:
+            errors.append(
+                f"{passage_id}: correction text found {count} times, expected exactly 1"
+            )
+            continue
+        for index, paragraph in enumerate(paragraphs):
+            if old in paragraph:
+                paragraphs[index] = paragraph.replace(old, correction["new"])
+                break
+        applied.append(correction)
+    return applied
+
 
 def split_blocks(text):
     """Split the file into blocks of lines at the long underscore rules."""
@@ -210,6 +245,7 @@ def main():
     parser.add_argument("--part", required=True)
     parser.add_argument("--question", required=True, type=int)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--corrections", type=Path, default=CORRECTIONS)
     args = parser.parse_args()
 
     raw_bytes = args.raw.read_bytes()
@@ -246,11 +282,19 @@ def main():
 
     title, declared, inquiry_points = parse_question_header(header_block, errors)
 
+    all_corrections = json.loads(args.corrections.read_text(encoding="utf-8"))
+    corrections = [
+        c for c in all_corrections
+        if str(c.get("passage", "")).startswith(question_id + ".")
+    ]
+    applied = []
+
     articles = []
     passages = []
     for number, block in article_blocks:
         article_id = f"{question_id}.{number}"
         article_title, article_passages = parse_article(block, article_id, errors)
+        applied.extend(apply_corrections(article_passages, corrections, errors))
         check_article(article_id, article_passages, errors, notes)
         articles.append({
             "id": article_id,
@@ -260,6 +304,11 @@ def main():
             "wordCount": word_count(article_passages),
         })
         passages.extend(article_passages)
+
+    known_ids = {p["id"] for p in passages}
+    for correction in corrections:
+        if correction["passage"] not in known_ids:
+            errors.append(f"correction names unknown passage {correction['passage']}")
 
     numbers = [a["number"] for a in articles]
     if numbers != list(range(1, len(numbers) + 1)):
@@ -290,6 +339,10 @@ def main():
 
     for note in notes:
         print(f"NOTE: {note}")
+    for correction in applied:
+        print(
+            f'CORRECTED: {correction["passage"]}: "{correction["old"]}" -> "{correction["new"]}"'
+        )
 
     if errors:
         print(f"\n{len(errors)} CHECK(S) FAILED:", file=sys.stderr)
@@ -299,6 +352,7 @@ def main():
 
     result = {
         "notes": notes,
+        "corrections": applied,
         "source": {
             "file": args.raw.name,
             "sha256": hashlib.sha256(raw_bytes).hexdigest(),

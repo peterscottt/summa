@@ -24,12 +24,19 @@ The whole Treatise on Happiness (Questions 1 to 5, 40 articles) parses with all 
 - I-II.4.4: the reply to objection 1 is a bracketed restoration by the Gutenberg volunteer, "[Reply Obj. 1: ...]". It is kept as the reply, without the brackets.
 - I-II.1.8, 3.2 (objections 5 and 6) and 5.8 (objection 1): Aquinas answers these inside the answer and gives no separate reply.
 
+## Corrections
+
+`scripts/corrections.json` is a list of fixes the parser applies after it splits a question into passages. The raw Gutenberg file stays untouched. Each entry has four keys: `passage` (the passage id), `old` (text to find), `new` (replacement text) and `reason` (why, with the source). `old` must occur exactly once in the passage, otherwise the parser reports an error and writes nothing. Applied corrections are printed as `CORRECTED:` lines and recorded under `corrections` in the output JSON.
+
+- I-II.3.5.answer: restores "in contemplation, but secondarily," (New Advent).
+- I-II.4.5.answer: "keenness of perfection" becomes "keenness of perception" (New Advent; not checked against the Latin).
+
 ## Known gaps (to settle in Milestone 2)
 
 - Passage labels ("Objection 1:", "I answer that,") are stripped from the stored text. Inline italics are still marked with underscores, as in the raw file.
 - Square-bracket editor's corrections from the Gutenberg volunteer are kept as they are.
 - Some articles elsewhere in the Summa lack an "on the contrary" or combine replies ("Reply Obj. 1 and 2"). The checks will flag those; the parser does not handle them yet.
-- No cross-check against the CCEL copy yet.
+- Cross-checked against New Advent (see `docs/review/text-crosscheck.md`); not against CCEL or the Latin.
 
 ## Quiz checks
 
