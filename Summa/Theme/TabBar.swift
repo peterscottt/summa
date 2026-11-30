@@ -18,19 +18,6 @@ struct SummaTabBar: View {
     /// True on the dark green screens.
     var dark = false
 
-    private var ink: Color {
-        return dark ? Theme.eggshell : Theme.text
-    }
-    private var ground: Color {
-        return dark ? Theme.green : Theme.eggshell
-    }
-    private var activeFill: Color {
-        return dark ? Theme.eggshell : Theme.green
-    }
-    private var activeInk: Color {
-        return dark ? Theme.green : Theme.eggshell
-    }
-
     var body: some View {
         HStack(spacing: 0) {
             ForEach(AppTab.allCases, id: \.self) { tab in
@@ -63,6 +50,19 @@ struct SummaTabBar: View {
             Rectangle().fill(dark ? Theme.eggshell : Theme.green).frame(height: 1.5)
         }
         .background(ground.ignoresSafeArea(edges: .bottom))
+    }
+
+    private var ink: Color {
+        return dark ? Theme.eggshell : Theme.text
+    }
+    private var ground: Color {
+        return dark ? Theme.green : Theme.eggshell
+    }
+    private var activeFill: Color {
+        return dark ? Theme.eggshell : Theme.green
+    }
+    private var activeInk: Color {
+        return dark ? Theme.green : Theme.eggshell
     }
 }
 

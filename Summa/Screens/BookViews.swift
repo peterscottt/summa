@@ -38,13 +38,6 @@ struct BookContentsView: View {
     @State private var openParts: Set<String> = []
     @FocusState private var searching: Bool
 
-    private var results: [BookSearchResult] {
-        return BookSearch.search(query, in: model.content)
-    }
-    private var isSearching: Bool {
-        return query.trimmingCharacters(in: .whitespaces).count >= 2
-    }
-
     var body: some View {
         VStack(spacing: 0) {
             TilePattern(color: Theme.green, tile: 22).frame(height: 22).clipped()
@@ -76,6 +69,13 @@ struct BookContentsView: View {
                 openParts = [first.id]
             }
         }
+    }
+
+    private var results: [BookSearchResult] {
+        return BookSearch.search(query, in: model.content)
+    }
+    private var isSearching: Bool {
+        return query.trimmingCharacters(in: .whitespaces).count >= 2
     }
 
     private var searchField: some View {

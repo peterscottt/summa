@@ -61,22 +61,6 @@ struct RootView: View {
 struct SessionFlowView: View {
     @Environment(AppModel.self) private var model
 
-    @ViewBuilder
-    private func lessonQuestion(articleID: String, index: Int, chosen: Int?) -> some View {
-        let questions = model.content.quiz(forArticle: articleID)
-        if questions.indices.contains(index) {
-            QuizView(question: questions[index], index: index, count: questions.count, chosen: chosen)
-        }
-    }
-
-    @ViewBuilder
-    private func reviewQuestion(index: Int, chosen: Int?) -> some View {
-        let ids = model.engine.reviewQuestionIDs
-        if ids.indices.contains(index), let question = model.content.quizQuestion(ids[index]) {
-            QuizView(question: question, index: index, count: ids.count, chosen: chosen, isReview: true)
-        }
-    }
-
     var body: some View {
         @Bindable var model = model
         Group {
@@ -122,5 +106,21 @@ struct SessionFlowView: View {
                 .presentationBackground(Theme.eggshell)
         }
         .opensTermCards(model: model)
+    }
+
+    @ViewBuilder
+    private func lessonQuestion(articleID: String, index: Int, chosen: Int?) -> some View {
+        let questions = model.content.quiz(forArticle: articleID)
+        if questions.indices.contains(index) {
+            QuizView(question: questions[index], index: index, count: questions.count, chosen: chosen)
+        }
+    }
+
+    @ViewBuilder
+    private func reviewQuestion(index: Int, chosen: Int?) -> some View {
+        let ids = model.engine.reviewQuestionIDs
+        if ids.indices.contains(index), let question = model.content.quizQuestion(ids[index]) {
+            QuizView(question: question, index: index, count: ids.count, chosen: chosen, isReview: true)
+        }
     }
 }

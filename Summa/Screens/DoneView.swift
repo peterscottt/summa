@@ -56,14 +56,6 @@ struct HandoffView: View {
 struct DoneView: View {
     @Environment(AppModel.self) private var model
 
-    private var headline: String {
-        let ids = model.engine.finishedArticleIDs
-        if ids.count == 1, let article = model.content.article(ids[0]) {
-            return "Article \(article.number) read"
-        }
-        return "\(ids.count) articles read"
-    }
-
     var body: some View {
         VStack(spacing: 0) {
             TilePattern(tile: 22)
@@ -104,6 +96,14 @@ struct DoneView: View {
         .foregroundStyle(Theme.eggshell)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.green.ignoresSafeArea())
+    }
+
+    private var headline: String {
+        let ids = model.engine.finishedArticleIDs
+        if ids.count == 1, let article = model.content.article(ids[0]) {
+            return "Article \(article.number) read"
+        }
+        return "\(ids.count) articles read"
     }
 }
 

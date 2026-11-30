@@ -21,10 +21,6 @@ struct ArticleText: View {
     /// Reading text size in points.
     var size: CGFloat = 18
 
-    private var passages: [Passage] {
-        return model.content.passages(forArticle: articleID)
-    }
-
     var body: some View {
         let occurrences = Dictionary(
             grouping: model.content.bundle.termOccurrences.filter { $0.pointer.passageID.hasPrefix(articleID + ".") },
@@ -60,6 +56,10 @@ struct ArticleText: View {
                 }
             }
         }
+    }
+
+    private var passages: [Passage] {
+        return model.content.passages(forArticle: articleID)
     }
 
     private func paragraphs(

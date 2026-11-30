@@ -14,10 +14,6 @@ struct SetupView: View {
     @State private var intention = ""
     @FocusState private var intentionFocused: Bool
 
-    private var canBegin: Bool {
-        return SessionEngine.canStart(minutes: minutes, intention: intention)
-    }
-
     var body: some View {
         VStack(spacing: 0) {
             LessonHeader(minutesLeft: nil, onClose: model.closeSession) { EmptyView() }
@@ -101,5 +97,9 @@ struct SetupView: View {
         }
         .foregroundStyle(Theme.text)
         .animation(.snappy(duration: 0.15), value: minutes)
+    }
+
+    private var canBegin: Bool {
+        return SessionEngine.canStart(minutes: minutes, intention: intention)
     }
 }

@@ -22,10 +22,6 @@ struct MasteryTreeView: View {
     @State private var branch: String?
     @State private var selected: String?
 
-    private var currentBranch: String? {
-        return branch ?? model.content.branches.first
-    }
-
     var body: some View {
         let all = model.content.bundle.concepts
         let met = all.filter { model.masteryLevel(of: $0.id) >= .met }.count
@@ -108,6 +104,10 @@ struct MasteryTreeView: View {
         .background(Theme.eggshell.ignoresSafeArea())
     }
 
+    private var currentBranch: String? {
+        return branch ?? model.content.branches.first
+    }
+
     private var legend: some View {
         HStack {
             legendItem("Mastered", .mastered)
@@ -182,12 +182,6 @@ private struct SkillTree: View {
 
     private static let root = CGPoint(x: 171, y: 362)
     private static let radii: [CGFloat] = [0, 100, 190, 280]
-
-    private func point(_ position: Mastery.Position) -> CGPoint {
-        let radius = Self.radii[min(position.ring, Self.radii.count - 1)]
-        let angle = position.angle * .pi / 180
-        return CGPoint(x: Self.root.x + radius * sin(angle), y: Self.root.y - radius * cos(angle))
-    }
 
     var body: some View {
         let layout = Mastery.layout(concepts)
@@ -267,6 +261,12 @@ private struct SkillTree: View {
                 }
             }
         }
+    }
+
+    private func point(_ position: Mastery.Position) -> CGPoint {
+        let radius = Self.radii[min(position.ring, Self.radii.count - 1)]
+        let angle = position.angle * .pi / 180
+        return CGPoint(x: Self.root.x + radius * sin(angle), y: Self.root.y - radius * cos(angle))
     }
 }
 

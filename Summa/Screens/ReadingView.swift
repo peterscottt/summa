@@ -14,18 +14,6 @@ struct ReadingView: View {
     @State private var metrics = ScrollMetrics()
     @State private var reachedEnd = false
 
-    private var hasReplies: Bool {
-        return model.content.passages(forArticle: articleID).contains { $0.kind == .reply }
-    }
-
-    private var nextTitle: String {
-        switch part {
-        case .objections: return "Answer"
-        case .answer: return hasReplies ? "Replies" : "Quiz"
-        case .replies: return "Quiz"
-        }
-    }
-
     var body: some View {
         let article = model.content.article(articleID)
         let stepCount = hasReplies ? 3 : 2
@@ -90,6 +78,18 @@ struct ReadingView: View {
         }
         .foregroundStyle(Theme.text)
         .animation(.easeOut(duration: 0.2), value: reachedEnd)
+    }
+
+    private var hasReplies: Bool {
+        return model.content.passages(forArticle: articleID).contains { $0.kind == .reply }
+    }
+
+    private var nextTitle: String {
+        switch part {
+        case .objections: return "Answer"
+        case .answer: return hasReplies ? "Replies" : "Quiz"
+        case .replies: return "Quiz"
+        }
     }
 }
 
