@@ -143,7 +143,7 @@ struct QuizView: View {
         }
         .padding(.top, 14)
 
-        if let evidence = try? model.content.text(at: question.evidence) {
+        if let evidence = model.quoteText(at: question.evidence) {
             PullQuote(
                 text: LessonText.quote("\u{201C}\(evidence)\u{201D}"),
                 source: model.content.bundle.passages.first { $0.id == question.evidence.passageID }?.displayName

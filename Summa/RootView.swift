@@ -46,7 +46,11 @@ struct RootView: View {
         .task {
             // The session clock. The model stops counting whenever the app is not in front.
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(1))
+                do {
+                    try await Task.sleep(for: .seconds(1))
+                } catch {
+                    print("😡 ERROR: The session clock's wait was interrupted. \(error.localizedDescription)")
+                }
                 model.tick()
             }
         }

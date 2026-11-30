@@ -72,7 +72,11 @@ struct SetupView: View {
                 guard focused else { return }
                 // Wait for the keyboard, then bring the field above it.
                 Task {
-                    try? await Task.sleep(for: .milliseconds(350))
+                    do {
+                        try await Task.sleep(for: .milliseconds(350))
+                    } catch {
+                        print("😡 ERROR: The wait for the keyboard was interrupted. \(error.localizedDescription)")
+                    }
                     withAnimation { proxy.scrollTo("intention", anchor: .bottom) }
                 }
             }

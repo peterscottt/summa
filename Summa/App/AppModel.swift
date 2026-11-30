@@ -131,6 +131,16 @@ final class AppModel {
         return content.bundle.questions.first { $0.id == article.questionID }
     }
 
+    /// The words a pointer points at, or nil if the pointer does not match the text.
+    func quoteText(at pointer: TextPointer) -> String? {
+        do {
+            return try content.text(at: pointer)
+        } catch {
+            print("😡 ERROR: Could not read the text at \(pointer). \(error.localizedDescription)")
+            return nil
+        }
+    }
+
     func location(of article: Article) -> [String] {
         guard let question = question(of: article) else { return [] }
         return ["Part \(question.partID)", "Question \(question.number)", "Article \(article.number)"]
@@ -300,7 +310,12 @@ final class AppModel {
 
     func begin(minutes: Int, intention: String) {
         // Questions missed in earlier sessions come back first.
-        let review = (try? ReviewQueue.pending(answers: store.answerSummaries())) ?? []
+        var review: [String] = []
+        do {
+            review = try ReviewQueue.pending(answers: store.answerSummaries())
+        } catch {
+            print("😡 ERROR: Could not read the missed questions to review. \(error.localizedDescription)")
+        }
         change { engine in
             engine.start(
                 minutes: minutes, intention: intention, content: content,

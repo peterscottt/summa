@@ -81,7 +81,7 @@ struct TermCardsView: View {
     }
 
     private func quote(for term: Term) -> AttributedString? {
-        guard let pointer = term.sourceQuote, let text = try? model.content.text(at: pointer) else {
+        guard let pointer = term.sourceQuote, let text = model.quoteText(at: pointer) else {
             return nil
         }
         return LessonText.quote("\u{201C}\(text)\u{201D}")

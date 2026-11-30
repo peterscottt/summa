@@ -302,7 +302,7 @@ struct ConceptView: View {
                             .font(Theme.serif(20))
                             .lineSpacing(5)
                             .padding(.top, 18)
-                        if let pointer = term.sourceQuote, let quote = try? model.content.text(at: pointer) {
+                        if let pointer = term.sourceQuote, let quote = model.quoteText(at: pointer) {
                             PullQuote(
                                 text: LessonText.quote("\u{201C}\(quote)\u{201D}"),
                                 source: source(of: pointer),

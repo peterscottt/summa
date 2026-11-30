@@ -9,6 +9,7 @@ struct SummaApp: App {
         do {
             _model = State(initialValue: try AppModel.live())
         } catch {
+            print("😡 ERROR: Summa could not start. \(error)")
             _failure = State(initialValue: "\(error)")
         }
     }
