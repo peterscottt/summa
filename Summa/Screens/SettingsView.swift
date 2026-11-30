@@ -41,14 +41,18 @@ struct SettingsView: View {
                     .accessibilityIdentifier("settingsPace")
 
                     SectionLabel(title: "Reminder").padding(.top, 16)
-                    HStack {
-                        Text("Daily reminder").font(Theme.serif(17))
-                        Spacer()
-                        SquareSwitch(isOn: reminderOn)
+                    Button {
+                        setReminder(on: !reminderOn)
+                    } label: {
+                        HStack {
+                            Text("Daily reminder").font(Theme.serif(17))
+                            Spacer()
+                            SquareSwitch(isOn: reminderOn)
+                        }
+                        .frame(minHeight: 50)
+                        .contentShape(Rectangle())
                     }
-                    .frame(minHeight: 50)
-                    .contentShape(Rectangle())
-                    .onTapGesture { setReminder(on: !reminderOn) }
+                    .buttonStyle(.plain)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("Daily reminder")
                     .accessibilityValue(reminderOn ? "On" : "Off")
