@@ -182,11 +182,10 @@ struct ProgressLine: View {
     var label: String
 
     var body: some View {
-        GeometryReader { proxy in
-            ZStack(alignment: .leading) {
-                Theme.track
-                Theme.green.frame(width: proxy.size.width * min(1, max(0, value)))
-            }
+        ZStack(alignment: .leading) {
+            Theme.track
+            // Stretch the green from the left edge to the part that is done.
+            Theme.green.scaleEffect(x: min(1, max(0, value)), anchor: .leading)
         }
         .frame(height: 4)
         .accessibilityElement()
@@ -343,6 +342,7 @@ struct MinutesBar: View {
 
     var body: some View {
         VStack(spacing: 6) {
+            // GeometryReader is needed here: the diamond handle moves to a point along the bar, so the bar's width must be known.
             GeometryReader { proxy in
                 let width = proxy.size.width
                 let fraction = CGFloat(minutes - range.lowerBound) / CGFloat(range.upperBound - range.lowerBound)

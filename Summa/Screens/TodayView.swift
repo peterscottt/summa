@@ -6,6 +6,7 @@ struct TodayView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
+        // GeometryReader is needed here: the tile frame is fitted to the screen's size and safe areas, which only the proxy knows.
         GeometryReader { proxy in
             // The clearing is a whole number of tiles wide and tall, and its edges
             // run through tile centres, so the pattern meets it cleanly on every side.

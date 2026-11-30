@@ -185,6 +185,7 @@ private struct SkillTree: View {
 
     var body: some View {
         let layout = Mastery.layout(concepts)
+        // GeometryReader is needed here: the tree is drawn at a fixed size and scaled to fit the space the screen gives it.
         GeometryReader { proxy in
             let scale = min(proxy.size.width / 342, proxy.size.height / 430)
             ZStack(alignment: .topLeading) {

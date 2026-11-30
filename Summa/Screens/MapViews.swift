@@ -58,11 +58,10 @@ struct MapWallView: View {
                 }
                 .font(Theme.serif(13, weight: .semibold))
                 .accessibilityIdentifier("mapProgress")
-                GeometryReader { proxy in
-                    ZStack(alignment: .leading) {
-                        Theme.green.frame(width: proxy.size.width * progress)
-                        Rectangle().strokeBorder(Theme.green, lineWidth: 1.5)
-                    }
+                ZStack(alignment: .leading) {
+                    // Stretch the green from the left edge to the part that is read.
+                    Theme.green.scaleEffect(x: progress, anchor: .leading)
+                    Rectangle().strokeBorder(Theme.green, lineWidth: 1.5)
                 }
                 .frame(height: 12)
                 .accessibilityHidden(true)
