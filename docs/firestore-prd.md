@@ -24,9 +24,9 @@ Done means:
 | 3 | Code shape | One store class, in the app target. SummaKit stays free of Firebase. |
 | 4 | Tests | Tests use a stand-in store with the same functions. A few extra tests check the real Firestore store against the Firebase emulator. |
 
-## 3. Decisions made while writing this PRD (change any that are wrong)
+## 3. Decisions made while writing this PRD (all seven confirmed by Peter, 2026-11-30)
 
-- **This runs after the conformance work** (`docs/agents-conformance-prd.md`). Both rewrite `AppModel` and move files. Branch `firestore`, cut from `agents-conformance` once STD-29 is done. Ticket prefix `FS-`.
+- **This runs after the conformance work** (`docs/agents-conformance-prd.md`). Both rewrite `AppModel` and move files. Ticket prefix `FS-`. FS-01 and FS-02 touch only SummaKit, so they are built early on branch `claude/firestore-aaba55`, cut from `main`. That branch is rebased onto the conformance work once STD-29 is done, and FS-03 onward waits for that.
 - **No data migration.** Summa has not shipped, so no reader has SwiftData on a phone worth carrying over. Simulator data is thrown away.
 - **The stand-in store saves to a small JSON file, not only to memory.** Several UI tests quit and relaunch the app to check that a session resumes. A memory-only stand-in would forget everything between launches.
 - **The app loads a reader's data once, right after sign-in, and keeps it in `AppModel`.** After that the screen updates from memory first and the write to Firestore follows in a `Task`. Reason: a Firestore write waits for the server's answer, which never comes in airplane mode. If a button waited for it, the session would freeze offline.
@@ -82,9 +82,9 @@ A collection inside a document (a subcollection) is new: it is a list of documen
 
 ### 5.2a Reader profiles (groundwork for a later social feature)
 
-Peter asked for profiles on 2026-11-30 so a social feature can be added later. This PRD builds the profile itself and nothing social: no friends, no feed, no search, no way to see another reader yet.
+Peter asked for profiles on 2026-11-30 so a social feature can be added later, and confirmed this design the same day: these five fields, no photo, sharing progress off to start, and a profile readable only by its owner until the social feature exists. This PRD builds the profile itself and nothing social: no friends, no feed, no search, no way to see another reader yet.
 
-- **The profile is a separate top-level collection, `profiles`, not part of `users/{uid}`.** Everything under `users/{uid}` is private to that reader. A profile is what other signed-in readers will be allowed to see. Keeping the two apart means the social feature never needs a rule that opens private data.
+- **The profile is a separate top-level collection, `profiles`, not part of `users/{uid}`.** Everything under `users/{uid}` is private to that reader. A profile is what other signed-in readers will be allowed to see once the social feature exists. Until then only its owner can read it. Keeping the two apart means the social feature opens profiles with one rule change and never needs a rule that opens private data.
 - **Fields:**
   - `displayName` (String): asked for when the account is created, editable in Settings. 1 to 30 characters. Two readers may share a name.
   - `joinedAt` (Date): set once, when the profile is created.
@@ -115,8 +115,7 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == userID;
     }
     match /profiles/{userID} {
-      allow read: if request.auth != null;
-      allow delete: if request.auth != null && request.auth.uid == userID;
+      allow read, delete: if request.auth != null && request.auth.uid == userID;
       allow create, update: if request.auth != null
         && request.auth.uid == userID
         && request.resource.data.keys().hasOnly(
@@ -129,7 +128,7 @@ service cloud.firestore {
 }
 ```
 
-This is stricter than the course base rule. For private data, signed in is not enough; the reader's id must match the id in the path. A profile can be read by any signed-in reader but changed only by its owner, and the rule refuses any field that is not on the list, so nobody can slip an email address or anything else into a public document. FS-10 tests these rules on the emulator; I have not run them yet, so treat the exact text as a draft until that ticket passes.
+This is stricter than the course base rule. For private data, signed in is not enough; the reader's id must match the id in the path. For now a profile can be read and changed only by its owner (Peter's choice, 2026-11-30); the social feature's own PRD will open reading to other signed-in readers. The rule already refuses any field that is not on the list, so nobody can slip an email address or anything else into a document that will one day be public. FS-10 tests these rules on the emulator; I have not run them yet, so treat the exact text as a draft until that ticket passes.
 
 ### 5.5 Launch arguments
 
@@ -160,10 +159,10 @@ Rules for every ticket: one commit starting with the ticket id; `xcodegen genera
 ### Phase 1: Get ready, with no Firebase and no change the reader can see
 
 **FS-01 The list of store functions, and plain records**
-In SummaKit: add `UserStoring`, a protocol listing every function `AppModel` calls on the store today, each marked `async throws`. Add five Codable structs next to the existing `@Model` classes: `ReaderSettings`, `SessionEntry`, `LessonCompletion`, `QuizAnswer`, `Bookmark`, each property a `var` with the same starting value as today. Nothing uses them yet.
+In SummaKit: add `UserStoring`, a protocol listing every function `AppModel` calls on the store today, each marked `async throws`. Add five Codable structs next to the existing `@Model` classes: `ReaderSettings`, `SessionEntry`, `LessonCompletion`, `QuizAnswer`, `Bookmark`, each property a `var` with the same starting value as today. Also add the `Profile` struct and the two profile functions from 5.2a, so the protocol is whole from the start. Nothing uses them yet.
 
 **FS-02 `LocalUserStore`**
-In SummaKit: a class that keeps the five kinds of record in arrays, follows `UserStoring`, and saves them as one JSON file in Application Support (or nowhere, when `inMemory` is true). Copy the 7 store tests (5 in `UserStoreTests`, 1 in `ProgressTests`, 1 in `BookTests`) to run against it.
+In SummaKit: a class that keeps the five kinds of record in arrays plus the profile, follows `UserStoring`, and saves them as one JSON file in Application Support (or nowhere, when `inMemory` is true). Copy the 7 store tests (5 in `UserStoreTests`, 1 in `ProgressTests`, 1 in `BookTests`) to run against it, and add tests for the profile and for reading the JSON file back.
 Check: `swift test` passes with both old and new store tests.
 
 **FS-03 `AppModel` reads once and writes behind**
@@ -193,7 +192,7 @@ When `ContentView` sees a signed-in reader it creates a new `AppModel` with `Fir
 Check by hand: two accounts on one Simulator see separate progress.
 
 **FS-08a Reader profile**
-Add `Profile` and the two store functions (5.2a) to SummaKit, `LocalUserStore` and `FirestoreUserStore`. After a new account is created, one new screen asks for a display name before Welcome; Continue is disabled while the name is empty. Settings gains a Profile row that opens `ProfileView`: the initial, the display name (editable, with Cancel and Save in the toolbar), "Joined" with the date, and a "Share my streak and progress" switch. When a session finishes and the switch is on, the two counts are saved to the profile.
+`Profile` and the two store functions (5.2a) are already in SummaKit and `LocalUserStore` from FS-01 and FS-02; add them to `FirestoreUserStore`. After a new account is created, one new screen asks for a display name before Welcome; Continue is disabled while the name is empty. Settings gains a Profile row that opens `ProfileView`: the initial, the display name (editable, with Cancel and Save in the toolbar), "Joined" with the date, and a "Share my streak and progress" switch. When a session finishes and the switch is on, the two counts are saved to the profile.
 There is no drawn design for these two screens. They ship built from `Summa/Theme` parts and are flagged for Peter's review.
 Check: UI tests on the local store for naming at sign-up, editing the name, Cancel leaving it unchanged, and the switch. By hand on Firestore: the `profiles` document appears, and holds 0 for both counts while the switch is off.
 
@@ -201,7 +200,7 @@ Check: UI tests on the local store for naming at sign-up, editing the name, Canc
 Settings ▸ Delete Account, with a confirming alert. Deletes the `profiles/{uid}` document and every document under `users/{uid}`, then the Authentication account. If Firebase answers that the reader must sign in again first, show that in an alert.
 
 **FS-10 Emulator tests**
-A new unit test target `SummaTests` (Swift Testing) that runs `FirestoreUserStore` against the Firebase Local Emulator: save and read back each record, bookmark toggle, session per day, the profile, and rules tests: reader A cannot read reader B's private data; reader A can read but not change reader B's profile; a profile with an extra field or a 31-character name is refused. Needs `firebase-tools` and Java on the Mac; the ticket lists the install commands and stops for Peter's yes before installing anything.
+A new unit test target `SummaTests` (Swift Testing) that runs `FirestoreUserStore` against the Firebase Local Emulator: save and read back each record, bookmark toggle, session per day, the profile, and rules tests: reader A cannot read reader B's private data; reader A can neither read nor change reader B's profile; a profile with an extra field or a 31-character name is refused. Needs `firebase-tools` and Java on the Mac; the ticket lists the install commands and stops for Peter's yes before installing anything.
 
 **FS-11 Documents and hand test**
 Update `CLAUDE.md` (the "No server, no sign-in" rule, the launch arguments, where `GoogleService-Info.plist` goes on a fresh clone), the Signup section of the concept doc, `docs/agents-exceptions.md` and the decisions log. Then run this by hand on the Simulator and record the result:
@@ -230,7 +229,7 @@ Update `CLAUDE.md` (the "No server, no sign-in" rule, the launch arguments, wher
 - **Free-tier limits.** As I recall, Firestore's free plan allows about 50,000 document reads and 20,000 writes a day. Check the Firebase pricing page; I have not verified the current numbers.
 - **Writes per session.** The session engine is saved after every step, so one session is roughly 30 to 60 writes.
 - **Personal text in the cloud.** The reader's intention for each session is free text they wrote, and it will now sit on Google's servers with their email. Before the App Store, Summa needs a privacy policy and the matching privacy labels.
-- **Profiles are readable by every signed-in reader from day one,** even though no screen shows another reader yet. Anyone with an account and some skill could list display names. That is why the profile holds so little and sharing progress starts off.
+- **Profiles are private to their owner for now.** When the social feature opens them to other signed-in readers, anyone with an account and some skill could list display names. That is why the profile holds so little and sharing progress starts off.
 - **Display names are not checked for rude words or impersonation.** That and reporting or blocking belong to the social feature's own PRD, and Apple will expect them once readers can see each other.
 - **Fresh clones do not build** until `GoogleService-Info.plist` is copied in, because it is not committed.
 - **A key inside the plist is not a secret,** but the file stays out of Git per AGENTS.md.
