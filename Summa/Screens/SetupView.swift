@@ -4,6 +4,11 @@ import SwiftUI
 /// Minutes and intention. Both start blank every day, and Begin stays locked
 /// until both are set.
 struct SetupView: View {
+    /// Places the scroll view can jump to.
+    private enum ScrollTarget: String {
+        case intention = "intention"
+    }
+
     @Environment(AppModel.self) private var model
     @State private var minutes = 0
     @State private var intention = ""
@@ -61,7 +66,7 @@ struct SetupView: View {
                     .padding(.top, 16)
                     .accessibilityLabel("Intention")
                     .accessibilityIdentifier("intentionField")
-                    .id("intention")
+                    .id(ScrollTarget.intention.rawValue)
                 }
                 .padding(.horizontal, Theme.pagePadding)
                 .padding(.top, 8)
@@ -77,7 +82,7 @@ struct SetupView: View {
                     } catch {
                         print("😡 ERROR: The wait for the keyboard was interrupted. \(error.localizedDescription)")
                     }
-                    withAnimation { proxy.scrollTo("intention", anchor: .bottom) }
+                    withAnimation { proxy.scrollTo(ScrollTarget.intention.rawValue, anchor: .bottom) }
                 }
             }
             }
@@ -89,7 +94,7 @@ struct SetupView: View {
             }
             .buttonStyle(MainButtonStyle())
             .disabled(!canBegin)
-            .accessibilityIdentifier("primaryButton")
+            .accessibilityIdentifier(AccessibilityID.primaryButton.rawValue)
             .padding(.top, 12)
             .padding(.horizontal, Theme.pagePadding)
             .padding(.bottom, 14)

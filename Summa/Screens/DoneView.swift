@@ -44,7 +44,7 @@ struct HandoffView: View {
                 ArrowLabel(title: "Next article")
             }
             .buttonStyle(MainButtonStyle())
-            .accessibilityIdentifier("primaryButton")
+            .accessibilityIdentifier(AccessibilityID.primaryButton.rawValue)
             .padding(.horizontal, Theme.pagePadding)
             .padding(.bottom, 14)
         }
@@ -97,7 +97,7 @@ struct DoneView: View {
                 model.closeSession()
             }
             .buttonStyle(MainButtonStyle(kind: .eggshell))
-            .accessibilityIdentifier("primaryButton")
+            .accessibilityIdentifier(AccessibilityID.primaryButton.rawValue)
             .padding(.horizontal, Theme.pagePadding)
             .padding(.bottom, 14)
         }

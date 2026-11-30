@@ -353,7 +353,7 @@ struct BookQuestionView: View {
                         .frame(minHeight: 44)
                         .contentShape(Rectangle())
                     }
-                    .accessibilityIdentifier("bookPrevious")
+                    .accessibilityIdentifier(AccessibilityID.bookPrevious.rawValue)
                 }
                 Spacer()
                 if let next {
@@ -367,7 +367,7 @@ struct BookQuestionView: View {
                         .frame(minHeight: 44)
                         .contentShape(Rectangle())
                     }
-                    .accessibilityIdentifier("bookNext")
+                    .accessibilityIdentifier(AccessibilityID.bookNext.rawValue)
                 }
             }
             .buttonStyle(.plain)
@@ -513,7 +513,7 @@ struct BookArticleView: View {
                     .frame(minHeight: 44)
                     .contentShape(Rectangle())
                 }
-                .accessibilityIdentifier("bookPrevious")
+                .accessibilityIdentifier(AccessibilityID.bookPrevious.rawValue)
             }
             Spacer()
             if let next {
@@ -527,7 +527,7 @@ struct BookArticleView: View {
                     .frame(minHeight: 44)
                     .contentShape(Rectangle())
                 }
-                .accessibilityIdentifier("bookNext")
+                .accessibilityIdentifier(AccessibilityID.bookNext.rawValue)
             }
         }
         .buttonStyle(.plain)

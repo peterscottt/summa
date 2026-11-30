@@ -75,7 +75,7 @@ struct ReadingView: View {
                             ArrowLabel(title: nextTitle)
                         }
                         .buttonStyle(MainButtonStyle())
-                        .accessibilityIdentifier("primaryButton")
+                        .accessibilityIdentifier(AccessibilityID.primaryButton.rawValue)
                     } else {
                         // Reserves the button's space so the text does not jump.
                         Button {} label: {

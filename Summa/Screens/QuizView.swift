@@ -61,7 +61,7 @@ struct QuizView: View {
                     }
                 }
                 .buttonStyle(MainButtonStyle())
-                .accessibilityIdentifier("primaryButton")
+                .accessibilityIdentifier(AccessibilityID.primaryButton.rawValue)
                 .padding(.top, 18)
             }
         }

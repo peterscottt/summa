@@ -82,12 +82,12 @@ final class AppModel {
             throw CocoaError(.fileNoSuchFile)
         }
         let defaults = UserDefaults.standard
-        let store = try UserStore(inMemory: defaults.bool(forKey: "inMemoryStore"))
-        if defaults.bool(forKey: "resetStore") {
+        let store = try UserStore(inMemory: defaults.bool(forKey: LaunchArgument.inMemoryStore.rawValue))
+        if defaults.bool(forKey: LaunchArgument.resetStore.rawValue) {
             try store.eraseAll()
         }
         var now: () -> Date = Date.init
-        if let text = defaults.string(forKey: "summaNow") {
+        if let text = defaults.string(forKey: LaunchArgument.summaNow.rawValue) {
             let style = Date.ISO8601FormatStyle(timeZone: .current)
                 .year().month().day()
                 .dateSeparator(.dash)
@@ -100,13 +100,13 @@ final class AppModel {
                 print("😡 ERROR: Could not read -summaNow \(text). Use yyyy-MM-ddTHH:mm:ss. \(error.localizedDescription)")
             }
         }
-        let speed = defaults.double(forKey: "clockSpeed")
+        let speed = defaults.double(forKey: LaunchArgument.clockSpeed.rawValue)
         return AppModel(
             content: try ContentStore.load(url: url),
             store: store,
             now: now,
             clockSpeed: speed > 0 ? speed : 1,
-            skipSignup: defaults.bool(forKey: "skipSignup")
+            skipSignup: defaults.bool(forKey: LaunchArgument.skipSignup.rawValue)
         )
     }
 
