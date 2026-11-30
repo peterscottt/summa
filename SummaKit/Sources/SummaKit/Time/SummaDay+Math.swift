@@ -33,6 +33,6 @@ extension SummaDay {
     /// The ISO week this day falls in (weeks start on Monday), for example "2026-W48".
     public var weekKey: String {
         let parts = Self.mathCalendar.dateComponents([.yearForWeekOfYear, .weekOfYear], from: noon)
-        return String(format: "%04d-W%02d", parts.yearForWeekOfYear ?? 0, parts.weekOfYear ?? 0)
+        return "\(Self.padded(parts.yearForWeekOfYear ?? 0, digits: 4))-W\(Self.padded(parts.weekOfYear ?? 0, digits: 2))"
     }
 }

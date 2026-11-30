@@ -22,8 +22,14 @@ public enum BookSearch {
     /// Reads citations like "I-II q.94 a.2", "I-II, Q. 1, Art. 2", "i-ii 1 2" or "III q1".
     public static func citation(_ query: String) -> Citation? {
         let pattern = #"^\s*(I-II|II-II|III|I)[\s,.]*(?:q(?:uestion)?\.?\s*)?(\d+)(?:[\s,.]*(?:a(?:rt(?:icle)?)?\.?\s*)?(\d+))?\s*$"#
-        guard let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]),
-              let match = regex.firstMatch(in: query, range: NSRange(query.startIndex..., in: query)),
+        let regex: NSRegularExpression
+        do {
+            regex = try NSRegularExpression(pattern: pattern, options: [.caseInsensitive])
+        } catch {
+            print("😡 ERROR: The citation pattern is not a valid regular expression. \(error.localizedDescription)")
+            return nil
+        }
+        guard let match = regex.firstMatch(in: query, range: NSRange(query.startIndex..., in: query)),
               let partRange = Range(match.range(at: 1), in: query),
               let questionRange = Range(match.range(at: 2), in: query),
               let question = Int(query[questionRange])
