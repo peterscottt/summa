@@ -21,3 +21,4 @@ Offline-first iPhone app that serves the Summa Theologiae as daily lessons with 
 - The app takes testing launch arguments: `-resetStore YES`, `-inMemoryStore YES`, `-clockSpeed N`, `-summaNow yyyy-MM-ddTHH:mm:ss`.
 - Colors, type and shared controls come from `Summa/Theme`. Follow `docs/summa-app-visual-direction.md`; the drawn screens are in `docs/screens/unpacked`.
 - No AI features inside the app. AI only drafts content that people then check.
+- Swift code in `Summa/` follows `AGENTS.md`. The approved exceptions are in `docs/agents-exceptions.md`.
