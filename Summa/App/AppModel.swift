@@ -88,11 +88,16 @@ final class AppModel {
         }
         var now: () -> Date = Date.init
         if let text = defaults.string(forKey: "summaNow") {
-            let formatter = DateFormatter()
-            formatter.locale = Locale(identifier: "en_US_POSIX")
-            formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
-            if let fixed = formatter.date(from: text) {
+            let style = Date.ISO8601FormatStyle(timeZone: .current)
+                .year().month().day()
+                .dateSeparator(.dash)
+                .time(includingFractionalSeconds: false)
+                .timeSeparator(.colon)
+            do {
+                let fixed = try Date(text, strategy: style)
                 now = { fixed }
+            } catch {
+                print("😡 ERROR: Could not read -summaNow \(text). Use yyyy-MM-ddTHH:mm:ss. \(error.localizedDescription)")
             }
         }
         let speed = defaults.double(forKey: "clockSpeed")
