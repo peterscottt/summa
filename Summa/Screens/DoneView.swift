@@ -117,7 +117,7 @@ struct StreakWindow: View {
                 let scale = min(size.width, size.height) / 260
                 context.scaleBy(x: scale, y: scale)
                 func circle(_ radius: CGFloat) -> Path {
-                    Path(ellipseIn: CGRect(x: 130 - radius, y: 130 - radius, width: radius * 2, height: radius * 2))
+                    return Path(ellipseIn: CGRect(x: 130 - radius, y: 130 - radius, width: radius * 2, height: radius * 2))
                 }
                 let ink = GraphicsContext.Shading.color(Theme.eggshell)
                 context.stroke(circle(126), with: ink, lineWidth: 2.5)

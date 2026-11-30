@@ -10,7 +10,7 @@ struct SetupView: View {
     @FocusState private var intentionFocused: Bool
 
     private var canBegin: Bool {
-        SessionEngine.canStart(minutes: minutes, intention: intention)
+        return SessionEngine.canStart(minutes: minutes, intention: intention)
     }
 
     var body: some View {

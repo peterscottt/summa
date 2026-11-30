@@ -5,9 +5,9 @@ enum AppTab: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .map: "Map"
-        case .book: "Book"
-        case .mastery: "Mastery"
+        case .map: return "Map"
+        case .book: return "Book"
+        case .mastery: return "Mastery"
         }
     }
 }
@@ -18,10 +18,18 @@ struct SummaTabBar: View {
     /// True on the dark green screens.
     var dark = false
 
-    private var ink: Color { dark ? Theme.eggshell : Theme.text }
-    private var ground: Color { dark ? Theme.green : Theme.eggshell }
-    private var activeFill: Color { dark ? Theme.eggshell : Theme.green }
-    private var activeInk: Color { dark ? Theme.green : Theme.eggshell }
+    private var ink: Color {
+        return dark ? Theme.eggshell : Theme.text
+    }
+    private var ground: Color {
+        return dark ? Theme.green : Theme.eggshell
+    }
+    private var activeFill: Color {
+        return dark ? Theme.eggshell : Theme.green
+    }
+    private var activeInk: Color {
+        return dark ? Theme.green : Theme.eggshell
+    }
 
     var body: some View {
         HStack(spacing: 0) {
@@ -111,9 +119,9 @@ enum ReadStatus {
 
     var label: String {
         switch self {
-        case .read: "Read"
-        case .inProgress: "In progress"
-        case .notRead: "Not read"
+        case .read: return "Read"
+        case .inProgress: return "In progress"
+        case .notRead: return "Not read"
         }
     }
 }

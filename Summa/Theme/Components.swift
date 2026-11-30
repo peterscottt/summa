@@ -107,10 +107,18 @@ struct MainButtonStyle: ButtonStyle {
         let configuration: Configuration
         @Environment(\.isEnabled) private var isEnabled
 
-        private var face: Color { kind == .green ? Theme.green : Theme.eggshell }
-        private var ink: Color { kind == .green ? Theme.eggshell : Theme.green }
-        private var edge: Color { kind == .green ? Theme.greenEdge : Theme.eggshellEdge }
-        private var outline: Color { kind == .green ? Theme.green : Theme.eggshell }
+        private var face: Color {
+            return kind == .green ? Theme.green : Theme.eggshell
+        }
+        private var ink: Color {
+            return kind == .green ? Theme.eggshell : Theme.green
+        }
+        private var edge: Color {
+            return kind == .green ? Theme.greenEdge : Theme.eggshellEdge
+        }
+        private var outline: Color {
+            return kind == .green ? Theme.green : Theme.eggshell
+        }
 
         var body: some View {
             let pressed = configuration.isPressed

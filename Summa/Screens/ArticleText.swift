@@ -8,9 +8,9 @@ struct ArticleText: View {
 
         var title: String {
             switch self {
-            case .objections: "Objections"
-            case .answer: "Answer"
-            case .replies: "Replies"
+            case .objections: return "Objections"
+            case .answer: return "Answer"
+            case .replies: return "Replies"
             }
         }
     }
@@ -21,7 +21,9 @@ struct ArticleText: View {
     /// Reading text size in points.
     var size: CGFloat = 18
 
-    private var passages: [Passage] { model.content.passages(forArticle: articleID) }
+    private var passages: [Passage] {
+        return model.content.passages(forArticle: articleID)
+    }
 
     var body: some View {
         let occurrences = Dictionary(
@@ -91,7 +93,7 @@ struct ArticleText: View {
 extension View {
     /// Opens a term card when a tappable key term in the text is tapped.
     func opensTermCards(model: AppModel) -> some View {
-        environment(\.openURL, OpenURLAction { url in
+        return environment(\.openURL, OpenURLAction { url in
             guard url.scheme == LessonText.termScheme, let id = url.host() else {
                 return .systemAction
             }

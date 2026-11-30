@@ -106,12 +106,18 @@ final class AppModel {
 
     // MARK: What the screens read
 
-    var step: SessionStep { engine.step }
+    var step: SessionStep {
+        return engine.step
+    }
 
     /// A session was started today and is not finished.
-    var isMidSession: Bool { engine.step != .setup && engine.step != .done }
+    var isMidSession: Bool {
+        return engine.step != .setup && engine.step != .done
+    }
 
-    var isDoneToday: Bool { engine.step == .done }
+    var isDoneToday: Bool {
+        return engine.step == .done
+    }
 
     /// The article the reader is in, or would start next.
     var currentArticle: Article? {
@@ -122,7 +128,7 @@ final class AppModel {
     }
 
     func question(of article: Article) -> Question? {
-        content.bundle.questions.first { $0.id == article.questionID }
+        return content.bundle.questions.first { $0.id == article.questionID }
     }
 
     func location(of article: Article) -> [String] {
@@ -132,7 +138,7 @@ final class AppModel {
 
     /// Article numbers in a question that are finished as lessons.
     func finishedNumbers(in question: Question) -> Set<Int> {
-        Set(content.bundle.articles.filter { $0.questionID == question.id && finished.contains($0.id) }.map(\.number))
+        return Set(content.bundle.articles.filter { $0.questionID == question.id && finished.contains($0.id) }.map(\.number))
     }
 
     func status(of question: Question) -> ReadStatus {
@@ -150,11 +156,11 @@ final class AppModel {
 
     /// The treatise that holds the lessons. v1 has one.
     var treatise: Treatise? {
-        content.bundle.treatises.first { $0.id == Self.section }
+        return content.bundle.treatises.first { $0.id == Self.section }
     }
 
     var treatiseQuestions: [Question] {
-        content.bundle.questions.filter { $0.treatiseID == Self.section }.sorted { $0.number < $1.number }
+        return content.bundle.questions.filter { $0.treatiseID == Self.section }.sorted { $0.number < $1.number }
     }
 
     private var treatiseArticles: [Article] {
@@ -185,11 +191,11 @@ final class AppModel {
 
     /// Finished lesson articles that have this concept as a key term.
     func finishedUses(of conceptID: String) -> Int {
-        content.uses(ofConcept: conceptID).filter { finished.contains($0.id) }.count
+        return content.uses(ofConcept: conceptID).filter { finished.contains($0.id) }.count
     }
 
     func masteryLevel(of conceptID: String) -> MasteryLevel {
-        Mastery.level(finishedUses: finishedUses(of: conceptID))
+        return Mastery.level(finishedUses: finishedUses(of: conceptID))
     }
 
     /// One line for the tree's card and the concept page, such as
@@ -231,7 +237,7 @@ final class AppModel {
     }
 
     var textSizeName: String {
-        ["Small", "Medium", "Large", "Larger", "Largest"][min(4, max(0, textSizeStep + 1))]
+        return ["Small", "Medium", "Large", "Larger", "Largest"][min(4, max(0, textSizeStep + 1))]
     }
 
     func saveReminder(on: Bool, time: Date) {
@@ -287,7 +293,7 @@ final class AppModel {
     }
 
     private static func size(forStep step: Int) -> CGFloat {
-        readingSizes[min(readingSizes.count - 1, max(0, step + 1))]
+        return readingSizes[min(readingSizes.count - 1, max(0, step + 1))]
     }
 
     // MARK: Actions
@@ -454,12 +460,12 @@ extension SessionStep {
     var articleID: String? {
         switch self {
         case .setup, .review, .reviewFeedback, .done:
-            nil
+            return nil
         case let .terms(articleID, _), let .objections(articleID), let .answer(articleID),
              let .replies(articleID), let .quiz(articleID, _), let .feedback(articleID, _, _):
-            articleID
+            return articleID
         case let .handoff(nextArticleID):
-            nextArticleID
+            return nextArticleID
         }
     }
 }

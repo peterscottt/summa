@@ -8,7 +8,7 @@ enum LessonText {
     static let termScheme = "summa-term"
 
     static func termURL(_ id: String) -> URL? {
-        URL(string: "\(termScheme)://\(id)")
+        return URL(string: "\(termScheme)://\(id)")
     }
 
     /// One attributed string per paragraph of the passage.
@@ -49,7 +49,7 @@ enum LessonText {
 
     /// Plain quoted text with source italics applied and underscores removed.
     static func quote(_ raw: String) -> AttributedString {
-        styled(Array(raw.unicodeScalars), terms: [], raisedInitial: false, font: nil, initialSize: 44)
+        return styled(Array(raw.unicodeScalars), terms: [], raisedInitial: false, font: nil, initialSize: 44)
     }
 
     private static func styled(
@@ -114,10 +114,10 @@ extension Passage {
     /// How a passage is named beside a quote: "Objection 1", "Answer", and so on.
     var displayName: String {
         switch kind {
-        case .objection: "Objection \(number ?? 0)"
-        case .onTheContrary: "On the contrary"
-        case .answer: "Answer"
-        case .reply: "Reply to Objection \(number ?? 0)"
+        case .objection: return "Objection \(number ?? 0)"
+        case .onTheContrary: return "On the contrary"
+        case .answer: return "Answer"
+        case .reply: return "Reply to Objection \(number ?? 0)"
         }
     }
 }

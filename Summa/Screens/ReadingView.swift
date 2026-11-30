@@ -15,14 +15,14 @@ struct ReadingView: View {
     @State private var reachedEnd = false
 
     private var hasReplies: Bool {
-        model.content.passages(forArticle: articleID).contains { $0.kind == .reply }
+        return model.content.passages(forArticle: articleID).contains { $0.kind == .reply }
     }
 
     private var nextTitle: String {
         switch part {
-        case .objections: "Answer"
-        case .answer: hasReplies ? "Replies" : "Quiz"
-        case .replies: "Quiz"
+        case .objections: return "Answer"
+        case .answer: return hasReplies ? "Replies" : "Quiz"
+        case .replies: return "Quiz"
         }
     }
 

@@ -38,8 +38,12 @@ struct BookContentsView: View {
     @State private var openParts: Set<String> = []
     @FocusState private var searching: Bool
 
-    private var results: [BookSearchResult] { BookSearch.search(query, in: model.content) }
-    private var isSearching: Bool { query.trimmingCharacters(in: .whitespaces).count >= 2 }
+    private var results: [BookSearchResult] {
+        return BookSearch.search(query, in: model.content)
+    }
+    private var isSearching: Bool {
+        return query.trimmingCharacters(in: .whitespaces).count >= 2
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -531,7 +535,7 @@ private extension View {
     func sidewaysSwipe(
         left: @escaping () -> Void, right: @escaping () -> Void, isSwiping: Binding<Bool>? = nil
     ) -> some View {
-        simultaneousGesture(
+        return simultaneousGesture(
             DragGesture(minimumDistance: 30)
                 .onChanged { drag in
                     guard let isSwiping else { return }

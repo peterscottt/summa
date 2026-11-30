@@ -22,7 +22,9 @@ struct MasteryTreeView: View {
     @State private var branch: String?
     @State private var selected: String?
 
-    private var currentBranch: String? { branch ?? model.content.branches.first }
+    private var currentBranch: String? {
+        return branch ?? model.content.branches.first
+    }
 
     var body: some View {
         let all = model.content.bundle.concepts
@@ -154,7 +156,7 @@ struct ConceptDiamond: View {
 
 extension Diamond: InsettableShape {
     func inset(by amount: CGFloat) -> some InsettableShape {
-        InsetDiamond(amount: amount)
+        return InsetDiamond(amount: amount)
     }
 }
 
@@ -163,11 +165,11 @@ private struct InsetDiamond: InsettableShape {
 
     func path(in rect: CGRect) -> Path {
         // Insetting a diamond's stroke by `amount` moves each corner in by amount times root two.
-        Diamond().path(in: rect.insetBy(dx: amount * 1.414, dy: amount * 1.414))
+        return Diamond().path(in: rect.insetBy(dx: amount * 1.414, dy: amount * 1.414))
     }
 
     func inset(by more: CGFloat) -> InsetDiamond {
-        InsetDiamond(amount: amount + more)
+        return InsetDiamond(amount: amount + more)
     }
 }
 
@@ -398,16 +400,16 @@ struct ConceptView: View {
 extension MasteryLevel {
     var name: String {
         switch self {
-        case .locked: "Locked"
-        case .met: "Met"
-        case .learning: "Learning"
-        case .mastered: "Mastered"
+        case .locked: return "Locked"
+        case .met: return "Met"
+        case .learning: return "Learning"
+        case .mastered: return "Mastered"
         }
     }
 }
 
 extension String {
     var capitalizedFirst: String {
-        prefix(1).uppercased() + dropFirst()
+        return prefix(1).uppercased() + dropFirst()
     }
 }

@@ -20,7 +20,7 @@ struct RoseWindow: View {
             let centre = CGPoint(x: 160, y: 160)
 
             func circle(_ radius: CGFloat, at point: CGPoint = centre) -> Path {
-                Path(ellipseIn: CGRect(x: point.x - radius, y: point.y - radius, width: radius * 2, height: radius * 2))
+                return Path(ellipseIn: CGRect(x: point.x - radius, y: point.y - radius, width: radius * 2, height: radius * 2))
             }
 
             context.stroke(circle(152), with: .color(ink), lineWidth: 3)
