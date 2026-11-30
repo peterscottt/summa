@@ -78,6 +78,7 @@ final class AppModel {
     /// - `-skipSignup YES` goes straight to Today on a fresh install.
     static func live() throws -> AppModel {
         guard let url = Bundle.main.url(forResource: "content", withExtension: "json") else {
+            print("😡 ERROR: The app bundle has no content.json.")
             throw CocoaError(.fileNoSuchFile)
         }
         let defaults = UserDefaults.standard
@@ -142,7 +143,10 @@ final class AppModel {
     }
 
     func location(of article: Article) -> [String] {
-        guard let question = question(of: article) else { return [] }
+        guard let question = question(of: article) else {
+            print("😡 ERROR: Article \(article.id) has no question.")
+            return []
+        }
         return ["Part \(question.partID)", "Question \(question.number)", "Article \(article.number)"]
     }
 

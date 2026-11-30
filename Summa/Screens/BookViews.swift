@@ -458,9 +458,16 @@ struct BookArticleView: View {
     /// The article before or after this one in its question. After the last
     /// article, the next question's page; nothing before the first.
     private func neighbourRoute(of article: Article?, forward: Bool) -> (route: BookRoute, label: String)? {
-        guard let article, let question = model.question(of: article) else { return nil }
+        guard let article else { return nil }
+        guard let question = model.question(of: article) else {
+            print("😡 ERROR: Article \(article.id) has no question.")
+            return nil
+        }
         let siblings = model.content.articles(inQuestion: question.id)
-        guard let index = siblings.firstIndex(where: { $0.id == article.id }) else { return nil }
+        guard let index = siblings.firstIndex(where: { $0.id == article.id }) else {
+            print("😡 ERROR: Article \(article.id) is not in its question's article list.")
+            return nil
+        }
         let target = forward ? index + 1 : index - 1
         if siblings.indices.contains(target) {
             let other = siblings[target]
@@ -478,7 +485,14 @@ struct BookArticleView: View {
         case let .question(id):
             model.bookPath = [.question(id)]
         case let .article(id):
-            guard let article = model.content.article(id), let question = model.question(of: article) else { return }
+            guard let article = model.content.article(id) else {
+                print("😡 ERROR: No article with id \(id).")
+                return
+            }
+            guard let question = model.question(of: article) else {
+                print("😡 ERROR: Article \(article.id) has no question.")
+                return
+            }
             model.bookPath = [.question(question.id), .article(id)]
         }
     }
@@ -523,7 +537,11 @@ struct BookArticleView: View {
     }
 
     private func backTitle(_ article: Article?) -> String {
-        guard let article, let question = model.question(of: article) else { return "Back" }
+        guard let article else { return "Back" }
+        guard let question = model.question(of: article) else {
+            print("😡 ERROR: Article \(article.id) has no question.")
+            return "Back"
+        }
         return "Question \(question.number)"
     }
 }

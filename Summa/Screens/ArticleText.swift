@@ -97,7 +97,12 @@ extension View {
             guard url.scheme == LessonText.termScheme, let id = url.host() else {
                 return .systemAction
             }
-            model.openTerm = model.content.bundle.terms.first { $0.id == id }
+            guard let term = model.content.bundle.terms.first(where: { $0.id == id }) else {
+                print("😡 ERROR: A key-term link names a missing term: \(id).")
+                model.openTerm = nil
+                return .handled
+            }
+            model.openTerm = term
             return .handled
         })
     }

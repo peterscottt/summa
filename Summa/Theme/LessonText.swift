@@ -28,7 +28,10 @@ enum LessonText {
             let local = occurrences.compactMap { occurrence -> (range: Range<Int>, termID: String)? in
                 let start = occurrence.pointer.start - paragraphStart
                 let end = occurrence.pointer.end - paragraphStart
-                guard start >= 0, end <= scalars.count, start < end else { return nil }
+                guard start >= 0, end <= scalars.count, start < end else {
+                    print("😡 ERROR: Term \(occurrence.termID) has a range \(start)..<\(end) outside its paragraph of \(scalars.count) characters.")
+                    return nil
+                }
                 return (start..<end, occurrence.termID)
             }
             var text = AttributedString()

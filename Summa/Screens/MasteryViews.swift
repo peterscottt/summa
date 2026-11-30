@@ -206,10 +206,16 @@ private struct SkillTree: View {
                         context.stroke(arc, with: .color(Theme.hairline), lineWidth: 1)
                     }
                     for concept in concepts {
-                        guard let own = layout[concept.id] else { continue }
+                        guard let own = layout[concept.id] else {
+                            print("😡 ERROR: Concept \(concept.id) is missing from the tree layout.")
+                            continue
+                        }
                         let isLocked = model.masteryLevel(of: concept.id) == .locked
                         for parentID in concept.parentIDs {
-                            guard let parent = layout[parentID] else { continue }
+                            guard let parent = layout[parentID] else {
+                                print("😡 ERROR: Parent concept \(parentID) is missing from the tree layout.")
+                                continue
+                            }
                             var line = Path()
                             line.move(to: point(parent))
                             line.addLine(to: point(own))
@@ -385,14 +391,22 @@ struct ConceptView: View {
     }
 
     private func source(of pointer: TextPointer) -> String? {
-        guard let passage = model.content.bundle.passages.first(where: { $0.id == pointer.passageID }),
-              let article = model.content.article(passage.articleID)
-        else { return nil }
+        guard let passage = model.content.bundle.passages.first(where: { $0.id == pointer.passageID }) else {
+            print("😡 ERROR: No passage with id \(pointer.passageID).")
+            return nil
+        }
+        guard let article = model.content.article(passage.articleID) else {
+            print("😡 ERROR: Passage \(passage.id) points at missing article \(passage.articleID).")
+            return nil
+        }
         return "Summa \(citation(article)), \(passage.displayName)"
     }
 
     private func citation(_ article: Article) -> String {
-        guard let question = model.question(of: article) else { return "" }
+        guard let question = model.question(of: article) else {
+            print("😡 ERROR: Article \(article.id) has no question.")
+            return ""
+        }
         return "\(question.partID), \(question.number), \(article.number)"
     }
 }
