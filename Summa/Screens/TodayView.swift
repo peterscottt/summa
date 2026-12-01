@@ -29,7 +29,7 @@ struct TodayView: View {
                     .fill(Theme.green)
                     .frame(width: frameWidth, height: frameHeight)
                     .offset(x: left, y: top)
-                content
+                TodayContentView()
                     .padding(.horizontal, 28)
                     .padding(.top, contentTop)
                     .padding(.bottom, 30)
@@ -58,82 +58,5 @@ struct TodayView: View {
             .ignoresSafeArea()
         }
         .foregroundStyle(Theme.eggshell)
-    }
-
-    @ViewBuilder
-    private var content: some View {
-        if let article = model.currentArticle, let question = model.question(of: article) {
-            VStack(spacing: 0) {
-                Text("Summa · Part \(question.partID) · Question \(question.number)")
-                    .summaLabel(color: Theme.eggshell)
-                Text(question.title)
-                    .font(Theme.display(56))
-                    .lineSpacing(-6)
-                    .minimumScaleFactor(0.6)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .multilineTextAlignment(.leading)
-                    .padding(.top, 12)
-                    .accessibilityAddTraits(.isHeader)
-                if model.streak.count > 0 {
-                    HStack(spacing: 10) {
-                        Rectangle().frame(width: 22, height: 1)
-                        Text("\(model.streak.count)-day streak")
-                            .font(Theme.serif(14, weight: .semibold))
-                        Rectangle().frame(width: 22, height: 1)
-                    }
-                    .padding(.top, 14)
-                }
-                RoseWindow(
-                    count: question.articleCount,
-                    read: model.finishedNumbers(in: question),
-                    today: model.isDoneToday ? nil : article.number
-                )
-                .frame(maxWidth: 230)
-                .padding(.top, 16)
-                Spacer(minLength: 12)
-                footer(article: article)
-            }
-        } else {
-            sectionFinished
-        }
-    }
-
-    @ViewBuilder
-    private func footer(article: Article) -> some View {
-        VStack(spacing: 4) {
-            Text(model.isDoneToday ? "Done today · Next" : "Article \(article.number)")
-                .summaLabel(color: Theme.eggshell)
-                .accessibilityIdentifier("todayLabel")
-            Text(article.title)
-                .font(Theme.display(24))
-                .multilineTextAlignment(.center)
-                .minimumScaleFactor(0.7)
-                .lineLimit(3)
-            if model.isDoneToday {
-                Text("Come back tomorrow.")
-                    .font(Theme.serif(14))
-                    .padding(.top, 8)
-            } else {
-                Button(model.isMidSession ? "Continue" : "Begin") {
-                    model.showingSession = true
-                }
-                .buttonStyle(MainButtonStyle(kind: .eggshell))
-                .accessibilityIdentifier("todayButton")
-                .padding(.top, 10)
-            }
-        }
-    }
-
-    private var sectionFinished: some View {
-        VStack(spacing: 12) {
-            Spacer()
-            Text("Treatise on Happiness")
-                .summaLabel(color: Theme.eggshell)
-            Text("Read")
-                .font(Theme.display(56))
-            Text("More is coming.")
-                .font(Theme.serif(18))
-            Spacer()
-        }
     }
 }
