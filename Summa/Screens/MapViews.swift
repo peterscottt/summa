@@ -29,7 +29,7 @@ struct MapWallView: View {
     var body: some View {
         let progress = model.treatiseProgress
         VStack(spacing: 0) {
-            TilePattern(color: Theme.green, tile: 22).frame(height: 22).clipped()
+            TilePatternView(color: Theme.green, tile: 22).frame(height: 22).clipped()
             ZStack(alignment: .topTrailing) {
                 Text("Summa Theologiae")
                     .font(Theme.display(30))

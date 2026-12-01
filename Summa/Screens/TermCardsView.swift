@@ -12,7 +12,7 @@ struct TermCardsView: View {
         let terms = model.content.keyTerms(forArticle: articleID)
         let article = model.content.article(articleID)
         VStack(spacing: 0) {
-            LessonHeader(minutesLeft: model.engine.minutesLeft, onClose: model.closeSession) {
+            LessonHeaderView(minutesLeft: model.engine.minutesLeft, onClose: model.closeSession) {
                 StepDiamondsView(count: terms.count, current: index, label: "Term \(index + 1) of \(terms.count)")
             }
             VStack(alignment: .leading, spacing: 0) {
@@ -46,7 +46,7 @@ struct TermCardsView: View {
                     )
             }
             Spacer(minLength: 0)
-            PinnedBottom(
+            PinnedBottomView(
                 progress: Double(index + 1) / Double(max(1, terms.count)),
                 progressLabel: "Terms seen"
             ) {

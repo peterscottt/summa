@@ -40,7 +40,7 @@ struct BookContentsView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            TilePattern(color: Theme.green, tile: 22).frame(height: 22).clipped()
+            TilePatternView(color: Theme.green, tile: 22).frame(height: 22).clipped()
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Summa Theologiae")

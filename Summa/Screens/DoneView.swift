@@ -10,7 +10,7 @@ struct HandoffView: View {
         let next = model.content.article(nextArticleID)
         let done = model.engine.finishedArticleIDs.count
         VStack(spacing: 0) {
-            LessonHeader(minutesLeft: model.engine.minutesLeft, onClose: model.closeSession) { EmptyView() }
+            LessonHeaderView(minutesLeft: model.engine.minutesLeft, onClose: model.closeSession) { EmptyView() }
             Spacer()
             VStack(alignment: .leading, spacing: 0) {
                 Text(done == 1 ? "1 article read" : "\(done) articles read")
@@ -58,7 +58,7 @@ struct DoneView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            TilePattern(tile: 22)
+            TilePatternView(tile: 22)
                 .frame(height: 22)
                 .clipped()
             Spacer(minLength: 20)

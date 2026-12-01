@@ -29,7 +29,7 @@ struct MasteryTreeView: View {
         let concepts = currentBranch.map { model.content.concepts(inBranch: $0) } ?? []
         let picked = concepts.first { $0.id == selected } ?? concepts.first
         VStack(spacing: 0) {
-            TilePattern(color: Theme.green, tile: 22).frame(height: 22).clipped()
+            TilePatternView(color: Theme.green, tile: 22).frame(height: 22).clipped()
             Text("Mastery")
                 .font(Theme.display(34))
                 .padding(.top, 16)

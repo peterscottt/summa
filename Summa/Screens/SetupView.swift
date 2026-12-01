@@ -16,7 +16,7 @@ struct SetupView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            LessonHeader(minutesLeft: nil, onClose: model.closeSession) { EmptyView() }
+            LessonHeaderView(minutesLeft: nil, onClose: model.closeSession) { EmptyView() }
             ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
@@ -38,7 +38,7 @@ struct SetupView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.top, 8)
                     .accessibilityHidden(true)
-                    MinutesBar(minutes: $minutes)
+                    MinutesBarView(minutes: $minutes)
                         .padding(.top, 8)
                     Text("Your goal is \(model.minutesPerDay) minutes a day")
                         .font(Theme.serif(15))

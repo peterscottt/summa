@@ -31,7 +31,7 @@ struct WelcomeView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            TilePattern(tile: 44).frame(height: 44).clipped()
+            TilePatternView(tile: 44).frame(height: 44).clipped()
             Spacer(minLength: 20)
             RoseWindow(count: 3, read: [], today: nil, showsNumerals: false)
                 .frame(width: 220, height: 220)
@@ -53,7 +53,7 @@ struct WelcomeView: View {
                 .accessibilityIdentifier("welcomeBegin")
                 .padding(.horizontal, Theme.pagePadding)
                 .padding(.bottom, 18)
-            TilePattern(tile: 44).frame(height: 44).clipped()
+            TilePatternView(tile: 44).frame(height: 44).clipped()
         }
         .foregroundStyle(Theme.eggshell)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -103,7 +103,7 @@ struct PaceView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.top, 28)
                 .accessibilityElement(children: .combine)
-                MinutesBar(minutes: $minutes, range: 5...60)
+                MinutesBarView(minutes: $minutes, range: 5...60)
                     .padding(.top, 22)
                 SectionLabelView(title: "Time to finish").padding(.top, 28)
                 Text(model.finishEstimate(minutesPerDay: minutes))

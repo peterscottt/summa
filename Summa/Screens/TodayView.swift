@@ -23,7 +23,7 @@ struct TodayView: View {
             let frameHeight = ((full.height - top - barHeight - 10) / tile).rounded(.down) * tile
             ZStack(alignment: .topLeading) {
                 Theme.green
-                TilePattern(tile: tile, phase: CGPoint(x: left - tile / 2, y: top - tile / 2))
+                TilePatternView(tile: tile, phase: CGPoint(x: left - tile / 2, y: top - tile / 2))
                     .opacity(0.3)
                 SteppedFrame()
                     .fill(Theme.green)

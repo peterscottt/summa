@@ -18,7 +18,7 @@ struct QuizView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            LessonHeader(minutesLeft: model.engine.minutesLeft, onClose: model.closeSession) { EmptyView() }
+            LessonHeaderView(minutesLeft: model.engine.minutesLeft, onClose: model.closeSession) { EmptyView() }
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     if chosen == nil, let article = model.content.article(question.articleID) {
@@ -42,7 +42,7 @@ struct QuizView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 24)
             }
-            PinnedBottom(
+            PinnedBottomView(
                 progress: (Double(index) + (chosen == nil ? 0.1 : 1)) / Double(max(1, count)),
                 progressLabel: isReview ? "Review progress" : "Quiz progress"
             ) {
