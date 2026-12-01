@@ -44,7 +44,7 @@ struct SessionFlowView: View {
         .background(Theme.eggshell.ignoresSafeArea())
         .tint(Theme.text)
         .sheet(item: $model.openTerm) { term in
-            TermCard(term: term, quote: nil)
+            TermCardView(term: term, quote: nil)
                 .padding(Theme.pagePadding)
                 .presentationDetents([.medium])
                 .presentationBackground(Theme.eggshell)

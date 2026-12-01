@@ -448,7 +448,7 @@ struct BookArticleView: View {
         .tint(Theme.text)
         .opensTermCards(model: model)
         .sheet(item: $model.openTerm) { term in
-            TermCard(term: term, quote: nil)
+            TermCardView(term: term, quote: nil)
                 .padding(Theme.pagePadding)
                 .presentationDetents([.medium])
                 .presentationBackground(Theme.eggshell)
