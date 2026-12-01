@@ -11,7 +11,7 @@ struct RootView: View {
             Group {
                 switch model.tab {
                 case .map: MapTab()
-                case .book: BookTab()
+                case .book: BookTabView()
                 case .mastery: MasteryTab()
                 }
             }
