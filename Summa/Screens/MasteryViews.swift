@@ -98,7 +98,7 @@ struct MasteryTreeView: View {
                 .padding(.bottom, 10)
             }
             Spacer(minLength: 0)
-            SummaTabBar()
+            SummaTabBarView()
         }
         .foregroundStyle(Theme.text)
         .background(Theme.eggshell.ignoresSafeArea())
@@ -264,7 +264,7 @@ struct ConceptView: View {
         let read = uses.filter { model.finished.contains($0.id) }.count
         VStack(spacing: 0) {
             HStack {
-                BackLink(title: "Mastery") { model.masteryConceptID = nil }
+                BackLinkView(title: "Mastery") { model.masteryConceptID = nil }
                 Spacer()
                 Text(concept.branch).summaLabel().padding(.trailing, 12)
             }
@@ -312,7 +312,7 @@ struct ConceptView: View {
                                     .multilineTextAlignment(.leading)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                 Text(citation(article)).font(Theme.serif(13)).foregroundStyle(Theme.quiet)
-                                StatusDiamond(status: model.finished.contains(article.id) ? .read : .notRead)
+                                StatusDiamondView(status: model.finished.contains(article.id) ? .read : .notRead)
                             }
                             .padding(.vertical, 10)
                             .frame(minHeight: 58)
@@ -326,7 +326,7 @@ struct ConceptView: View {
                 .padding(.horizontal, Theme.pagePadding)
                 .padding(.bottom, 24)
             }
-            SummaTabBar()
+            SummaTabBarView()
         }
         .foregroundStyle(Theme.text)
         .background(Theme.eggshell.ignoresSafeArea())

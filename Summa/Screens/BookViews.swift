@@ -60,7 +60,7 @@ struct BookContentsView: View {
                 .padding(.bottom, 24)
             }
             .scrollDismissesKeyboard(.immediately)
-            SummaTabBar()
+            SummaTabBarView()
         }
         .foregroundStyle(Theme.text)
         .background(Theme.eggshell.ignoresSafeArea())
@@ -226,7 +226,7 @@ struct BookContentsView: View {
             Text(read > 0 ? "\(read) of \(question.articleCount)" : "\(question.articleCount) articles")
                 .font(Theme.serif(13))
                 .foregroundStyle(Theme.quiet)
-            StatusDiamond(status: status)
+            StatusDiamondView(status: status)
         }
         .padding(.vertical, 8)
         .frame(minHeight: 50)
@@ -248,9 +248,9 @@ struct BookQuestionView: View {
         let articles = model.content.articles(inQuestion: questionID)
         VStack(spacing: 0) {
             HStack {
-                BackLink(title: "Contents") { model.bookPath.removeAll() }
+                BackLinkView(title: "Contents") { model.bookPath.removeAll() }
                 Spacer()
-                BookmarkButton(isOn: model.bookmarks.contains(questionID), label: "Bookmark this question") {
+                BookmarkButtonView(isOn: model.bookmarks.contains(questionID), label: "Bookmark this question") {
                     model.toggleBookmark(questionID)
                 }
             }
@@ -291,7 +291,7 @@ struct BookQuestionView: View {
                 right: { goToNeighbour(question, forward: false) },
                 isSwiping: $swiping
             )
-            SummaTabBar()
+            SummaTabBarView()
         }
         .foregroundStyle(Theme.text)
         .background(Theme.eggshell.ignoresSafeArea())
@@ -316,7 +316,7 @@ struct BookQuestionView: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            StatusDiamond(status: isRead ? .read : (isToday ? .inProgress : .notRead))
+            StatusDiamondView(status: isRead ? .read : (isToday ? .inProgress : .notRead))
         }
         .padding(.vertical, 12)
         .frame(minHeight: 72)
@@ -391,7 +391,7 @@ struct BookArticleView: View {
         let hasReplies = model.content.passages(forArticle: articleID).contains { $0.kind == .reply }
         VStack(spacing: 0) {
             HStack(spacing: 0) {
-                BackLink(title: backTitle(article)) {
+                BackLinkView(title: backTitle(article)) {
                     if !model.bookPath.isEmpty { model.bookPath.removeLast() }
                 }
                 Spacer()
@@ -409,7 +409,7 @@ struct BookArticleView: View {
                 .accessibilityIdentifier("textSize")
                 .accessibilityLabel("Text size")
                 .accessibilityValue("\(Int(model.readingSize)) points")
-                BookmarkButton(isOn: model.bookmarks.contains(articleID), label: "Bookmark this article") {
+                BookmarkButtonView(isOn: model.bookmarks.contains(articleID), label: "Bookmark this article") {
                     model.toggleBookmark(articleID)
                 }
             }

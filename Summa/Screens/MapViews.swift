@@ -109,7 +109,7 @@ struct MapWallView: View {
             .padding(.top, 8)
             .padding(.bottom, 10)
             Spacer(minLength: 0)
-            SummaTabBar()
+            SummaTabBarView()
         }
         .foregroundStyle(Theme.text)
         .background(Theme.eggshell.ignoresSafeArea())
@@ -235,7 +235,7 @@ struct TreatiseView: View {
         let done = questions.filter { model.status(of: $0) == .read }.count
         VStack(spacing: 0) {
             HStack {
-                BackLink(title: "Map") { model.mapScreen = .wall }
+                BackLinkView(title: "Map") { model.mapScreen = .wall }
                 Spacer()
             }
             .padding(.horizontal, 12)
@@ -282,7 +282,7 @@ struct TreatiseView: View {
                 .padding(.horizontal, Theme.pagePadding)
                 .padding(.bottom, 16)
             }
-            SummaTabBar()
+            SummaTabBarView()
         }
         .foregroundStyle(Theme.text)
         .background(Theme.eggshell.ignoresSafeArea())
@@ -309,7 +309,7 @@ struct TreatiseView: View {
             Text(read > 0 ? "\(read) of \(question.articleCount)" : "\(question.articleCount) articles")
                 .font(Theme.serif(13))
                 .foregroundStyle(Theme.quiet)
-            StatusDiamond(status: model.status(of: question))
+            StatusDiamondView(status: model.status(of: question))
         }
         .padding(.vertical, 8)
         .frame(minHeight: isToday ? 64 : 52)

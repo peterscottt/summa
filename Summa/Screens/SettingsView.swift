@@ -12,7 +12,7 @@ struct SettingsView: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                BackLink(title: "Map") { model.showingSettings = false }
+                BackLinkView(title: "Map") { model.showingSettings = false }
                 Spacer()
             }
             .padding(.horizontal, 12)

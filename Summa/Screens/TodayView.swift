@@ -50,7 +50,7 @@ struct TodayView: View {
                 .accessibilityIdentifier("todayBack")
                 .accessibilityLabel("Back to the treatise")
                 .offset(x: left + tile + 2, y: top + 1 + (contentTop - 46))
-                SummaTabBar(dark: true)
+                SummaTabBarView(dark: true)
                     .frame(width: full.width, height: 60)
                     .offset(y: full.height - barHeight)
             }
