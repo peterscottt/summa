@@ -1,0 +1,20 @@
+import SwiftUI
+
+/// "Part I-II ◆ Question 1 ◆ Article 2" in green uppercase.
+struct LocationLineView: View {
+    let parts: [String]
+    var color: Color = Theme.green
+
+    var body: some View {
+        HStack(spacing: 9) {
+            ForEach(Array(parts.enumerated()), id: \.offset) { index, part in
+                if index > 0 {
+                    Diamond().fill(color).frame(width: 7, height: 7)
+                }
+                Text(part).summaLabel(color: color)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(parts.joined(separator: ", "))
+    }
+}

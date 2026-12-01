@@ -121,7 +121,7 @@ struct BookContentsView: View {
             if let article = model.content.article(result.articleID) {
                 NavigationLink(value: BookRoute.article(article.id)) {
                     VStack(alignment: .leading, spacing: 4) {
-                        LocationLine(parts: model.location(of: article))
+                        LocationLineView(parts: model.location(of: article))
                         Text(article.title).font(Theme.serif(17, weight: .semibold))
                         if !result.snippet.isEmpty {
                             Text(result.snippet)
@@ -145,7 +145,7 @@ struct BookContentsView: View {
     private var bookmarks: some View {
         let ids = model.bookmarks
         if !ids.isEmpty {
-            SectionLabel(title: "Bookmarks").padding(.top, 22)
+            SectionLabelView(title: "Bookmarks").padding(.top, 22)
             ForEach(ids, id: \.self) { id in
                 if let article = model.content.article(id) {
                     NavigationLink(value: BookRoute.article(id)) {
@@ -259,7 +259,7 @@ struct BookQuestionView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     if let question {
-                        LocationLine(parts: ["Part \(question.partID)", "Question \(question.number)"])
+                        LocationLineView(parts: ["Part \(question.partID)", "Question \(question.number)"])
                         Text(question.title)
                             .font(Theme.display(38))
                             .padding(.top, 8)
@@ -270,7 +270,7 @@ struct BookQuestionView: View {
                             .foregroundStyle(Theme.quiet)
                             .padding(.top, 8)
                     }
-                    SectionLabel(title: "Articles").padding(.top, 22)
+                    SectionLabelView(title: "Articles").padding(.top, 22)
                     ForEach(articles) { article in
                         Button {
                             if !swiping { model.bookPath.append(.article(article.id)) }
@@ -418,7 +418,7 @@ struct BookArticleView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     if let article {
-                        LocationLine(parts: model.location(of: article))
+                        LocationLineView(parts: model.location(of: article))
                         Text(article.title)
                             .font(Theme.display(32))
                             .padding(.top, 6)
@@ -426,7 +426,7 @@ struct BookArticleView: View {
                     }
                     ForEach(ArticleText.Part.allCases, id: \.self) { part in
                         if part != .replies || hasReplies {
-                            SectionLabel(title: part.title).padding(.top, part == .objections ? 18 : 26)
+                            SectionLabelView(title: part.title).padding(.top, part == .objections ? 18 : 26)
                             ArticleText(articleID: articleID, part: part, size: model.readingSize)
                                 .padding(.top, 14)
                         }

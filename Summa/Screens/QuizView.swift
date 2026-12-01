@@ -22,10 +22,10 @@ struct QuizView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     if chosen == nil, let article = model.content.article(question.articleID) {
-                        LocationLine(parts: model.location(of: article))
+                        LocationLineView(parts: model.location(of: article))
                             .padding(.bottom, 18)
                     }
-                    SectionLabel(title: isReview ? "From last time" : "Quiz", trailing: "\(index + 1) of \(count)")
+                    SectionLabelView(title: isReview ? "From last time" : "Quiz", trailing: "\(index + 1) of \(count)")
                         .accessibilityIdentifier("quizLabel")
                     Text(question.prompt)
                         .font(Theme.display(chosen == nil ? 30 : 26))
@@ -56,7 +56,7 @@ struct QuizView: View {
                         Button {
                             model.advance()
                         } label: {
-                            ArrowLabel(title: index + 1 < count ? "Next" : (isReview ? "Start reading" : "Finish"))
+                            ArrowLabelView(title: index + 1 < count ? "Next" : (isReview ? "Start reading" : "Finish"))
                         }
                     }
                 }
@@ -144,7 +144,7 @@ struct QuizView: View {
         .padding(.top, 14)
 
         if let evidence = model.quoteText(at: question.evidence) {
-            PullQuote(
+            PullQuoteView(
                 text: LessonText.quote("\u{201C}\(evidence)\u{201D}"),
                 source: model.content.bundle.passages.first { $0.id == question.evidence.passageID }?.displayName
             )

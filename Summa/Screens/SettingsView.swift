@@ -23,7 +23,7 @@ struct SettingsView: View {
                         .font(Theme.display(40))
                         .accessibilityAddTraits(.isHeader)
 
-                    SectionLabel(title: "Reading").padding(.top, 22)
+                    SectionLabelView(title: "Reading").padding(.top, 22)
                     Button {
                         model.cycleTextSize()
                     } label: {
@@ -40,7 +40,7 @@ struct SettingsView: View {
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("settingsPace")
 
-                    SectionLabel(title: "Reminder").padding(.top, 16)
+                    SectionLabelView(title: "Reminder").padding(.top, 16)
                     Button {
                         setReminder(on: !reminderOn)
                     } label: {
@@ -74,10 +74,10 @@ struct SettingsView: View {
                             .padding(.top, 6)
                     }
 
-                    SectionLabel(title: "App lock").padding(.top, 16)
+                    SectionLabelView(title: "App lock").padding(.top, 16)
                     row("Locked apps", value: "Not available yet", chevron: false)
 
-                    SectionLabel(title: "About").padding(.top, 16)
+                    SectionLabelView(title: "About").padding(.top, 16)
                     row("Translation", value: "English Dominican Province", chevron: false)
                     divider
                     row("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "", chevron: false)

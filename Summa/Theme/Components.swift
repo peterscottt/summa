@@ -1,74 +1,5 @@
 import SwiftUI
 
-// MARK: Labels
-
-/// A small green uppercase label with a thin green line running to the right.
-struct SectionLabel: View {
-    let title: String
-    var trailing: String?
-
-    var body: some View {
-        HStack(spacing: 12) {
-            Text(title).summaLabel()
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-            Rectangle().fill(Theme.green).frame(height: 1)
-            if let trailing {
-                Text(trailing)
-                    .font(Theme.serif(13))
-                    .foregroundStyle(Theme.quiet)
-            }
-        }
-        .accessibilityElement(children: .combine)
-    }
-}
-
-/// "Part I-II ◆ Question 1 ◆ Article 2" in green uppercase.
-struct LocationLine: View {
-    let parts: [String]
-    var color: Color = Theme.green
-
-    var body: some View {
-        HStack(spacing: 9) {
-            ForEach(Array(parts.enumerated()), id: \.offset) { index, part in
-                if index > 0 {
-                    Diamond().fill(color).frame(width: 7, height: 7)
-                }
-                Text(part).summaLabel(color: color)
-            }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(parts.joined(separator: ", "))
-    }
-}
-
-/// A row of diamonds at the top of a flow. Filled means done or current.
-struct StepDiamonds: View {
-    let count: Int
-    /// Zero-based index of the current step.
-    let current: Int
-    var connected = false
-    var label: String
-
-    var body: some View {
-        HStack(spacing: connected ? 0 : 10) {
-            ForEach(0..<count, id: \.self) { index in
-                if connected && index > 0 {
-                    Rectangle().fill(Theme.green).frame(width: 28, height: 1.5).padding(.horizontal, 10)
-                }
-                if index <= current {
-                    Diamond().fill(Theme.green).frame(width: 14, height: 14)
-                } else {
-                    Diamond().stroke(Theme.green, lineWidth: 1.5).frame(width: 11.6, height: 11.6)
-                        .frame(width: 14, height: 14)
-                }
-            }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(label)
-    }
-}
-
 // MARK: Main button
 
 /// The one 3D element in the app: a filled, square-cornered button with a dark
@@ -132,71 +63,7 @@ struct MainButtonStyle: ButtonStyle {
     }
 }
 
-/// Label for a main button with the small arrow the designs use.
-struct ArrowLabel: View {
-    let title: String
-
-    var body: some View {
-        HStack(spacing: 10) {
-            Text(title)
-            ArrowShape()
-                .stroke(style: StrokeStyle(lineWidth: 1.8))
-                .frame(width: 18, height: 14)
-        }
-    }
-}
-
 // MARK: Pieces of the lesson pages
-
-/// A thin line showing how far through something the reader is.
-struct ProgressLine: View {
-    /// 0 to 1.
-    let value: Double
-    var label: String
-
-    var body: some View {
-        ZStack(alignment: .leading) {
-            Theme.track
-            // Stretch the green from the left edge to the part that is done.
-            Theme.green.scaleEffect(x: min(1, max(0, value)), anchor: .leading)
-        }
-        .frame(height: 4)
-        .accessibilityElement()
-        .accessibilityLabel(label)
-        .accessibilityValue("\(Int((min(1, max(0, value)) * 100).rounded())) percent")
-    }
-}
-
-/// A green rule down the left with quoted text in italics. Only for quoted text.
-struct PullQuote: View {
-    var label: String?
-    let text: AttributedString
-    var source: String?
-    var size: CGFloat = 18
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 13) {
-            Rectangle().fill(Theme.green).frame(width: 3)
-            VStack(alignment: .leading, spacing: 5) {
-                if let label {
-                    Text(label).summaLabel(tracking: 1.7)
-                }
-                Text(text)
-                    .font(Theme.serif(size))
-                    .italic()
-                    .lineSpacing(5)
-                    .foregroundStyle(Theme.text)
-                if let source {
-                    Text(source)
-                        .font(Theme.serif(13))
-                        .foregroundStyle(Theme.quiet)
-                }
-            }
-            .padding(.vertical, 2)
-        }
-        .fixedSize(horizontal: false, vertical: true)
-    }
-}
 
 /// Close button, a centre slot, and minutes left. The top of every lesson screen.
 struct LessonHeader<Center: View>: View {
@@ -234,7 +101,7 @@ struct PinnedBottom<Content: View>: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            ProgressLine(value: progress, label: progressLabel)
+            ProgressLineView(value: progress, label: progressLabel)
             content
                 .padding(.horizontal, Theme.pagePadding)
                 .padding(.bottom, 14)

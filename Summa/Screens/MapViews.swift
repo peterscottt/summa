@@ -247,7 +247,7 @@ struct TreatiseView: View {
                             .frame(width: 72, height: 117)
                         VStack(alignment: .leading, spacing: 8) {
                             if let treatise {
-                                LocationLine(parts: ["Part \(treatise.partID)", "Treatise"])
+                                LocationLineView(parts: ["Part \(treatise.partID)", "Treatise"])
                                 Text(treatise.title.replacingOccurrences(of: "Treatise on ", with: ""))
                                     .font(Theme.display(40))
                                     .minimumScaleFactor(0.7)
@@ -260,7 +260,7 @@ struct TreatiseView: View {
                         }
                     }
                     .padding(.top, 10)
-                    SectionLabel(title: "Questions", trailing: "\(done) of \(questions.count) read")
+                    SectionLabelView(title: "Questions", trailing: "\(done) of \(questions.count) read")
                         .padding(.top, 24)
                     ForEach(questions) { question in
                         let isToday = model.currentArticle?.questionID == question.id && model.currentArticle != nil

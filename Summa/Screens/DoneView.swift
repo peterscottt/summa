@@ -21,7 +21,7 @@ struct HandoffView: View {
                     .padding(.top, 10)
                     .accessibilityAddTraits(.isHeader)
                 if let next {
-                    LocationLine(parts: model.location(of: next)).padding(.top, 28)
+                    LocationLineView(parts: model.location(of: next)).padding(.top, 28)
                     Text(next.title)
                         .font(Theme.display(28))
                         .padding(.top, 6)
@@ -41,7 +41,7 @@ struct HandoffView: View {
             Button {
                 model.advance()
             } label: {
-                ArrowLabel(title: "Next article")
+                ArrowLabelView(title: "Next article")
             }
             .buttonStyle(MainButtonStyle())
             .accessibilityIdentifier(AccessibilityID.primaryButton.rawValue)

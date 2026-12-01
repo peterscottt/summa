@@ -291,7 +291,7 @@ struct ConceptView: View {
                             .lineSpacing(5)
                             .padding(.top, 18)
                         if let pointer = term.sourceQuote, let quote = model.quoteText(at: pointer) {
-                            PullQuote(
+                            PullQuoteView(
                                 text: LessonText.quote("\u{201C}\(quote)\u{201D}"),
                                 source: source(of: pointer),
                                 size: 18
@@ -299,7 +299,7 @@ struct ConceptView: View {
                             .padding(.top, 16)
                         }
                     }
-                    SectionLabel(title: "Uses", trailing: "\(read) of \(uses.count) read").padding(.top, 28)
+                    SectionLabelView(title: "Uses", trailing: "\(read) of \(uses.count) read").padding(.top, 28)
                     ForEach(uses) { article in
                         Button {
                             // Uses open in the Book. Reading there does not count.

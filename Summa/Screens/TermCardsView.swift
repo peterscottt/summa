@@ -13,13 +13,13 @@ struct TermCardsView: View {
         let article = model.content.article(articleID)
         VStack(spacing: 0) {
             LessonHeader(minutesLeft: model.engine.minutesLeft, onClose: model.closeSession) {
-                StepDiamonds(count: terms.count, current: index, label: "Term \(index + 1) of \(terms.count)")
+                StepDiamondsView(count: terms.count, current: index, label: "Term \(index + 1) of \(terms.count)")
             }
             VStack(alignment: .leading, spacing: 0) {
                 if let article {
-                    LocationLine(parts: model.location(of: article))
+                    LocationLineView(parts: model.location(of: article))
                 }
-                SectionLabel(title: "Key terms", trailing: "\(index + 1) of \(terms.count)")
+                SectionLabelView(title: "Key terms", trailing: "\(index + 1) of \(terms.count)")
                     .padding(.top, 18)
             }
             .padding(.horizontal, Theme.pagePadding)
@@ -51,7 +51,7 @@ struct TermCardsView: View {
                 progressLabel: "Terms seen"
             ) {
                 Button(action: next) {
-                    ArrowLabel(title: index + 1 < terms.count ? "Next term" : "Start reading")
+                    ArrowLabelView(title: index + 1 < terms.count ? "Next term" : "Start reading")
                 }
                 .buttonStyle(MainButtonStyle())
                 .accessibilityIdentifier(AccessibilityID.primaryButton.rawValue)
@@ -127,7 +127,7 @@ struct TermCard: View {
             }
             if let quote {
                 Spacer(minLength: 20)
-                PullQuote(text: quote, source: quoteSource, size: 17)
+                PullQuoteView(text: quote, source: quoteSource, size: 17)
             } else {
                 Spacer(minLength: 0)
             }

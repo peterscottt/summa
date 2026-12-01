@@ -34,7 +34,7 @@ struct ArticleText: View {
                 }
             case .answer:
                 ForEach(passages.filter { $0.kind == .onTheContrary }) { passage in
-                    PullQuote(
+                    PullQuoteView(
                         label: "On the contrary",
                         text: joined(LessonText.paragraphs(
                             of: passage, occurrences: occurrences[passage.id] ?? [], size: size + 2

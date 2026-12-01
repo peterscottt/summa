@@ -105,7 +105,7 @@ struct PaceView: View {
                 .accessibilityElement(children: .combine)
                 MinutesBar(minutes: $minutes, range: 5...60)
                     .padding(.top, 22)
-                SectionLabel(title: "Time to finish").padding(.top, 28)
+                SectionLabelView(title: "Time to finish").padding(.top, 28)
                 Text(model.finishEstimate(minutesPerDay: minutes))
                     .font(Theme.display(38))
                     .frame(maxWidth: .infinity)
@@ -121,7 +121,7 @@ struct PaceView: View {
             Button {
                 onDone(minutes)
             } label: {
-                ArrowLabel(title: buttonTitle)
+                ArrowLabelView(title: buttonTitle)
             }
             .buttonStyle(MainButtonStyle())
             .accessibilityIdentifier("paceDone")

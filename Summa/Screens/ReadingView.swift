@@ -19,7 +19,7 @@ struct ReadingView: View {
         let stepCount = hasReplies ? 3 : 2
         VStack(spacing: 0) {
             LessonHeader(minutesLeft: model.engine.minutesLeft, onClose: model.closeSession) {
-                StepDiamonds(
+                StepDiamondsView(
                     count: stepCount, current: part.rawValue, connected: true,
                     label: "Step \(part.rawValue + 1) of \(stepCount): \(part.title)"
                 )
@@ -27,13 +27,13 @@ struct ReadingView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     if let article {
-                        LocationLine(parts: model.location(of: article))
+                        LocationLineView(parts: model.location(of: article))
                         Text(article.title)
                             .font(Theme.display(32))
                             .padding(.top, 6)
                             .accessibilityAddTraits(.isHeader)
                     }
-                    SectionLabel(title: part.title).padding(.top, 18)
+                    SectionLabelView(title: part.title).padding(.top, 18)
                     ArticleText(articleID: articleID, part: part, size: model.readingSize)
                         .padding(.top, 14)
                 }
@@ -60,14 +60,14 @@ struct ReadingView: View {
                         Button {
                             model.advance()
                         } label: {
-                            ArrowLabel(title: nextTitle)
+                            ArrowLabelView(title: nextTitle)
                         }
                         .buttonStyle(MainButtonStyle())
                         .accessibilityIdentifier(AccessibilityID.primaryButton.rawValue)
                     } else {
                         // Reserves the button's space so the text does not jump.
                         Button {} label: {
-                            ArrowLabel(title: nextTitle)
+                            ArrowLabelView(title: nextTitle)
                         }
                         .buttonStyle(MainButtonStyle())
                         .hidden()

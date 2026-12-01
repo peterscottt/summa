@@ -21,13 +21,13 @@ struct SetupView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     if let article = model.currentArticle {
-                        LocationLine(parts: model.location(of: article))
+                        LocationLineView(parts: model.location(of: article))
                         Text(article.title)
                             .font(Theme.display(32))
                             .padding(.top, 6)
                             .accessibilityAddTraits(.isHeader)
                     }
-                    SectionLabel(title: "Time").padding(.top, 30)
+                    SectionLabelView(title: "Time").padding(.top, 30)
                     HStack(alignment: .firstTextBaseline, spacing: 12) {
                         Text("\(minutes)")
                             .font(Theme.display(96))
@@ -46,7 +46,7 @@ struct SetupView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.top, 10)
                         .accessibilityIdentifier("paceGoal")
-                    SectionLabel(title: "Intention").padding(.top, 30)
+                    SectionLabelView(title: "Intention").padding(.top, 30)
                     TextField(
                         "",
                         text: $intention,
@@ -86,7 +86,7 @@ struct SetupView: View {
                 intentionFocused = false
                 model.begin(minutes: minutes, intention: intention)
             } label: {
-                ArrowLabel(title: "Begin")
+                ArrowLabelView(title: "Begin")
             }
             .buttonStyle(MainButtonStyle())
             .disabled(!canBegin)
