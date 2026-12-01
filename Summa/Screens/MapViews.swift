@@ -224,19 +224,6 @@ private struct CathedralWall: View {
     }
 }
 
-private struct PersonIcon: Shape {
-    func path(in rect: CGRect) -> Path {
-        let scale = min(rect.width, rect.height) / 26
-        var path = Path()
-        path.addEllipse(in: CGRect(x: 1, y: 1, width: 24, height: 24))
-        path.addEllipse(in: CGRect(x: 9, y: 6.5, width: 8, height: 8))
-        path.move(to: CGPoint(x: 5.5, y: 22))
-        path.addCurve(to: CGPoint(x: 13, y: 16), control1: CGPoint(x: 6.5, y: 17.5), control2: CGPoint(x: 9.5, y: 16))
-        path.addCurve(to: CGPoint(x: 20.5, y: 22), control1: CGPoint(x: 16.5, y: 16), control2: CGPoint(x: 19.5, y: 17.5))
-        return path.applying(CGAffineTransform(scaleX: scale, y: scale))
-    }
-}
-
 // MARK: One treatise
 
 struct TreatiseView: View {

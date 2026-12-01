@@ -581,34 +581,3 @@ private extension View {
         )
     }
 }
-
-// MARK: Small shapes
-
-private struct SearchGlass: Shape {
-    func path(in rect: CGRect) -> Path {
-        let scale = min(rect.width, rect.height) / 18
-        var path = Path()
-        path.addEllipse(in: CGRect(x: 2, y: 2, width: 11, height: 11))
-        path.move(to: CGPoint(x: 11.8, y: 11.8))
-        path.addLine(to: CGPoint(x: 16.5, y: 16.5))
-        return path.applying(CGAffineTransform(scaleX: scale, y: scale))
-    }
-}
-
-struct ChevronVertical: Shape {
-    var pointsUp = false
-
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        if pointsUp {
-            path.move(to: CGPoint(x: rect.minX, y: rect.maxY))
-            path.addLine(to: CGPoint(x: rect.midX, y: rect.minY))
-            path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
-        } else {
-            path.move(to: CGPoint(x: rect.minX, y: rect.minY))
-            path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
-            path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
-        }
-        return path
-    }
-}

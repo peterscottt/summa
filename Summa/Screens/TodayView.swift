@@ -137,28 +137,3 @@ struct TodayView: View {
         }
     }
 }
-
-/// The clearing in the tile pattern: a rectangle with two steps cut from each corner.
-struct SteppedFrame: Shape {
-    var step: CGFloat = 22
-
-    func path(in rect: CGRect) -> Path {
-        let s = step
-        let points: [CGPoint] = [
-            CGPoint(x: 2 * s, y: 0), CGPoint(x: rect.width - 2 * s, y: 0),
-            CGPoint(x: rect.width - 2 * s, y: s), CGPoint(x: rect.width - s, y: s),
-            CGPoint(x: rect.width - s, y: 2 * s), CGPoint(x: rect.width, y: 2 * s),
-            CGPoint(x: rect.width, y: rect.height - 2 * s), CGPoint(x: rect.width - s, y: rect.height - 2 * s),
-            CGPoint(x: rect.width - s, y: rect.height - s), CGPoint(x: rect.width - 2 * s, y: rect.height - s),
-            CGPoint(x: rect.width - 2 * s, y: rect.height), CGPoint(x: 2 * s, y: rect.height),
-            CGPoint(x: 2 * s, y: rect.height - s), CGPoint(x: s, y: rect.height - s),
-            CGPoint(x: s, y: rect.height - 2 * s), CGPoint(x: 0, y: rect.height - 2 * s),
-            CGPoint(x: 0, y: 2 * s), CGPoint(x: s, y: 2 * s),
-            CGPoint(x: s, y: s), CGPoint(x: 2 * s, y: s),
-        ]
-        var path = Path()
-        path.addLines(points.map { CGPoint(x: rect.minX + $0.x, y: rect.minY + $0.y) })
-        path.closeSubpath()
-        return path
-    }
-}

@@ -154,25 +154,6 @@ struct ConceptDiamond: View {
     }
 }
 
-extension Diamond: InsettableShape {
-    func inset(by amount: CGFloat) -> some InsettableShape {
-        return InsetDiamond(amount: amount)
-    }
-}
-
-private struct InsetDiamond: InsettableShape {
-    var amount: CGFloat
-
-    func path(in rect: CGRect) -> Path {
-        // Insetting a diamond's stroke by `amount` moves each corner in by amount times root two.
-        return Diamond().path(in: rect.insetBy(dx: amount * 1.414, dy: amount * 1.414))
-    }
-
-    func inset(by more: CGFloat) -> InsetDiamond {
-        return InsetDiamond(amount: amount + more)
-    }
-}
-
 /// The fan drawing, in the design's 342 by 430 box.
 private struct SkillTree: View {
     @Environment(AppModel.self) private var model

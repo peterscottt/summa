@@ -1,20 +1,5 @@
 import SwiftUI
 
-// MARK: Diamond
-
-/// A square standing on its corner. The app's basic mark.
-struct Diamond: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        path.move(to: CGPoint(x: rect.midX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
-        path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
-        path.addLine(to: CGPoint(x: rect.minX, y: rect.midY))
-        path.closeSubpath()
-        return path
-    }
-}
-
 // MARK: Labels
 
 /// A small green uppercase label with a thin green line running to the right.
@@ -161,18 +146,6 @@ struct ArrowLabel: View {
     }
 }
 
-private struct ArrowShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        path.move(to: CGPoint(x: rect.minX, y: rect.midY))
-        path.addLine(to: CGPoint(x: rect.maxX - 2, y: rect.midY))
-        path.move(to: CGPoint(x: rect.maxX - 8, y: rect.minY + 1))
-        path.addLine(to: CGPoint(x: rect.maxX - 2, y: rect.midY))
-        path.addLine(to: CGPoint(x: rect.maxX - 8, y: rect.maxY - 1))
-        return path
-    }
-}
-
 // MARK: Pieces of the lesson pages
 
 /// A thin line showing how far through something the reader is.
@@ -250,17 +223,6 @@ struct LessonHeader<Center: View>: View {
         }
         .padding(.horizontal, 12)
         .padding(.top, 6)
-    }
-}
-
-private struct CloseShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        path.move(to: CGPoint(x: rect.minX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
-        path.move(to: CGPoint(x: rect.maxX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
-        return path
     }
 }
 
