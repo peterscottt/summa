@@ -10,9 +10,9 @@ struct RootView: View {
         ZStack {
             Group {
                 switch model.tab {
-                case .map: MapTab()
+                case .map: MapTabView()
                 case .book: BookTabView()
-                case .mastery: MasteryTab()
+                case .mastery: MasteryTabView()
                 }
             }
             // The lesson covers this screen completely, so VoiceOver must not reach under it.
