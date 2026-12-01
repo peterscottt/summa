@@ -240,6 +240,7 @@ final class AppModel {
             try store.save()
             needsSignup = false
         } catch {
+            print("😡 ERROR: Could not save the reading pace from signup. \(error.localizedDescription)")
             lastError = "\(error)"
         }
     }
@@ -251,6 +252,7 @@ final class AppModel {
             try store.save()
             minutesPerDay = settings.defaultMinutes
         } catch {
+            print("😡 ERROR: Could not save \(minutes) minutes a day. \(error.localizedDescription)")
             lastError = "\(error)"
         }
     }
@@ -269,6 +271,7 @@ final class AppModel {
             reminderOn = on
             reminderTime = time
         } catch {
+            print("😡 ERROR: Could not save the reminder setting. \(error.localizedDescription)")
             lastError = "\(error)"
         }
     }
@@ -280,6 +283,7 @@ final class AppModel {
             try store.toggleBookmark(id, at: now())
             bookmarks = try store.bookmarkIDs()
         } catch {
+            print("😡 ERROR: Could not change the bookmark on \(id). \(error.localizedDescription)")
             lastError = "\(error)"
         }
     }
@@ -295,6 +299,7 @@ final class AppModel {
             textSizeStep = settings.textSizeStep
             readingSize = Self.size(forStep: settings.textSizeStep)
         } catch {
+            print("😡 ERROR: Could not save the text size. \(error.localizedDescription)")
             lastError = "\(error)"
         }
     }
@@ -307,6 +312,7 @@ final class AppModel {
             textSizeStep = settings.textSizeStep
             readingSize = Self.size(forStep: settings.textSizeStep)
         } catch {
+            print("😡 ERROR: Could not save text size step \(step). \(error.localizedDescription)")
             lastError = "\(error)"
         }
     }
@@ -418,6 +424,7 @@ final class AppModel {
                 }
             }
         } catch {
+            print("😡 ERROR: Could not save the session's progress. \(error.localizedDescription)")
             lastError = "\(error)"
         }
         persist()
@@ -441,6 +448,7 @@ final class AppModel {
             record.engineState = try JSONEncoder().encode(engine)
             try store.save()
         } catch {
+            print("😡 ERROR: Could not save today's session. \(error.localizedDescription)")
             lastError = "\(error)"
         }
     }
@@ -465,6 +473,7 @@ final class AppModel {
                 engine = try JSONDecoder().decode(SessionEngine.self, from: data)
             }
         } catch {
+            print("😡 ERROR: Could not load saved data for \(today.key). \(error.localizedDescription)")
             lastError = "\(error)"
         }
         refreshStreak()
@@ -474,6 +483,7 @@ final class AppModel {
         do {
             streak = Streak.evaluate(doneDays: try store.doneDays(), today: day)
         } catch {
+            print("😡 ERROR: Could not work out the streak. \(error.localizedDescription)")
             lastError = "\(error)"
         }
     }

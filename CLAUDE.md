@@ -4,7 +4,10 @@ Offline-first iPhone app that serves the Summa Theologiae as daily lessons with 
 
 ## Layout
 - `project.yml`: XcodeGen. Run `xcodegen generate` after changing it. `Summa.xcodeproj` is not committed.
-- `Summa/`: SwiftUI app target (screens, navigation, theme).
+- `Summa/`: SwiftUI app target, one View per file, each named for its view (see `AGENTS.md`).
+  - `Summa/App/`: `AppModel`, the shared model every screen reads; `AppModel+BookNavigation.swift`; small non-view types (`AppTab`, `ReadStatus`, `MapScreen`, `Reminder`, `AppStrings`).
+  - `Summa/Screens/`: the screens. Folders `Session/`, `Book/`, `Map/` and `Mastery/` hold the views for those parts.
+  - `Summa/Theme/`: colors and type (`Theme.swift`), shared views such as `MainButtonStyle` and `SummaTabBarView`, and every small drawn outline in `Shapes.swift`.
 - `SummaKit/`: Swift package for logic (content models, session engine, clock, day boundary). Test with `cd SummaKit && swift test`.
 - `SummaUITests/`: end-to-end tests that drive the real UI. Run with `xcodebuild test -project Summa.xcodeproj -scheme Summa -destination 'platform=iOS Simulator,id=<simulator id>' -derivedDataPath build`. Pick the simulator by id; picking by name has failed on this Mac.
 - `Content/`: `lessons/*.json` are hand-written and reviewed; `content.json` is built from them by `scripts/build_content.py` and bundled into the app. Fonts live in `Summa/Resources/Fonts`.
