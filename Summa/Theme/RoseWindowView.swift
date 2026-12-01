@@ -3,7 +3,7 @@ import SwiftUI
 /// A rose window with one lobe per article of a question. Read lobes are solid,
 /// today's lobe has a double ring, and the rest are thin outlines. Works for
 /// any number of articles.
-struct RoseWindow: View {
+struct RoseWindowView: View {
     let count: Int
     let read: Set<Int>
     /// Article number that is up next, if any.

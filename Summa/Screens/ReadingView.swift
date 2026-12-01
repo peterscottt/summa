@@ -4,7 +4,7 @@ import SwiftUI
 /// The reading page for one step of an article: objections, answer, or replies.
 /// The next-step button stays locked until the reader has scrolled to the end.
 struct ReadingView: View {
-    typealias Part = ArticleText.Part
+    typealias Part = ArticleTextView.Part
 
     @Environment(AppModel.self) private var model
     let articleID: String
@@ -34,7 +34,7 @@ struct ReadingView: View {
                             .accessibilityAddTraits(.isHeader)
                     }
                     SectionLabelView(title: part.title).padding(.top, 18)
-                    ArticleText(articleID: articleID, part: part, size: model.readingSize)
+                    ArticleTextView(articleID: articleID, part: part, size: model.readingSize)
                         .padding(.top, 14)
                 }
                 .padding(.horizontal, Theme.pagePadding)

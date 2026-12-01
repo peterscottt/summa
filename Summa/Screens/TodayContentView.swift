@@ -27,7 +27,7 @@ struct TodayContentView: View {
                     }
                     .padding(.top, 14)
                 }
-                RoseWindow(
+                RoseWindowView(
                     count: question.articleCount,
                     read: model.finishedNumbers(in: question),
                     today: model.isDoneToday ? nil : article.number

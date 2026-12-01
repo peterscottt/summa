@@ -7,7 +7,7 @@ struct WelcomeView: View {
         VStack(spacing: 0) {
             TilePatternView(tile: 44).frame(height: 44).clipped()
             Spacer(minLength: 20)
-            RoseWindow(count: 3, read: [], today: nil, showsNumerals: false)
+            RoseWindowView(count: 3, read: [], today: nil, showsNumerals: false)
                 .frame(width: 220, height: 220)
                 .accessibilityHidden(true)
             Text("The Summa\nTheologiae")

@@ -424,10 +424,10 @@ struct BookArticleView: View {
                             .padding(.top, 6)
                             .accessibilityAddTraits(.isHeader)
                     }
-                    ForEach(ArticleText.Part.allCases, id: \.self) { part in
+                    ForEach(ArticleTextView.Part.allCases, id: \.self) { part in
                         if part != .replies || hasReplies {
                             SectionLabelView(title: part.title).padding(.top, part == .objections ? 18 : 26)
-                            ArticleText(articleID: articleID, part: part, size: model.readingSize)
+                            ArticleTextView(articleID: articleID, part: part, size: model.readingSize)
                                 .padding(.top, 14)
                         }
                     }

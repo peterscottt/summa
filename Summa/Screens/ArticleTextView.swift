@@ -2,7 +2,7 @@ import SummaKit
 import SwiftUI
 
 /// The text of one part of an article, set the same way in lessons and in the Book.
-struct ArticleText: View {
+struct ArticleTextView: View {
     enum Part: Int, CaseIterable {
         case objections, answer, replies
 
@@ -30,7 +30,7 @@ struct ArticleText: View {
             switch part {
             case .objections:
                 ForEach(passages.filter { $0.kind == .objection }) { passage in
-                    paragraphs(passage, leadIn: "Objection \(passage.number ?? 0).", occurrences: occurrences)
+                    ParagraphsView(passage: passage, leadIn: "Objection \(passage.number ?? 0).", occurrences: occurrences, size: size)
                 }
             case .answer:
                 ForEach(passages.filter { $0.kind == .onTheContrary }) { passage in
@@ -48,11 +48,11 @@ struct ArticleText: View {
                     Rectangle().fill(Theme.green).frame(height: 1)
                 }
                 ForEach(passages.filter { $0.kind == .answer }) { passage in
-                    paragraphs(passage, leadIn: nil, raisedInitial: true, occurrences: occurrences)
+                    ParagraphsView(passage: passage, leadIn: nil, raisedInitial: true, occurrences: occurrences, size: size)
                 }
             case .replies:
                 ForEach(passages.filter { $0.kind == .reply }) { passage in
-                    paragraphs(passage, leadIn: "Reply to Objection \(passage.number ?? 0).", occurrences: occurrences)
+                    ParagraphsView(passage: passage, leadIn: "Reply to Objection \(passage.number ?? 0).", occurrences: occurrences, size: size)
                 }
             }
         }
@@ -60,24 +60,6 @@ struct ArticleText: View {
 
     private var passages: [Passage] {
         return model.content.passages(forArticle: articleID)
-    }
-
-    private func paragraphs(
-        _ passage: Passage,
-        leadIn: String?,
-        raisedInitial: Bool = false,
-        occurrences: [String: [TermOccurrence]]
-    ) -> some View {
-        let items = LessonText.paragraphs(
-            of: passage, leadIn: leadIn, occurrences: occurrences[passage.id] ?? [],
-            raisedInitial: raisedInitial, size: size
-        )
-        return ForEach(Array(items.enumerated()), id: \.offset) { _, paragraph in
-            Text(paragraph)
-                .font(Theme.serif(size))
-                .lineSpacing(size * 0.28)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
     }
 
     private func joined(_ items: [AttributedString]) -> AttributedString {
