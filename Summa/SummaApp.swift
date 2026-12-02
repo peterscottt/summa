@@ -17,8 +17,20 @@ struct SummaApp: App {
     var body: some Scene {
         WindowGroup {
             if let model {
-                RootView()
-                    .environment(model)
+                Group {
+                    if model.isLoaded {
+                        RootView()
+                    } else {
+                        // Shown for a moment while the saved data is read.
+                        ProgressView()
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .background(Theme.eggshell)
+                    }
+                }
+                .environment(model)
+                .task {
+                    await model.load()
+                }
             } else {
                 // Only reachable if the bundled content or the data store is broken.
                 VStack(spacing: 12) {

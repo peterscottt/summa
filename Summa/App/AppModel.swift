@@ -3,14 +3,25 @@ import Observation
 import SummaKit
 
 /// Glue between the session engine, the bundled content and the saved data.
-/// Every change to the engine goes through here so it is saved straight away.
+/// Every change is made here in memory first, so the screen updates at once, and is then saved to the store in the background.
 @MainActor
 @Observable
 final class AppModel {
     static let section = "happiness"
 
     let content: ContentStore
-    let store: UserStore
+    let store: any UserStoring
+
+    /// False until `load()` has read the saved data. The app shows a spinner until then.
+    private(set) var isLoaded = false
+    /// The saved settings, kept in memory.
+    private var settings = ReaderSettings()
+    /// The saved session for `day`, nil until one is started.
+    private var session: SessionEntry?
+    /// Every quiz answer, for the review queue.
+    private var answers: [AnswerSummary] = []
+    /// Days whose session was finished, for the streak.
+    private var doneDays: Set<SummaDay> = []
 
     private(set) var engine: SessionEngine
     /// The Summa day the current engine belongs to.
@@ -54,7 +65,7 @@ final class AppModel {
     private var unsavedSeconds = 0.0
 
     init(
-        content: ContentStore, store: UserStore, now: @escaping () -> Date = Date.init,
+        content: ContentStore, store: any UserStoring, now: @escaping () -> Date = Date.init,
         clockSpeed: Double = 1, skipSignup: Bool = false
     ) {
         self.skipSignup = skipSignup
@@ -65,16 +76,15 @@ final class AppModel {
         let today = SummaDay(containing: now())
         day = today
         engine = SessionEngine(section: Self.section)
-        load(today)
     }
 
-    /// The app as it really runs: bundled content, saved data on disk.
+    /// The app as it runs for now: bundled content, saved data in a file on the phone.
     ///
     /// Launch arguments for testing:
     /// - `-summaNow 2026-11-25T02:59:00` pretends it is that local time.
     /// - `-clockSpeed 60` makes the session clock run faster.
     /// - `-inMemoryStore YES` keeps nothing between launches.
-    /// - `-resetStore YES` erases saved data at launch.
+    /// - `-resetStore YES` deletes the saved data file at launch.
     /// - `-skipSignup YES` goes straight to Today on a fresh install.
     static func live() throws -> AppModel {
         guard let url = Bundle.main.url(forResource: "content", withExtension: "json") else {
@@ -82,10 +92,15 @@ final class AppModel {
             throw CocoaError(.fileNoSuchFile)
         }
         let defaults = UserDefaults.standard
-        let store = try UserStore(inMemory: defaults.bool(forKey: LaunchArgument.inMemoryStore.rawValue))
+        let inMemory = defaults.bool(forKey: LaunchArgument.inMemoryStore.rawValue)
+        // The old file must go before the store is created.
         if defaults.bool(forKey: LaunchArgument.resetStore.rawValue) {
-            try store.eraseAll()
+            let file = LocalUserStore.defaultFileURL
+            if FileManager.default.fileExists(atPath: file.path) {
+                try FileManager.default.removeItem(at: file)
+            }
         }
+        let store = LocalUserStore(inMemory: inMemory)
         var now: () -> Date = Date.init
         if let text = defaults.string(forKey: LaunchArgument.summaNow.rawValue) {
             let style = Date.ISO8601FormatStyle(timeZone: .current)
@@ -234,26 +249,27 @@ final class AppModel {
 
     func finishSignup(minutesPerDay: Int) {
         setMinutesPerDay(minutesPerDay)
-        do {
-            let settings = try store.settings()
-            settings.startDate = now()
-            try store.save()
-            needsSignup = false
-        } catch {
-            print("😡 ERROR: Could not save the reading pace from signup. \(error.localizedDescription)")
-            lastError = "\(error)"
-        }
+        settings.startDate = now()
+        needsSignup = false
+        saveSettings()
     }
 
     func setMinutesPerDay(_ minutes: Int) {
-        do {
-            let settings = try store.settings()
-            settings.defaultMinutes = SessionEngine.clampMinutes(minutes)
-            try store.save()
-            minutesPerDay = settings.defaultMinutes
-        } catch {
-            print("😡 ERROR: Could not save \(minutes) minutes a day. \(error.localizedDescription)")
-            lastError = "\(error)"
+        settings.defaultMinutes = SessionEngine.clampMinutes(minutes)
+        minutesPerDay = settings.defaultMinutes
+        saveSettings()
+    }
+
+    /// Saves the settings in the background, so the screen never waits for the store.
+    private func saveSettings() {
+        let copy = settings
+        Task {
+            do {
+                try await store.saveSettings(copy)
+            } catch {
+                print("😡 ERROR: Could not save the settings. \(error.localizedDescription)")
+                lastError = "\(error)"
+            }
         }
     }
 
@@ -262,29 +278,31 @@ final class AppModel {
     }
 
     func saveReminder(on: Bool, time: Date) {
-        do {
-            let settings = try store.settings()
-            let parts = Calendar.current.dateComponents([.hour, .minute], from: time)
-            settings.reminderOn = on
-            settings.reminderMinuteOfDay = (parts.hour ?? 8) * 60 + (parts.minute ?? 0)
-            try store.save()
-            reminderOn = on
-            reminderTime = time
-        } catch {
-            print("😡 ERROR: Could not save the reminder setting. \(error.localizedDescription)")
-            lastError = "\(error)"
-        }
+        let parts = Calendar.current.dateComponents([.hour, .minute], from: time)
+        settings.reminderOn = on
+        settings.reminderMinuteOfDay = (parts.hour ?? 8) * 60 + (parts.minute ?? 0)
+        reminderOn = on
+        reminderTime = time
+        saveSettings()
     }
 
     // MARK: Book
 
     func toggleBookmark(_ id: String) {
-        do {
-            try store.toggleBookmark(id, at: now())
-            bookmarks = try store.bookmarkIDs()
-        } catch {
-            print("😡 ERROR: Could not change the bookmark on \(id). \(error.localizedDescription)")
-            lastError = "\(error)"
+        // Newest first, so a new bookmark goes at the top of the list.
+        if bookmarks.contains(id) {
+            bookmarks.removeAll { $0 == id }
+        } else {
+            bookmarks.insert(id, at: 0)
+        }
+        let moment = now()
+        Task {
+            do {
+                try await store.toggleBookmark(id, at: moment)
+            } catch {
+                print("😡 ERROR: Could not change the bookmark on \(id). \(error.localizedDescription)")
+                lastError = "\(error)"
+            }
         }
     }
 
@@ -292,29 +310,17 @@ final class AppModel {
 
     /// Steps the reading text to the next size, wrapping back to the smallest.
     func cycleTextSize() {
-        do {
-            let settings = try store.settings()
-            settings.textSizeStep = settings.textSizeStep >= 3 ? -1 : settings.textSizeStep + 1
-            try store.save()
-            textSizeStep = settings.textSizeStep
-            readingSize = Self.size(forStep: settings.textSizeStep)
-        } catch {
-            print("😡 ERROR: Could not save the text size. \(error.localizedDescription)")
-            lastError = "\(error)"
-        }
+        settings.textSizeStep = settings.textSizeStep >= 3 ? -1 : settings.textSizeStep + 1
+        textSizeStep = settings.textSizeStep
+        readingSize = Self.size(forStep: settings.textSizeStep)
+        saveSettings()
     }
 
     func setTextSizeStep(_ step: Int) {
-        do {
-            let settings = try store.settings()
-            settings.textSizeStep = min(3, max(-1, step))
-            try store.save()
-            textSizeStep = settings.textSizeStep
-            readingSize = Self.size(forStep: settings.textSizeStep)
-        } catch {
-            print("😡 ERROR: Could not save text size step \(step). \(error.localizedDescription)")
-            lastError = "\(error)"
-        }
+        settings.textSizeStep = min(3, max(-1, step))
+        textSizeStep = settings.textSizeStep
+        readingSize = Self.size(forStep: settings.textSizeStep)
+        saveSettings()
     }
 
     private static func size(forStep step: Int) -> CGFloat {
@@ -325,12 +331,7 @@ final class AppModel {
 
     func begin(minutes: Int, intention: String) {
         // Questions missed in earlier sessions come back first.
-        var review: [String] = []
-        do {
-            review = try ReviewQueue.pending(answers: store.answerSummaries())
-        } catch {
-            print("😡 ERROR: Could not read the missed questions to review. \(error.localizedDescription)")
-        }
+        let review = ReviewQueue.pending(answers: answers)
         change { engine in
             engine.start(
                 minutes: minutes, intention: intention, content: content,
@@ -385,8 +386,16 @@ final class AppModel {
         let today = SummaDay(containing: now())
         if today != day && !isMidSession {
             showingSession = false
-            load(today)
+            startDay(today)
         }
+    }
+
+    /// A new Summa day began while the app was open. Nothing is read from the store: the finished articles, bookmarks and settings in memory are still right, and a day that has only just begun has no saved session yet.
+    private func startDay(_ today: SummaDay) {
+        day = today
+        engine = SessionEngine(section: Self.section)
+        session = nil
+        refreshStreak()
     }
 
     func closeSession() {
@@ -401,31 +410,23 @@ final class AppModel {
         var copy = engine
         let events = body(&copy)
         engine = copy
-        do {
-            for event in events {
-                switch event {
-                case let .answered(questionID, version, chosenIndex, isCorrect):
-                    try store.recordAnswer(
-                        questionID: questionID, version: version, chosenIndex: chosenIndex,
-                        isCorrect: isCorrect, isReview: false, at: now()
-                    )
-                case let .reviewAnswered(questionID, version, chosenIndex, isCorrect):
-                    try store.recordAnswer(
-                        questionID: questionID, version: version, chosenIndex: chosenIndex,
-                        isCorrect: isCorrect, isReview: true, at: now()
-                    )
-                case let .articleFinished(articleID, secondsSpent):
-                    try store.recordCompletion(
-                        articleID: articleID, day: day, finishedAt: now(), secondsSpent: secondsSpent
-                    )
-                    finished.insert(articleID)
-                case .sessionDone:
-                    break
-                }
+        for event in events {
+            switch event {
+            case let .answered(questionID, version, chosenIndex, isCorrect):
+                saveAnswer(
+                    questionID: questionID, version: version, chosenIndex: chosenIndex,
+                    isCorrect: isCorrect, isReview: false
+                )
+            case let .reviewAnswered(questionID, version, chosenIndex, isCorrect):
+                saveAnswer(
+                    questionID: questionID, version: version, chosenIndex: chosenIndex,
+                    isCorrect: isCorrect, isReview: true
+                )
+            case let .articleFinished(articleID, secondsSpent):
+                saveCompletion(articleID: articleID, secondsSpent: secondsSpent)
+            case .sessionDone:
+                break
             }
-        } catch {
-            print("😡 ERROR: Could not save the session's progress. \(error.localizedDescription)")
-            lastError = "\(error)"
         }
         persist()
         if engine.step == .done {
@@ -433,33 +434,87 @@ final class AppModel {
         }
     }
 
-    private func persist() {
-        unsavedSeconds = 0
-        guard engine.step != .setup else { return }
-        do {
-            let record = try store.session(for: day)
-            record.minutesSet = engine.minutesSet
-            record.intention = engine.intention
-            record.activeSeconds = engine.activeSeconds
-            record.isDone = engine.step == .done
-            if record.startedAt == nil {
-                record.startedAt = now()
+    /// Adds the answer to the list in memory, then saves it in the background.
+    private func saveAnswer(questionID: String, version: Int, chosenIndex: Int, isCorrect: Bool, isReview: Bool) {
+        let moment = now()
+        answers.append(
+            AnswerSummary(questionID: questionID, isCorrect: isCorrect, isReview: isReview, answeredAt: moment)
+        )
+        Task {
+            do {
+                try await store.recordAnswer(
+                    questionID: questionID, version: version, chosenIndex: chosenIndex,
+                    isCorrect: isCorrect, isReview: isReview, at: moment
+                )
+            } catch {
+                print("😡 ERROR: Could not save the answer to \(questionID). \(error.localizedDescription)")
+                lastError = "\(error)"
             }
-            record.engineState = try JSONEncoder().encode(engine)
-            try store.save()
-        } catch {
-            print("😡 ERROR: Could not save today's session. \(error.localizedDescription)")
-            lastError = "\(error)"
         }
     }
 
-    private func load(_ today: SummaDay) {
-        day = today
+    /// Marks the article finished in memory, then saves it in the background.
+    private func saveCompletion(articleID: String, secondsSpent: Double) {
+        finished.insert(articleID)
+        let today = day
+        let moment = now()
+        Task {
+            do {
+                try await store.recordCompletion(
+                    articleID: articleID, day: today, finishedAt: moment, secondsSpent: secondsSpent
+                )
+            } catch {
+                print("😡 ERROR: Could not save that \(articleID) was finished. \(error.localizedDescription)")
+                lastError = "\(error)"
+            }
+        }
+    }
+
+    private func persist() {
+        unsavedSeconds = 0
+        guard engine.step != .setup else { return }
+        var record = session ?? SessionEntry()
+        record.dayKey = day.key
+        record.minutesSet = engine.minutesSet
+        record.intention = engine.intention
+        record.activeSeconds = engine.activeSeconds
+        record.isDone = engine.step == .done
+        if record.startedAt == nil {
+            record.startedAt = now()
+        }
+        do {
+            record.engineState = try JSONEncoder().encode(engine)
+        } catch {
+            print("😡 ERROR: Could not save today's session. \(error.localizedDescription)")
+            lastError = "\(error)"
+            return
+        }
+        session = record
+        if record.isDone {
+            doneDays.insert(day)
+        }
+        let copy = record
+        Task {
+            do {
+                try await store.saveSession(copy)
+            } catch {
+                print("😡 ERROR: Could not save today's session. \(error.localizedDescription)")
+                lastError = "\(error)"
+            }
+        }
+    }
+
+    /// Reads everything from the store once. After this the app only reads its own properties.
+    func load() async {
+        day = SummaDay(containing: now())
         engine = SessionEngine(section: Self.section)
         do {
-            finished = try store.finishedArticleIDs()
-            bookmarks = try store.bookmarkIDs()
-            let settings = try store.settings()
+            settings = try await store.settings()
+            finished = try await store.finishedArticleIDs()
+            bookmarks = try await store.bookmarkIDs()
+            answers = try await store.answerSummaries()
+            doneDays = try await store.doneDays()
+            session = try await store.existingSession(for: day)
             textSizeStep = settings.textSizeStep
             readingSize = Self.size(forStep: settings.textSizeStep)
             minutesPerDay = settings.defaultMinutes
@@ -469,23 +524,19 @@ final class AppModel {
                 bySettingHour: settings.reminderMinuteOfDay / 60, minute: settings.reminderMinuteOfDay % 60,
                 second: 0, of: now()
             ) ?? now()
-            if let record = try store.existingSession(for: today), let data = record.engineState {
+            if let data = session?.engineState {
                 engine = try JSONDecoder().decode(SessionEngine.self, from: data)
             }
         } catch {
-            print("😡 ERROR: Could not load saved data for \(today.key). \(error.localizedDescription)")
+            print("😡 ERROR: Could not load saved data for \(day.key). \(error.localizedDescription)")
             lastError = "\(error)"
         }
         refreshStreak()
+        isLoaded = true
     }
 
     private func refreshStreak() {
-        do {
-            streak = Streak.evaluate(doneDays: try store.doneDays(), today: day)
-        } catch {
-            print("😡 ERROR: Could not work out the streak. \(error.localizedDescription)")
-            lastError = "\(error)"
-        }
+        streak = Streak.evaluate(doneDays: doneDays, today: day)
     }
 }
 
