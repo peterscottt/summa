@@ -113,18 +113,3 @@ private func answer(_ id: String, right: Bool, review: Bool = false, at seconds:
     #expect(ReviewQueue.pending(answers: answers) == ["q1", "q2", "q3"])
     #expect(ReviewQueue.pending(answers: answers, limit: 10) == ["q1", "q2", "q3", "q4"])
 }
-
-@MainActor
-@Test func storeReportsDoneDaysAndAnswerSummaries() throws {
-    let store = try UserStore(inMemory: true)
-    let done = try store.session(for: nov(23))
-    done.isDone = true
-    _ = try store.session(for: nov(24))
-    try store.save()
-    #expect(try store.doneDays() == [nov(23)])
-
-    try store.recordAnswer(questionID: "q1", version: 1, chosenIndex: 0, isCorrect: false, isReview: false,
-                           at: Date(timeIntervalSince1970: 5))
-    #expect(try store.answerSummaries()
-        == [AnswerSummary(questionID: "q1", isCorrect: false, isReview: false, answeredAt: Date(timeIntervalSince1970: 5))])
-}

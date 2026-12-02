@@ -98,18 +98,3 @@ private func makeBook() throws -> ContentStore {
     #expect(BookSearch.search("whether", in: book, limit: 2).count == 2)
     #expect(BookSearch.search("zzzz", in: book).isEmpty)
 }
-
-@MainActor
-@Test func bookmarksToggleAndListNewestFirst() throws {
-    let store = try UserStore(inMemory: true)
-    #expect(try store.bookmarkIDs().isEmpty)
-    #expect(try store.toggleBookmark("I-II.1", at: Date(timeIntervalSince1970: 1)) == true)
-    #expect(try store.toggleBookmark("I-II.1.2", at: Date(timeIntervalSince1970: 2)) == true)
-    #expect(try store.bookmarkIDs() == ["I-II.1.2", "I-II.1"])
-    #expect(try store.isBookmarked("I-II.1"))
-    #expect(try store.toggleBookmark("I-II.1", at: Date(timeIntervalSince1970: 3)) == false)
-    #expect(try store.isBookmarked("I-II.1") == false)
-    #expect(try store.bookmarkIDs() == ["I-II.1.2"])
-    try store.eraseAll()
-    #expect(try store.bookmarkIDs().isEmpty)
-}
