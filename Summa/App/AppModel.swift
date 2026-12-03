@@ -30,6 +30,8 @@ final class AppModel {
     private(set) var finished: Set<String> = []
     private(set) var streak = Streak.evaluate(doneDays: [], today: SummaDay(year: 2000, month: 1, day: 1))
     private(set) var lastError: String?
+    /// Set when `load()` could not read the saved data. The app then shows a retry screen instead of an empty account, so nothing saved is overwritten by mistake.
+    private(set) var loadError: String?
 
     /// True while the lesson flow covers the Today screen. The clock only runs then.
     var showingSession = false
@@ -78,30 +80,18 @@ final class AppModel {
         engine = SessionEngine(section: Self.section)
     }
 
-    /// The app as it runs for now: bundled content, saved data in a file on the phone.
+    /// The app as it really runs: bundled content, and the store it is handed.
     ///
     /// Launch arguments for testing:
     /// - `-summaNow 2026-11-25T02:59:00` pretends it is that local time.
     /// - `-clockSpeed 60` makes the session clock run faster.
-    /// - `-inMemoryStore YES` keeps nothing between launches.
-    /// - `-resetStore YES` deletes the saved data file at launch.
     /// - `-skipSignup YES` goes straight to Today on a fresh install.
-    /// - `-localStore YES` keeps the app off Firebase and saves to a file on the phone.
-    static func live() throws -> AppModel {
+    static func live(store: any UserStoring) throws -> AppModel {
         guard let url = Bundle.main.url(forResource: "content", withExtension: "json") else {
             print("😡 ERROR: The app bundle has no content.json.")
             throw CocoaError(.fileNoSuchFile)
         }
         let defaults = UserDefaults.standard
-        let inMemory = defaults.bool(forKey: LaunchArgument.inMemoryStore.rawValue)
-        // The old file must go before the store is created.
-        if defaults.bool(forKey: LaunchArgument.resetStore.rawValue) {
-            let file = LocalUserStore.defaultFileURL
-            if FileManager.default.fileExists(atPath: file.path) {
-                try FileManager.default.removeItem(at: file)
-            }
-        }
-        let store = LocalUserStore(inMemory: inMemory)
         var now: () -> Date = Date.init
         if let text = defaults.string(forKey: LaunchArgument.summaNow.rawValue) {
             let style = Date.ISO8601FormatStyle(timeZone: .current)
@@ -124,6 +114,20 @@ final class AppModel {
             clockSpeed: speed > 0 ? speed : 1,
             skipSignup: defaults.bool(forKey: LaunchArgument.skipSignup.rawValue)
         )
+    }
+
+    /// The stand-in store used with `-localStore YES`. `-inMemoryStore YES` keeps nothing between launches. `-resetStore YES` deletes the saved data file first.
+    static func makeLocalStore() throws -> LocalUserStore {
+        let defaults = UserDefaults.standard
+        let inMemory = defaults.bool(forKey: LaunchArgument.inMemoryStore.rawValue)
+        // The old file must go before the store is created.
+        if defaults.bool(forKey: LaunchArgument.resetStore.rawValue) {
+            let file = LocalUserStore.defaultFileURL
+            if FileManager.default.fileExists(atPath: file.path) {
+                try FileManager.default.removeItem(at: file)
+            }
+        }
+        return LocalUserStore(inMemory: inMemory)
     }
 
     // MARK: What the screens read
@@ -507,6 +511,7 @@ final class AppModel {
 
     /// Reads everything from the store once. After this the app only reads its own properties.
     func load() async {
+        loadError = nil
         day = SummaDay(containing: now())
         engine = SessionEngine(section: Self.section)
         do {
@@ -531,6 +536,7 @@ final class AppModel {
         } catch {
             print("😡 ERROR: Could not load saved data for \(day.key). \(error.localizedDescription)")
             lastError = "\(error)"
+            loadError = error.localizedDescription
         }
         refreshStreak()
         isLoaded = true
