@@ -1,5 +1,6 @@
 import FirebaseAuth
 import FirebaseCore
+import FirebaseFirestore
 import SwiftUI
 
 @main
@@ -15,6 +16,8 @@ struct SummaApp: App {
             if LaunchArgument.usesFirebaseEmulator {
                 // Testing only: talk to the emulator on this Mac, never the real project.
                 Auth.auth().useEmulator(withHost: "127.0.0.1", port: 9099)
+                // The emulator's database, not the real one.
+                Firestore.firestore().useEmulator(withHost: "127.0.0.1", port: 8080)
             }
         }
         do {
