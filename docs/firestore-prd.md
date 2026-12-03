@@ -218,7 +218,9 @@ Update `CLAUDE.md` (the "No server, no sign-in" rule, the launch arguments, wher
 
 **Gate 2: unit tests, emulator tests, full UI suite. Then the PR.**
 
-**Gate 2 result, 2026-12-03:** SummaKit 85 passed; emulator unit tests 15 passed; UI suite 29 tests, 27 passed, 1 skipped, 1 failed, with no sleep during the run. The one failure was a timing fault in the delete-account test around iOS's "Save Password?" prompt. The test was fixed and the account tests then passed, but the full suite has not been rerun since, so one clean full run is still owed before the PR.
+**Gate 2 result, 2026-12-03:** SummaKit 85 passed; emulator unit tests 15 passed; UI suite 29 tests, 27 passed, 1 skipped, 1 failed, with no sleep during the run. The one failure was a timing fault in the delete-account test around iOS's "Save Password?" prompt. The test was fixed.
+
+**Gate 2 passed, 2026-12-03 (12:56 to 13:14), at commit `9dea78a`:** one clean full run with no sleep. SummaKit 85 passed; emulator unit tests 15 passed; UI suite 29 tests, 28 passed, 0 failed, 1 skipped (LargeTextScreenshots). What is left before the PR is Peter's hand test on the live project.
 
 ## 8. New exceptions to AGENTS.md (FS-11 adds them to `docs/agents-exceptions.md`)
 
