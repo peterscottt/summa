@@ -17,6 +17,12 @@ final class AppShellTests: XCTestCase {
 
     func testFirstLaunchGoesThroughWelcomeAndPaceOnce() {
         launch(["-resetStore", "YES"])
+        let nameField = app.textFields["nameField"]
+        XCTAssertTrue(nameField.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["nameContinue"].isEnabled)
+        nameField.tap()
+        nameField.typeText("Thomas")
+        app.buttons["nameContinue"].tap()
         XCTAssertTrue(app.buttons["welcomeBegin"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["todayButton"].isHittable, "Today must not be reachable under the welcome screen")
         app.buttons["welcomeBegin"].tap()

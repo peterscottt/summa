@@ -5,6 +5,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @State private var editingPace = false
+    @State private var editingProfile = false
     @State private var reminderOn = false
     @State private var reminderTime = Date()
     @State private var reminderNote: String?
@@ -23,7 +24,16 @@ struct SettingsView: View {
                         .font(Theme.display(40))
                         .accessibilityAddTraits(.isHeader)
 
-                    SectionLabelView(title: "Reading").padding(.top, 22)
+                    SectionLabelView(title: "Profile").padding(.top, 22)
+                    Button {
+                        editingProfile = true
+                    } label: {
+                        SettingsRowView(title: "Display name", value: model.profile?.displayName ?? "Not set", chevron: true)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("settingsProfile")
+
+                    SectionLabelView(title: "Reading").padding(.top, 16)
                     Button {
                         model.cycleTextSize()
                     } label: {
@@ -114,6 +124,11 @@ struct SettingsView: View {
                     editingPace = false
                 }
             )
+        }
+        .fullScreenCover(isPresented: $editingProfile) {
+            NavigationStack {
+                ProfileView(profile: model.profile ?? Profile())
+            }
         }
         .onAppear {
             reminderOn = model.reminderOn

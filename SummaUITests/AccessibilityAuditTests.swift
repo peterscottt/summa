@@ -118,6 +118,13 @@ final class AccessibilityAuditTests: XCTestCase {
 
     func testSignupScreens() {
         launch(skipSignup: false)
+        let nameField = app.textFields["nameField"]
+        XCTAssertTrue(nameField.waitForExistence(timeout: 10))
+        audit("Signup name")
+        XCTAssertFalse(app.buttons["nameContinue"].isEnabled)
+        nameField.tap()
+        nameField.typeText("Thomas")
+        app.buttons["nameContinue"].tap()
         XCTAssertTrue(app.buttons["welcomeBegin"].waitForExistence(timeout: 10))
         audit("Signup welcome")
         app.buttons["welcomeBegin"].tap()

@@ -49,6 +49,8 @@ final class AppModel {
     private(set) var needsSignup = false
     /// The pace chosen at signup. Used for the finish estimate, not for the daily minutes.
     private(set) var minutesPerDay = 15
+    /// The reader's public profile. Nil until they have typed a display name.
+    private(set) var profile: Profile?
     private(set) var reminderOn = false
     private(set) var reminderTime = Date()
     private var textSizeStep = 0
@@ -78,6 +80,19 @@ final class AppModel {
         let today = SummaDay(containing: now())
         day = today
         engine = SessionEngine(section: Self.section)
+    }
+
+    /// True when the reader has not typed a display name yet.
+    var needsName: Bool {
+        return profile == nil && !skipSignup
+    }
+
+    static let displayNameLimit = 30
+
+    /// A display name with the spaces at both ends removed, cut to 30 characters.
+    static func cleanDisplayName(_ name: String) -> String {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return String(trimmed.prefix(displayNameLimit))
     }
 
     /// The app as it really runs: bundled content, and the store it is handed.
@@ -259,6 +274,48 @@ final class AppModel {
         saveSettings()
     }
 
+    /// Saves the reader's display name and whether they share their progress.
+    /// The first call makes the profile. An empty name is refused.
+    func saveProfile(displayName: String, showsProgress: Bool) {
+        let name = Self.cleanDisplayName(displayName)
+        guard !name.isEmpty else {
+            print("😡 ERROR: Tried to save a profile with an empty display name.")
+            return
+        }
+        var changed = profile ?? Profile()
+        if profile == nil {
+            changed.joinedAt = now()
+        }
+        changed.displayName = name
+        changed.showsProgress = showsProgress
+        profile = changed
+        updateProfileCounts()
+    }
+
+    /// Copies the streak and the finished count into the profile, then saves it in the background.
+    private func updateProfileCounts() {
+        // A reader with no profile yet has nothing to update.
+        guard var changed = profile else { return }
+        // The two numbers are only saved while the reader shares them. Otherwise they are saved as 0.
+        if changed.showsProgress {
+            changed.streakCount = streak.count
+            changed.articlesFinished = finished.count
+        } else {
+            changed.streakCount = 0
+            changed.articlesFinished = 0
+        }
+        profile = changed
+        let copy = changed
+        Task {
+            do {
+                try await store.saveProfile(copy)
+            } catch {
+                print("😡 ERROR: Could not save the profile. \(error.localizedDescription)")
+                lastError = "\(error)"
+            }
+        }
+    }
+
     func setMinutesPerDay(_ minutes: Int) {
         settings.defaultMinutes = SessionEngine.clampMinutes(minutes)
         minutesPerDay = settings.defaultMinutes
@@ -436,6 +493,7 @@ final class AppModel {
         persist()
         if engine.step == .done {
             refreshStreak()
+            updateProfileCounts()
         }
     }
 
@@ -521,6 +579,7 @@ final class AppModel {
             answers = try await store.answerSummaries()
             doneDays = try await store.doneDays()
             session = try await store.existingSession(for: day)
+            profile = try await store.profile()
             textSizeStep = settings.textSizeStep
             readingSize = Self.size(forStep: settings.textSizeStep)
             minutesPerDay = settings.defaultMinutes
