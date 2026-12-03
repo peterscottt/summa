@@ -33,7 +33,7 @@ final class AccessibilityAuditTests: XCTestCase {
     private func launch(skipSignup: Bool = true, clockSpeed: Int = 1) {
         var arguments = ["-resetStore", "YES", "-clockSpeed", "\(clockSpeed)"]
         if skipSignup { arguments += ["-skipSignup", "YES"] }
-        app.launchArguments = arguments
+        app.launchArguments = arguments + ["-localStore", "YES"]
         app.launch()
     }
 

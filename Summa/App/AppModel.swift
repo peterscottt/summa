@@ -86,6 +86,7 @@ final class AppModel {
     /// - `-inMemoryStore YES` keeps nothing between launches.
     /// - `-resetStore YES` deletes the saved data file at launch.
     /// - `-skipSignup YES` goes straight to Today on a fresh install.
+    /// - `-localStore YES` keeps the app off Firebase and saves to a file on the phone.
     static func live() throws -> AppModel {
         guard let url = Bundle.main.url(forResource: "content", withExtension: "json") else {
             print("😡 ERROR: The app bundle has no content.json.")

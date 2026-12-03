@@ -143,7 +143,7 @@ This is stricter than the course base rule. For private data, signed in is not e
 
 Nothing in Phase 2 can be tested until these are done. Phase 1 does not need them.
 
-1. **Pick the real Bundle Identifier.** It is still the placeholder `com.summaapp.ios`. Firebase registers an app by its exact bundle id, so changing it later means registering again.
+1. **Pick the real Bundle Identifier.** Done 2026-12-02: Peter kept `com.summaapp.ios` and registered it in Firebase project `summaapp-b3f3e`. Firebase registers an app by its exact bundle id, so changing it later means registering again.
 2. Firebase console: create a project named Summa.
 3. Add an iOS app with that Bundle Identifier. Download `GoogleService-Info.plist` and put it in `~/summa/Summa/`. Do not paste its contents into chat.
 4. Build ▸ Authentication ▸ Sign-in method: turn on Email/Password.

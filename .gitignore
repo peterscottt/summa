@@ -7,3 +7,5 @@ xcuserdata/
 .swiftpm/
 scripts/raw/
 __pycache__/
+GoogleService-Info.plist
+Secrets.swift

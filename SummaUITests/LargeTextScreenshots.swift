@@ -33,7 +33,7 @@ final class LargeTextScreenshots: XCTestCase {
     private func settle() { usleep(500_000) }
 
     func testCaptureScreens() {
-        app.launchArguments = ["-resetStore", "YES", "-skipSignup", "YES", "-clockSpeed", "200"]
+        app.launchArguments = ["-resetStore", "YES", "-skipSignup", "YES", "-clockSpeed", "200", "-localStore", "YES"]
         app.launch()
         XCTAssertTrue(app.staticTexts["todayLabel"].waitForExistence(timeout: 10))
         shot("01-today")

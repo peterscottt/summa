@@ -8,7 +8,7 @@ final class BookTests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["-resetStore", "YES", "-skipSignup", "YES"]
+        app.launchArguments = ["-resetStore", "YES", "-skipSignup", "YES", "-localStore", "YES"]
         app.launch()
         XCTAssertTrue(app.staticTexts["todayLabel"].waitForExistence(timeout: 10))
     }

@@ -11,7 +11,7 @@ final class AppShellTests: XCTestCase {
     }
 
     private func launch(_ arguments: [String]) {
-        app.launchArguments = arguments
+        app.launchArguments = arguments + ["-localStore", "YES"]
         app.launch()
     }
 

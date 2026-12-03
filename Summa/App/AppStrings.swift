@@ -16,4 +16,5 @@ enum LaunchArgument: String {
     case summaNow = "summaNow"
     case clockSpeed = "clockSpeed"
     case skipSignup = "skipSignup"
+    case localStore = "localStore"
 }

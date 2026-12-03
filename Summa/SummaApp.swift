@@ -1,3 +1,4 @@
+import FirebaseCore
 import SwiftUI
 
 @main
@@ -6,6 +7,11 @@ struct SummaApp: App {
     @State private var failure: String?
 
     init() {
+        // Firebase must be set up before any other Firebase call. The UI tests pass
+        // `-localStore YES`, which keeps the app off Firebase completely.
+        if !UserDefaults.standard.bool(forKey: LaunchArgument.localStore.rawValue) {
+            FirebaseApp.configure()
+        }
         do {
             _model = State(initialValue: try AppModel.live())
         } catch {

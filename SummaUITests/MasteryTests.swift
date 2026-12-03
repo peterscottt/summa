@@ -13,7 +13,7 @@ final class MasteryTests: XCTestCase {
     private var primary: XCUIElement { app.buttons["primaryButton"] }
 
     func testConceptsAreLockedUntilTheirArticleIsRead() {
-        app.launchArguments = ["-resetStore", "YES", "-skipSignup", "YES", "-clockSpeed", "200"]
+        app.launchArguments = ["-resetStore", "YES", "-skipSignup", "YES", "-clockSpeed", "200", "-localStore", "YES"]
         app.launch()
         XCTAssertTrue(app.buttons["tab-mastery"].waitForExistence(timeout: 10))
         app.buttons["tab-mastery"].tap()

@@ -7,6 +7,9 @@ options:
 packages:
   SummaKit:
     path: SummaKit
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: "13.2.0"
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -23,6 +26,10 @@ targets:
     dependencies:
       - package: SummaKit
         product: SummaKit
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseFirestore
     info:
       path: Summa/Info.plist
       properties:
@@ -37,7 +44,7 @@ targets:
           - SourceSerif4-Italic-Variable.ttf
     settings:
       base:
-        # Placeholder bundle ID until Peter picks the real one (SUM-02).
+        # Peter kept this bundle ID (2026-12-02). Firebase registers the app by this exact text.
         PRODUCT_BUNDLE_IDENTIFIER: com.summaapp.ios
         # No app icon yet; stops the asset compiler from demanding AppIcon.
         ASSETCATALOG_COMPILER_APPICON_NAME: ""

@@ -19,7 +19,7 @@ final class SessionFlowTests: XCTestCase {
         var arguments = ["-clockSpeed", "\(clockSpeed)", "-skipSignup", "YES"]
         if reset { arguments += ["-resetStore", "YES"] }
         if let now { arguments += ["-summaNow", now] }
-        app.launchArguments = arguments
+        app.launchArguments = arguments + ["-localStore", "YES"]
         app.launch()
         XCTAssertTrue(app.staticTexts["todayLabel"].waitForExistence(timeout: 10) || app.staticTexts["More is coming."].exists)
     }
