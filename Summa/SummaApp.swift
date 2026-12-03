@@ -1,3 +1,4 @@
+import FirebaseAuth
 import FirebaseCore
 import SwiftUI
 
@@ -9,8 +10,12 @@ struct SummaApp: App {
     init() {
         // Firebase must be set up before any other Firebase call. The UI tests pass
         // `-localStore YES`, which keeps the app off Firebase completely.
-        if !UserDefaults.standard.bool(forKey: LaunchArgument.localStore.rawValue) {
+        if !LaunchArgument.usesLocalStore {
             FirebaseApp.configure()
+            if LaunchArgument.usesFirebaseEmulator {
+                // Testing only: talk to the emulator on this Mac, never the real project.
+                Auth.auth().useEmulator(withHost: "127.0.0.1", port: 9099)
+            }
         }
         do {
             _model = State(initialValue: try AppModel.live())
@@ -25,7 +30,7 @@ struct SummaApp: App {
             if let model {
                 Group {
                     if model.isLoaded {
-                        RootView()
+                        ContentView()
                     } else {
                         // Shown for a moment while the saved data is read.
                         ProgressView()

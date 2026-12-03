@@ -1,0 +1,106 @@
+import FirebaseAuth
+import SwiftUI
+
+/// The sign-in screen. There is no navigation here: ContentView switches to the
+/// app by itself as soon as Firebase reports that someone is signed in.
+struct LoginView: View {
+    @State private var email = ""
+    @State private var password = ""
+    @State private var alertIsPresented = false
+    @State private var alertMessage = ""
+    @State private var isWorking = false
+
+    var body: some View {
+        VStack(spacing: 0) {
+            TilePatternView(tile: 44).frame(height: 44).clipped()
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Summa")
+                        .font(Theme.display(48))
+                        .padding(.top, 28)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Sign in to keep your reading on every phone.")
+                        .font(Theme.serif(17))
+                        .foregroundStyle(Theme.quiet)
+                        .padding(.top, 8)
+
+                    SectionLabelView(title: "Email").padding(.top, 28)
+                    TextField("you@example.com", text: $email)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .keyboardType(.emailAddress)
+                        .textContentType(.username)
+                        .submitLabel(.next)
+                        .font(Theme.serif(17))
+                        .frame(minHeight: 50)
+                        .accessibilityIdentifier("loginEmail")
+                    SettingsDividerView()
+
+                    SectionLabelView(title: "Password").padding(.top, 16)
+                    SecureField("At least 6 characters", text: $password)
+                        .textContentType(.password)
+                        .submitLabel(.done)
+                        .font(Theme.serif(17))
+                        .frame(minHeight: 50)
+                        .accessibilityIdentifier("loginPassword")
+                    SettingsDividerView()
+
+                    Button("Sign In") { signIn() }
+                        .buttonStyle(MainButtonStyle())
+                        .disabled(email.isEmpty || password.isEmpty || isWorking)
+                        .accessibilityIdentifier("loginSignIn")
+                        .padding(.top, 28)
+
+                    Button("Create Account") { createAccount() }
+                        .font(Theme.serif(17))
+                        .foregroundStyle(Theme.green)
+                        .frame(minHeight: 44)
+                        .frame(maxWidth: .infinity)
+                        .disabled(email.isEmpty || password.isEmpty || isWorking)
+                        .accessibilityIdentifier("loginCreateAccount")
+                        .padding(.top, 8)
+                }
+                .padding(.horizontal, Theme.pagePadding)
+                .padding(.bottom, 30)
+            }
+        }
+        .foregroundStyle(Theme.text)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.eggshell.ignoresSafeArea())
+        .alert("Could not sign in", isPresented: $alertIsPresented) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(alertMessage)
+        }
+    }
+
+    /// Signs in with the email and password typed above.
+    func signIn() {
+        isWorking = true
+        Task {
+            do {
+                try await Auth.auth().signIn(withEmail: email, password: password)
+            } catch {
+                print("😡 ERROR: Could not sign in \(email). \(error.localizedDescription)")
+                alertMessage = error.localizedDescription
+                alertIsPresented = true
+            }
+            isWorking = false
+        }
+    }
+
+    /// Makes a new account from the email and password typed above.
+    func createAccount() {
+        isWorking = true
+        Task {
+            do {
+                try await Auth.auth().createUser(withEmail: email, password: password)
+            } catch {
+                print("😡 ERROR: Could not create an account for \(email). \(error.localizedDescription)")
+                alertMessage = error.localizedDescription
+                alertIsPresented = true
+            }
+            isWorking = false
+        }
+    }
+}

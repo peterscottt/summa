@@ -1,3 +1,4 @@
+import FirebaseAuth
 import SummaKit
 import SwiftUI
 
@@ -80,6 +81,19 @@ struct SettingsView: View {
                     SettingsRowView(title: "Translation", value: "English Dominican Province", chevron: false)
                     SettingsDividerView()
                     SettingsRowView(title: "Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "", chevron: false)
+
+                    if !LaunchArgument.usesLocalStore {
+                        SectionLabelView(title: "Account").padding(.top, 16)
+                        SettingsRowView(title: "Signed in as", value: Auth.auth().currentUser?.email ?? "", chevron: false)
+                        SettingsDividerView()
+                        Button {
+                            signOut()
+                        } label: {
+                            SettingsRowView(title: "Sign Out", value: "", chevron: false)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("settingsSignOut")
+                    }
                 }
                 .padding(.horizontal, Theme.pagePadding)
                 .padding(.top, 8)
@@ -113,6 +127,15 @@ struct SettingsView: View {
             reminderOn = on && result
             reminderNote = (on && !result) ? "Notifications are turned off for Summa in the Settings app." : nil
             model.saveReminder(on: reminderOn, time: reminderTime)
+        }
+    }
+
+    private func signOut() {
+        do {
+            model.showingSettings = false
+            try Auth.auth().signOut()
+        } catch {
+            print("😡 ERROR: Could not sign out. \(error.localizedDescription)")
         }
     }
 }

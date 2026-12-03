@@ -9,3 +9,4 @@ scripts/raw/
 __pycache__/
 GoogleService-Info.plist
 Secrets.swift
+*-debug.log
