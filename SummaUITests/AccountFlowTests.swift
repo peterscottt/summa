@@ -59,6 +59,9 @@ final class AccountFlowTests: XCTestCase {
         let notNow = app.buttons["Not Now"]
         if notNow.waitForExistence(timeout: 4) {
             notNow.tap()
+            // The app ignores taps until the prompt has fully gone away.
+            XCTAssertTrue(notNow.waitForNonExistence(timeout: 5))
+            sleep(1)
             return
         }
         // On some iOS versions the prompt belongs to the system, not the app.

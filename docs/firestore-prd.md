@@ -2,6 +2,8 @@
 
 Written 2026-11-30. Based on the code at commit `73252e5`.
 
+**Status, 2026-12-03:** FS-01 to FS-10 are built and committed, and FS-11's documents are updated. Everything was checked on the stand-in store and the Firebase Local Emulator. Nothing has been run against the live project yet: the hand test at the end of FS-11 is Peter's to do, and its result is not recorded.
+
 Rule from Peter (2026-11-30): Firebase is used for any database.
 
 ## 1. Goal
@@ -128,14 +130,15 @@ service cloud.firestore {
 }
 ```
 
-This is stricter than the course base rule. For private data, signed in is not enough; the reader's id must match the id in the path. For now a profile can be read and changed only by its owner (Peter's choice, 2026-11-30); the social feature's own PRD will open reading to other signed-in readers. The rule already refuses any field that is not on the list, so nobody can slip an email address or anything else into a document that will one day be public. FS-10 tests these rules on the emulator; I have not run them yet, so treat the exact text as a draft until that ticket passes.
+This is stricter than the course base rule. For private data, signed in is not enough; the reader's id must match the id in the path. For now a profile can be read and changed only by its owner (Peter's choice, 2026-11-30); the social feature's own PRD will open reading to other signed-in readers. The rule already refuses any field that is not on the list, so nobody can slip an email address or anything else into a document that will one day be public. FS-10 tested this exact text on the emulator on 2026-12-03 (`firestore.rules` is a copy of it): all 6 rules tests passed. What that does not prove is that the rules published in the console are this same text; compare them by eye in the Rules tab.
 
 ### 5.5 Launch arguments
 
 | Argument | After this PRD |
 |---|---|
 | `-localStore YES` (new) | Skip sign-in and use `LocalUserStore`. Every UI test passes this. Only compiled into debug builds. |
-| `-resetStore YES` | Deletes the local store's JSON file. Has no effect on Firestore. |
+| `-firebaseEmulator YES` (new, added in FS-06) | Firebase calls go to the Local Emulator on the Mac, never the real project. Only compiled into debug builds. |
+| `-resetStore YES` | Deletes the local store's JSON file. Has no effect on Firestore. With the emulator it also signs out at launch. |
 | `-inMemoryStore YES` | Local store keeps nothing between launches. |
 | `-clockSpeed`, `-summaNow`, `-skipSignup` | Unchanged. |
 
@@ -210,6 +213,8 @@ Update `CLAUDE.md` (the "No server, no sign-in" rule, the launch arguments, wher
 4. Turn Wi-Fi on. The console shows the new documents.
 5. Delete the app, reinstall, sign in: progress, streak and bookmarks are back.
 6. Delete Account: the console shows nothing under that uid and the account is gone from Authentication.
+
+**Hand test result:** not run yet. Claude cannot type a password into the real sign-in or create accounts on the live project, so these six steps are Peter's. Write the result of each step here.
 
 **Gate 2: unit tests, emulator tests, full UI suite. Then the PR.**
 
