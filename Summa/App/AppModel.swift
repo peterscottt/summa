@@ -335,6 +335,12 @@ final class AppModel {
         }
     }
 
+    /// Erases everything this reader has saved, the profile included.
+    /// Used by Delete Account. It waits for the store, so the caller knows it finished.
+    func eraseAllSavedData() async throws {
+        try await store.eraseAll()
+    }
+
     var textSizeName: String {
         return ["Small", "Medium", "Large", "Larger", "Largest"][min(4, max(0, textSizeStep + 1))]
     }

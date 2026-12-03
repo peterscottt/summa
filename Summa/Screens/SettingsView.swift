@@ -9,6 +9,10 @@ struct SettingsView: View {
     @State private var reminderOn = false
     @State private var reminderTime = Date()
     @State private var reminderNote: String?
+    @State private var confirmingDelete = false
+    @State private var deleteFailed = false
+    @State private var deleteMessage = ""
+    @State private var isDeleting = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -102,7 +106,17 @@ struct SettingsView: View {
                             SettingsRowView(title: "Sign Out", value: "", chevron: false)
                         }
                         .buttonStyle(.plain)
+                        .disabled(isDeleting)
                         .accessibilityIdentifier("settingsSignOut")
+                        SettingsDividerView()
+                        Button {
+                            confirmingDelete = true
+                        } label: {
+                            SettingsRowView(title: "Delete Account", value: "", chevron: false)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(isDeleting)
+                        .accessibilityIdentifier("settingsDeleteAccount")
                     }
                 }
                 .padding(.horizontal, Theme.pagePadding)
@@ -134,6 +148,17 @@ struct SettingsView: View {
             reminderOn = model.reminderOn
             reminderTime = model.reminderTime
         }
+        .alert("Delete your account?", isPresented: $confirmingDelete) {
+            Button("Delete", role: .destructive) { deleteAccount() }
+            Button("Cancel", role: .cancel) { }
+        } message: {
+            Text("This erases your reading, your bookmarks and your profile. It cannot be undone.")
+        }
+        .alert("Could not delete the account", isPresented: $deleteFailed) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(deleteMessage)
+        }
     }
 
     private func setReminder(on: Bool) {
@@ -151,6 +176,38 @@ struct SettingsView: View {
             try Auth.auth().signOut()
         } catch {
             print("😡 ERROR: Could not sign out. \(error.localizedDescription)")
+        }
+    }
+
+    /// Erases the reader's saved data, then the account itself.
+    /// ContentView shows the sign-in screen by itself once the account is gone.
+    private func deleteAccount() {
+        isDeleting = true
+        Task {
+            // Ask Firebase who is signed in from inside the task, so nothing
+            // has to be handed across into it.
+            guard let user = Auth.auth().currentUser else {
+                print("😡 ERROR: Tried to delete an account with nobody signed in.")
+                isDeleting = false
+                return
+            }
+            do {
+                // The data goes first: once the account is gone, the rules
+                // would no longer let this phone delete it.
+                try await model.eraseAllSavedData()
+                try await user.delete()
+                model.showingSettings = false
+            } catch {
+                print("😡 ERROR: Could not delete the account. \(error.localizedDescription)")
+                let code = (error as NSError).code
+                if code == AuthErrorCode.requiresRecentLogin.rawValue {
+                    deleteMessage = "Your reading was erased, but for safety Firebase needs a fresh sign-in before it deletes the account itself. Sign out, sign in again, then tap Delete Account once more."
+                } else {
+                    deleteMessage = error.localizedDescription
+                }
+                deleteFailed = true
+            }
+            isDeleting = false
         }
     }
 }

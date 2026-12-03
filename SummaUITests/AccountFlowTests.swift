@@ -117,6 +117,44 @@ final class AccountFlowTests: XCTestCase {
         signIn(email: email)
     }
 
+    func testDeleteAccountErasesTheAccount() {
+        launch(reset: true)
+        let email = newEmail()
+        createAccount(email: email)
+        openSettings()
+
+        // Give the reader some saved data.
+        let textSize = app.buttons["settingsTextSize"]
+        XCTAssertTrue(textSize.waitForExistence(timeout: 5))
+        textSize.tap()
+        sleep(2)
+
+        let deleteRow = app.buttons["settingsDeleteAccount"]
+        if !deleteRow.waitForExistence(timeout: 5) || !deleteRow.isHittable {
+            app.swipeUp()
+        }
+        deleteRow.tap()
+
+        // Cancel first: nothing should change.
+        let alert = app.alerts["Delete your account?"]
+        XCTAssertTrue(alert.waitForExistence(timeout: 5))
+        alert.buttons["Cancel"].tap()
+        XCTAssertTrue(deleteRow.exists)
+
+        // Now really delete.
+        deleteRow.tap()
+        XCTAssertTrue(alert.waitForExistence(timeout: 5))
+        alert.buttons["Delete"].tap()
+        XCTAssertTrue(app.textFields["loginEmail"].waitForExistence(timeout: 20))
+
+        // The account is gone, so signing in with it fails.
+        fillLogin(email: email)
+        app.buttons["loginSignIn"].tap()
+        let failed = app.alerts["Could not sign in"]
+        XCTAssertTrue(failed.waitForExistence(timeout: 10))
+        failed.buttons["OK"].tap()
+    }
+
     func testTwoReadersOnOnePhoneKeepSeparateData() {
         launch(reset: true)
 
