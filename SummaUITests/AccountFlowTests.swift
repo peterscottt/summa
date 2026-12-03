@@ -58,9 +58,16 @@ final class AccountFlowTests: XCTestCase {
     private func dismissSavePasswordPrompt() {
         let notNow = app.buttons["Not Now"]
         if notNow.waitForExistence(timeout: 4) {
-            notNow.tap()
-            // The app ignores taps until the prompt has fully gone away.
-            XCTAssertTrue(notNow.waitForNonExistence(timeout: 5))
+            // The prompt slides in, and a tap that lands while it is still moving
+            // is ignored. So tap, check it went away, and tap again if it did not.
+            var tries = 0
+            while notNow.exists && tries < 4 {
+                notNow.tap()
+                _ = notNow.waitForNonExistence(timeout: 3)
+                tries += 1
+            }
+            XCTAssertFalse(notNow.exists, "The Save Password prompt would not go away")
+            // The app ignores taps until the prompt has fully gone.
             sleep(1)
             return
         }
