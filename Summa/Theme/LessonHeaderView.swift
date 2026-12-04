@@ -1,8 +1,7 @@
 import SwiftUI
 
-/// Close button, a centre slot, and minutes left. The top of every lesson screen.
+/// Close button and a centre slot. The top of every lesson screen.
 struct LessonHeaderView<Center: View>: View {
-    var minutesLeft: Int?
     let onClose: () -> Void
     @ViewBuilder var center: Center
 

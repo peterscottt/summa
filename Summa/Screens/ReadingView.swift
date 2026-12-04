@@ -17,7 +17,7 @@ struct ReadingView: View {
         let article = model.content.article(articleID)
         let stepCount = hasReplies ? 3 : 2
         VStack(spacing: 0) {
-            LessonHeaderView(minutesLeft: model.engine.minutesLeft, onClose: model.closeSession) {
+            LessonHeaderView(onClose: model.closeSession) {
                 StepDiamondsView(
                     count: stepCount, current: part.rawValue, connected: true,
                     label: "Step \(part.rawValue + 1) of \(stepCount): \(part.title)"

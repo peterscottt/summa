@@ -16,7 +16,7 @@ struct SetupView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            LessonHeaderView(minutesLeft: nil, onClose: model.closeSession) { EmptyView() }
+            LessonHeaderView(onClose: model.closeSession) { EmptyView() }
             ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {

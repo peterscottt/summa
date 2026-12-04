@@ -11,7 +11,7 @@ struct TermCardsView: View {
         let terms = model.content.keyTerms(forArticle: articleID)
         let article = model.content.article(articleID)
         VStack(spacing: 0) {
-            LessonHeaderView(minutesLeft: model.engine.minutesLeft, onClose: model.closeSession) {
+            LessonHeaderView(onClose: model.closeSession) {
                 StepDiamondsView(count: terms.count, current: index, label: "Term \(index + 1) of \(terms.count)")
             }
             VStack(alignment: .leading, spacing: 0) {
