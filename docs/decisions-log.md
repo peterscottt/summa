@@ -211,3 +211,14 @@ Peter approved removing code the app never uses, the Screen Time lock leftovers 
 - Rebase: once `class-techniques` was finished (`9b2e9b3`), `trim-dead-code` was replayed onto it. The only conflict was in this file, where both sides had added a section; both were kept.
 - Checked, 11:12 to 11:30 at `c7c6a67`, iPhone 18 Pro simulator, on battery and held awake with `caffeinate`: SummaKit 84 passed (85 less the deleted test), emulator tests 15 passed in 2 suites, UI suite 28 run with 0 failures and 1 skipped (the large-text screenshot test, so the screenshots were not retaken or compared).
 - Merged: Peter said to merge, so `class-techniques` was fast-forwarded to `trim-dead-code` at `386ad23`. Not pushed.
+
+## 2026-12-04: Xcode polish (branch `xcode-polish`, XC-01 to XC-06)
+
+Cut from `class-techniques` at `bbdf185` in its own worktree. Fable made these small edits directly, without executors.
+
+- XC-01: the low and high numbers are back under the minutes `Slider`. They are hidden from VoiceOver, as on the old bar, because the slider reads its own value.
+- XC-02, XC-03: `#Preview` added to `SettingsRowView` (two rows, one with a chevron) and `LocationLineView`.
+- XC-04: the name length count ("6 of 30") sits just below the line under the name field, not between the field and its line.
+- XC-05: "Slide to choose your minutes" shows under the slider only while it reads 0.
+- XC-06 (added at Peter's request): new `Summa/Resources/Assets.xcassets` with `AppIcon` (1024 px), `LaunchImage` (1x, 2x, 3x) and the `LaunchBackground` color (eggshell). `project.yml` names `AppIcon` for the icon and `LaunchImage` and `LaunchBackground` in `UILaunchScreen`. The images were drawn by a script from the app's rose window (8 lobes, no numerals) in the Theme colors; the icon uses thicker lines and no spokes so it reads when small.
+- Checked: SummaKit 84 passed. The full UI suite on the iPhone 18 Pro simulator, on AC power, was run on XC-01 to XC-05 and was still going when this was written: 22 tests passed, 0 failed so far, 28 expected. XC-06 was committed after that run started, so it has NOT been built or run: `xcodegen generate` and a build are still owed, and `Summa/Info.plist` will change when the project is regenerated.
