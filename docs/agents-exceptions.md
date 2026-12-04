@@ -49,3 +49,39 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 - `whereField(_:isEqualTo:)`: asks Firestore for only the documents whose field has that value.
 - `#if DEBUG`: code between this and `#endif` is only built into test builds, never into the App Store build. The testing launch arguments use it.
 - The Firebase Local Emulator: a copy of Firebase that runs on the Mac, so tests can create accounts and data without touching the real project.
+- `@Bindable`: this lets a view write `$model.something`, a two-way binding to a property of the shared model.
+- `public`, `private(set)` and `final`: `public` marks what the app may see from SummaKit, `private(set)` means anyone can read a value but only its own type can change it, and `final` means no other class may be built on top of it.
+- XcodeGen: a tool that builds the Xcode project file from the short text file `project.yml`, so git never has merge conflicts in it.
+- Functions kept in properties (`() -> Void`, `@escaping`): the parent hands the child a function, and the child calls it when the button is tapped.
+- Enums whose cases carry values, `case let` and `inout`: one value says which step the reader is on and which article it belongs to, so the two can never disagree.
+- `JSONEncoder`: this turns the lesson's state into saved data, so a closed app reopens exactly where it was.
+- `scenePhase` and `Task.isCancelled`: these tell the app whether it is in front, so the session clock only counts while the app is on screen.
+- `.sheet(item:)` with `.presentationDetents`: a sheet that opens when a value stops being `nil`, so tapping a term opens its half-height card without a separate Bool.
+- `.fullScreenCover`: a sheet that covers the whole screen.
+- `.id(...)`: a name for a view, so when the name changes SwiftUI builds a fresh view and its `@State` starts over.
+- `.transition` and `.zIndex`: a screen slides in when a flag turns true, and `.zIndex` decides which screen is on top.
+- `.toolbar(.hidden, for: .navigationBar)`: this hides Apple's navigation bar, so the app can draw its own back link.
+- `Canvas` and `GraphicsContext`: a view that gives you a blank sheet to draw on, so the rose window is drawn from the data instead of a picture.
+- Geometry math (`CGPoint`, `CGRect`, `sin`, `cos`, `.pi`, `CGAffineTransform`): this finds the spots on the screen where the drawings and the skill tree place things.
+- `GeometryReader`: this tells a view how much room it was given, for the places that need a real width in points.
+- `@ViewBuilder`: this lets the caller fill a view's slot with braces, as in `LessonHeader`.
+- `.onScrollGeometryChange`: this reports how far a scroll view has moved, so the Next button only appears once the reader reaches the end of the text.
+- `ScrollViewReader` and `.scrollDismissesKeyboard`: when the keyboard comes up, the screen scrolls so the intention field is not covered, and scrolling hides the keyboard.
+- `OpenURLAction`: this lets the app catch a tap on a key term inside the text and open its card instead of Safari.
+- Accessibility modifiers and `dynamicTypeSize`: these tell VoiceOver what a drawn shape is, give the UI tests a name for each control, and stop some text growing past a size.
+- `.enumerated()`: this pairs each item in an array with its position, so the code knows which answer was tapped.
+- `.map`, `.sorted`, `.reduce`, `.compactMap`, `.first { }` and key paths: these are for loops written on one line.
+- `Dictionary(grouping:by:)` and the other dictionary tools: they sort items into buckets by a key and give back an empty array when a key is missing.
+- Tuples: a few values bundled without making a struct, used once to hand back two things.
+- Custom errors and `throw`: if the content file has a broken quote or quiz, the app refuses to start rather than show it.
+- `Comparable`, `Equatable`, `Hashable` and `Sendable`: these let a Summa day be compared with `<`, let a value go in a `Set`, and mark data as safe to pass between threads.
+- Extensions on Apple types, `init?`, `typealias` and a `func` inside a `func`: small Swift tools that add a property to `String`, let an init fail, give a type a second name, and hide a helper inside one function.
+- `Calendar` and `DateComponents`: this is the date math behind the 3 AM day rule and the weekly streak freeze.
+- `Bundle`, `Data(contentsOf:)` and `FileManager`: these find and read `content.json` inside the app and write the test store to a file.
+- Unicode scalars and `String.Index`: a quote is stored as a passage plus a start and end number, so the code cuts the real text at those numbers.
+- `NSRegularExpression`: a pattern that recognizes citations like "I-II q.94 a.2" typed in several ways.
+- The custom switch (`SquareSwitchView`): a drawn square switch that does what `Toggle` does.
+- The custom search box (`BookSearchFieldView`): a `TextField` with a drawn magnifying glass and a clear button.
+- Delete Account (`user.delete()` and `AuthErrorCode.requiresRecentLogin`): this erases the reader's data and then the Firebase account, and handles the error Firebase gives when the sign-in is too old.
+- Security Rules past the base rule (`hasOnly`, `.size()`): a reader can only touch documents under their own id, and a profile can only hold five named fields.
+- Swift Testing extras (`@Suite`, `.serialized`, `try #require`, `Issue.record`, `@testable import`, `#filePath`): the Firestore tests only run when the emulator is up, and one at a time so they do not share a sign-in.
