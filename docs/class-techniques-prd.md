@@ -6,7 +6,7 @@ Written 2026-12-03. Based on the audit in `Summa untaught techniques audit.md`, 
 
 Standard: `AGENTS.md` (BZAN2165, "Updated: Week 14") and the 12 slide decks in `~/Downloads/Swift final project context`.
 
-Nothing in this PRD has been built or tested. Every ticket is a plan.
+**Status (2026-12-04):** CLS-01 to CLS-16 and CLS-23 are built on branch `class-techniques`, one commit per ticket. CLS-17 to CLS-22 are not started (decision 8). The final gate passed: SummaKit 85, emulator tests 15, UI suite 28 run with 0 failures. What was decided along the way, and what was not tested by hand, is in `docs/decisions-log.md` under 2026-12-04. Line numbers below are from before the work and no longer match.
 
 ## 1. Goal
 
