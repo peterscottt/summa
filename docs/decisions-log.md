@@ -143,3 +143,7 @@ After trying the app (2026-11-24):
 ## 2026-12-03: FS-05 follow-up, the sign-in keyboard can be put away
 
 During the hand test Peter could not get rid of the keyboard on the sign-in screen. Added `.scrollDismissesKeyboard(.interactively)` to the page in `LoginView`, so dragging the page down puts the keyboard away. Checked on the simulator: keyboard up, drag down, keyboard gone. Fable made this one-line change directly instead of handing it to an executor. The full test suite was not rerun for it; the app was built and the screen checked by hand.
+
+## 2026-12-04: FS-05 follow-up, Create Account explains itself when the boxes are empty
+
+During the hand test Peter tapped Create Account with both boxes empty and nothing happened. The touch log showed his taps arriving and the app making no call to Firebase: the button was switched off while the boxes were empty, but it looked the same as when it was on. Now Create Account is only switched off while a sign-in is in progress, and tapping it with an empty box shows an alert, "Email and password needed", telling the reader to type both in the boxes above. Sign In is unchanged. Checked on the simulator by hand (empty boxes, tap, alert shown). Fable made this small change directly. The UI test suite was not rerun.

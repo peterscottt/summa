@@ -8,6 +8,7 @@ struct LoginView: View {
     @State private var password = ""
     @State private var alertIsPresented = false
     @State private var alertMessage = ""
+    @State private var alertTitle = "Could not sign in"
     @State private var isWorking = false
 
     var body: some View {
@@ -56,7 +57,7 @@ struct LoginView: View {
                         .foregroundStyle(Theme.green)
                         .frame(minHeight: 44)
                         .frame(maxWidth: .infinity)
-                        .disabled(email.isEmpty || password.isEmpty || isWorking)
+                        .disabled(isWorking)
                         .accessibilityIdentifier("loginCreateAccount")
                         .padding(.top, 8)
                 }
@@ -69,7 +70,7 @@ struct LoginView: View {
         .foregroundStyle(Theme.text)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.eggshell.ignoresSafeArea())
-        .alert("Could not sign in", isPresented: $alertIsPresented) {
+        .alert(alertTitle, isPresented: $alertIsPresented) {
             Button("OK", role: .cancel) { }
         } message: {
             Text(alertMessage)
@@ -84,6 +85,7 @@ struct LoginView: View {
                 try await Auth.auth().signIn(withEmail: email, password: password)
             } catch {
                 print("😡 ERROR: Could not sign in \(email). \(error.localizedDescription)")
+                alertTitle = "Could not sign in"
                 alertMessage = error.localizedDescription
                 alertIsPresented = true
             }
@@ -93,12 +95,20 @@ struct LoginView: View {
 
     /// Makes a new account from the email and password typed above.
     func createAccount() {
+        // The same two boxes make a new account, so say so when they are empty.
+        if email.isEmpty || password.isEmpty {
+            alertTitle = "Email and password needed"
+            alertMessage = "Type your email and a new password in the boxes above, then tap Create Account."
+            alertIsPresented = true
+            return
+        }
         isWorking = true
         Task {
             do {
                 try await Auth.auth().createUser(withEmail: email, password: password)
             } catch {
                 print("😡 ERROR: Could not create an account for \(email). \(error.localizedDescription)")
+                alertTitle = "Could not sign in"
                 alertMessage = error.localizedDescription
                 alertIsPresented = true
             }
