@@ -65,24 +65,39 @@ enum Mastery {
             _ = ring(of: concept.id, visiting: [])
         }
 
+        // Where each concept sits in the list, so ties can be broken by list order.
+        var listOrder: [String: Int] = [:]
+        for index in 0..<concepts.count {
+            if listOrder[concepts[index].id] == nil {
+                listOrder[concepts[index].id] = index
+            }
+        }
         var positions: [String: Position] = [:]
         let highest = rings.values.max() ?? 0
         for level in 0...highest {
-            let members = concepts.enumerated().filter { rings[$0.element.id] == level }
+            var members: [Concept] = []
+            for concept in concepts {
+                if rings[concept.id] == level {
+                    members.append(concept)
+                }
+            }
             let ordered = members.sorted { left, right in
                 func anchor(_ concept: Concept) -> Double {
                     let angles = concept.parentIDs.compactMap { positions[$0]?.angle }
                     return angles.isEmpty ? 0 : angles.reduce(0, +) / Double(angles.count)
                 }
-                let leftAnchor = anchor(left.element)
-                let rightAnchor = anchor(right.element)
-                return leftAnchor == rightAnchor ? left.offset < right.offset : leftAnchor < rightAnchor
+                let leftAnchor = anchor(left)
+                let rightAnchor = anchor(right)
+                // Concepts with the same anchor keep the order they have in the list.
+                return leftAnchor == rightAnchor
+                    ? (listOrder[left.id] ?? 0) < (listOrder[right.id] ?? 0)
+                    : leftAnchor < rightAnchor
             }
-            for (index, member) in ordered.enumerated() {
+            for index in 0..<ordered.count {
                 let angle = ordered.count == 1
                     ? 0
                     : -spread / 2 + spread * (Double(index) + 0.5) / Double(ordered.count)
-                positions[member.element.id] = Position(ring: level, angle: angle)
+                positions[ordered[index].id] = Position(ring: level, angle: angle)
             }
         }
         return positions
