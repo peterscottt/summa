@@ -6,7 +6,6 @@ import Testing
 
 /// The real FirestoreUserStore, run against the Firebase Local Emulator.
 /// Each test signs in a new reader, so tests never share data.
-@MainActor
 @Suite(.serialized, .enabled("The Firebase Local Emulator is not running") { await Emulator.isRunning() })
 struct FirestoreUserStoreTests {
     private func newStore() async throws -> FirestoreUserStore {

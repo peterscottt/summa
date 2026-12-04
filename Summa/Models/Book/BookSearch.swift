@@ -1,13 +1,13 @@
 import Foundation
 
 /// A place named by a citation such as "I-II q.94 a.2".
-struct Citation: Hashable, Sendable {
+struct Citation: Hashable {
     var part: String
     var question: Int
     var article: Int?
 }
 
-struct BookSearchResult: Hashable, Sendable, Identifiable {
+struct BookSearchResult: Hashable, Identifiable {
     var articleID: String
     /// The passage the words were found in. Nil for a citation or a title match.
     var passageID: String?

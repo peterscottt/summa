@@ -6,7 +6,6 @@ import Testing
 
 /// Tries things the app never does, straight against Firestore, to prove the
 /// Security Rules refuse them. A refused read or write must throw.
-@MainActor
 @Suite(.serialized, .enabled("The Firebase Local Emulator is not running") { await Emulator.isRunning() })
 struct SecurityRulesTests {
     private var db: Firestore { Firestore.firestore() }

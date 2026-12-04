@@ -1,6 +1,6 @@
 import Foundation
 
-enum MasteryLevel: Int, Comparable, Hashable, Sendable {
+enum MasteryLevel: Int, Comparable, Hashable {
     /// Not met yet.
     case locked
     /// Its card has been seen: one article that uses it is finished.
@@ -37,7 +37,7 @@ enum Mastery {
     }
 
     /// Where a concept sits on the fan-shaped tree.
-    struct Position: Hashable, Sendable {
+    struct Position: Hashable {
         /// 0 is the root at the bottom. Each step out is one ring.
         var ring: Int
         /// Degrees from straight up. Negative is to the left.

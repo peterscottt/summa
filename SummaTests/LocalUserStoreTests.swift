@@ -12,7 +12,6 @@ private func removeFile(at url: URL) {
     }
 }
 
-@MainActor
 @Suite struct LocalUserStoreTests {
     private func tempURL() -> URL {
         FileManager.default.temporaryDirectory

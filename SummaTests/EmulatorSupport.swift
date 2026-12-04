@@ -35,7 +35,6 @@ enum Emulator {
 
     /// Stops a test cold unless the app is pointed at the emulator, so a test
     /// can never create an account on the real project.
-    @MainActor
     static func requireEmulator() throws {
         guard LaunchArgument.usesFirebaseEmulator else {
             throw EmulatorError.notPointedAtEmulator
@@ -43,7 +42,6 @@ enum Emulator {
     }
 
     /// Creates a brand new reader (which also signs them in).
-    @MainActor
     static func signInNewReader() async throws -> Reader {
         try requireEmulator()
         let email = "unit-\(UUID().uuidString.prefix(8).lowercased())@example.com"
@@ -52,7 +50,6 @@ enum Emulator {
     }
 
     /// Signs back in as a reader made earlier.
-    @MainActor
     static func signIn(email: String) async throws {
         try requireEmulator()
         _ = try await Auth.auth().signIn(withEmail: email, password: password)

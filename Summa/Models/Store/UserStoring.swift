@@ -7,7 +7,6 @@ import Foundation
 ///
 /// Records are structs, so changing one does not change what is saved.
 /// Read it, change the copy, then hand it back with the matching save function.
-@MainActor
 protocol UserStoring: AnyObject {
     /// Deletes everything the reader has saved, the profile included.
     func eraseAll() async throws

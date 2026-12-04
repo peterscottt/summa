@@ -8,7 +8,6 @@ Peter approved these exceptions on 2026-11-30. The full plan is in `docs/agents-
 | Tabs are `TabView { Tab(…) }` | Hand-built `SummaTabBar` | Visual direction doc. |
 | Text styles, not fixed sizes | `Theme.display(_:)` and `Theme.serif(_:)` with sizes | Visual direction doc. `Font.custom(_:size:)` already scales with the user's text size; STD-29 confirms it with the large-text screenshots. |
 | Each screen creates its own ViewModel; no sharing; no `@Bindable` | One `AppModel` in `.environment`, `@Bindable var model = model` in 3 places | The session, clock and store are shared by every tab. |
-| No `@MainActor` on a ViewModel | `@MainActor` on `AppModel` | Stays unless `project.yml` already sets main-actor default isolation. Checked: `project.yml` sets `SWIFT_VERSION: "6.0"` and does not set main-actor default isolation, so `@MainActor` on `AppModel` stays. |
 | `NavigationLink { } label: { }` only | `NavigationStack(path:)` + `.navigationDestination(for: BookRoute.self)` | The Book tab drives its path from code (`model.bookPath`, the next and previous links), which `NavigationLink { } label: { }` cannot do. |
 | No computed `some View` helpers | Two `extension View` modifier functions (`summaLabel`, `opensTermCards`) | They modify a view they are called on. They are not pieces of a long body. |
 | Swift Testing, never XCTest | `SummaUITests` uses XCTest | UI tests can only be written with XCTest's XCUITest. Unit tests already use Swift Testing. |
@@ -66,7 +65,7 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 - `Dictionary(grouping:by:)` and the other dictionary tools: they sort items into buckets by a key and give back an empty array when a key is missing.
 - Tuples: a few values bundled without making a struct. They are used only inside `LessonText.swift` and in sorting.
 - Custom errors and `throw`: if the content file has a broken quote or quiz, the app refuses to start rather than show it.
-- `Comparable`, `Equatable`, `Hashable` and `Sendable`: these let a Summa day be compared with `<`, let a value go in a `Set`, and mark data as safe to pass between threads.
+- `Comparable`, `Equatable` and `Hashable`: these let a Summa day be compared with `<` and let a value go in a `Set`.
 - Extensions on Apple types, `init?`, `typealias` and a `func` inside a `func`: small Swift tools that add a property to `String`, let an init fail, give a type a second name, and hide a helper inside one function.
 - `Calendar` and `DateComponents`: this is the date math behind the 3 AM day rule and the weekly streak freeze.
 - `Bundle`, `Data(contentsOf:)` and `FileManager`: these find and read `content.json` inside the app and write the test store to a file.

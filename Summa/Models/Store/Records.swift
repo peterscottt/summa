@@ -3,7 +3,7 @@ import Foundation
 // The reader's saved data as plain Codable structs. Any store that follows
 // `UserStoring` reads and writes these. Every property has a starting value.
 
-struct ReaderSettings: Codable, Equatable, Sendable {
+struct ReaderSettings: Codable, Equatable {
     var defaultMinutes: Int = 15
     var startDate: Date?
     var textSizeStep: Int = 0
@@ -14,7 +14,7 @@ struct ReaderSettings: Codable, Equatable, Sendable {
     init() {}
 }
 
-struct SessionEntry: Codable, Equatable, Sendable {
+struct SessionEntry: Codable, Equatable {
     /// `SummaDay.key` of the day this session belongs to. One session per day.
     var dayKey: String = ""
     var minutesSet: Int = 0
@@ -29,7 +29,7 @@ struct SessionEntry: Codable, Equatable, Sendable {
 }
 
 /// One per finished article. The source of truth for progress.
-struct LessonCompletion: Codable, Equatable, Sendable {
+struct LessonCompletion: Codable, Equatable {
     var articleID: String = ""
     var sessionDayKey: String = ""
     var finishedAt: Date = Date.distantPast
@@ -38,7 +38,7 @@ struct LessonCompletion: Codable, Equatable, Sendable {
     init() {}
 }
 
-struct QuizAnswer: Codable, Equatable, Sendable {
+struct QuizAnswer: Codable, Equatable {
     var questionID: String = ""
     var questionVersion: Int = 1
     var chosenIndex: Int = 0
@@ -50,7 +50,7 @@ struct QuizAnswer: Codable, Equatable, Sendable {
 }
 
 /// A saved place in the Book: a question ("I-II.1") or an article ("I-II.1.2").
-struct Bookmark: Codable, Equatable, Sendable {
+struct Bookmark: Codable, Equatable {
     var targetID: String = ""
     var createdAt: Date = Date.distantPast
 
@@ -60,7 +60,7 @@ struct Bookmark: Codable, Equatable, Sendable {
 /// What other readers may one day see about this reader. Never holds the email
 /// address, the session intention, quiz answers or bookmarks.
 /// Any property added later must be optional, so saved profiles keep matching.
-struct Profile: Codable, Equatable, Sendable {
+struct Profile: Codable, Equatable {
     /// 1 to 30 characters. Two readers may share a name.
     var displayName: String = ""
     var joinedAt: Date = Date.distantPast

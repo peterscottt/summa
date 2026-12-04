@@ -1,7 +1,7 @@
 import Foundation
 
 /// Where the reader is in today's session.
-enum SessionStep: Codable, Hashable, Sendable {
+enum SessionStep: Codable, Hashable {
     /// Choosing minutes and writing an intention. The clock has not started.
     case setup
     /// A question missed last time, asked before the first article.
@@ -22,7 +22,7 @@ enum SessionStep: Codable, Hashable, Sendable {
 }
 
 /// Things the engine reports so the app can save them.
-enum SessionEvent: Hashable, Sendable {
+enum SessionEvent: Hashable {
     case answered(questionID: String, version: Int, chosenIndex: Int, isCorrect: Bool)
     /// A missed question from an earlier session was answered again.
     case reviewAnswered(questionID: String, version: Int, chosenIndex: Int, isCorrect: Bool)
@@ -39,7 +39,7 @@ enum SessionEvent: Hashable, Sendable {
 ///
 /// The engine is `Codable` so it can be saved after every step and restored
 /// when the app is reopened.
-struct SessionEngine: Codable, Hashable, Sendable {
+struct SessionEngine: Codable, Hashable {
     static let minimumMinutes = 5
     static let maximumMinutes = 60
     static let minuteStep = 5

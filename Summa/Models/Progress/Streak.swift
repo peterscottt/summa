@@ -1,6 +1,6 @@
 import Foundation
 
-enum DayStatus: String, Codable, Hashable, Sendable {
+enum DayStatus: String, Codable, Hashable {
     /// The day's session was finished.
     case done
     /// A missed day covered by that week's freeze.
@@ -10,7 +10,7 @@ enum DayStatus: String, Codable, Hashable, Sendable {
     case pending
 }
 
-struct StreakResult: Hashable, Sendable {
+struct StreakResult: Hashable {
     /// Number of finished days in the current streak. Frozen days keep it alive but do not add to it.
     var count: Int
     var frozenDays: [SummaDay]

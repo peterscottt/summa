@@ -5,7 +5,7 @@ import Foundation
 ///
 /// A day is worked out once, in the reader's time zone at that moment, and then
 /// stored as its `key`. Changing time zone later never rewrites a stored day.
-struct SummaDay: Hashable, Codable, Sendable, Comparable, CustomStringConvertible {
+struct SummaDay: Hashable, Codable, Comparable, CustomStringConvertible {
     static let rolloverHour = 3
 
     let year: Int

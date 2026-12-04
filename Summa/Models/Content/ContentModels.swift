@@ -3,19 +3,19 @@ import Foundation
 /// A stretch of Summa text. Offsets count Unicode scalars in `Passage.text`
 /// (the passage's paragraphs joined by "\n"), so they match Python string offsets.
 /// A quote is never stored as copied text; it is always one of these.
-struct TextPointer: Codable, Hashable, Sendable {
+struct TextPointer: Codable, Hashable {
     var passageID: String
     var start: Int
     var end: Int
 }
 
-struct Part: Codable, Hashable, Sendable, Identifiable {
+struct Part: Codable, Hashable, Identifiable {
     var id: String
     var title: String
     var order: Int
 }
 
-struct Treatise: Codable, Hashable, Sendable, Identifiable {
+struct Treatise: Codable, Hashable, Identifiable {
     var id: String
     var partID: String
     var title: String
@@ -24,7 +24,7 @@ struct Treatise: Codable, Hashable, Sendable, Identifiable {
     var hasLessons: Bool
 }
 
-struct Question: Codable, Hashable, Sendable, Identifiable {
+struct Question: Codable, Hashable, Identifiable {
     var id: String
     var partID: String
     var treatiseID: String
@@ -33,7 +33,7 @@ struct Question: Codable, Hashable, Sendable, Identifiable {
     var articleCount: Int
 }
 
-struct Article: Codable, Hashable, Sendable, Identifiable {
+struct Article: Codable, Hashable, Identifiable {
     var id: String
     var questionID: String
     var number: Int
@@ -42,14 +42,14 @@ struct Article: Codable, Hashable, Sendable, Identifiable {
     var hasLesson: Bool
 }
 
-enum PassageKind: String, Codable, Hashable, Sendable {
+enum PassageKind: String, Codable, Hashable {
     case objection
     case onTheContrary
     case answer
     case reply
 }
 
-struct Passage: Codable, Hashable, Sendable, Identifiable {
+struct Passage: Codable, Hashable, Identifiable {
     var id: String
     var articleID: String
     var kind: PassageKind
@@ -63,7 +63,7 @@ struct Passage: Codable, Hashable, Sendable, Identifiable {
     var text: String { return paragraphs.joined(separator: "\n") }
 }
 
-struct Term: Codable, Hashable, Sendable, Identifiable {
+struct Term: Codable, Hashable, Identifiable {
     var id: String
     var latin: String?
     var english: String
@@ -74,7 +74,7 @@ struct Term: Codable, Hashable, Sendable, Identifiable {
 }
 
 /// A node on the Mastery skill tree. A concept is a key term placed in a branch.
-struct Concept: Codable, Hashable, Sendable, Identifiable {
+struct Concept: Codable, Hashable, Identifiable {
     /// The same id as the term it stands for.
     var id: String
     /// The area of the tree it belongs to, for example "Action".
@@ -83,17 +83,17 @@ struct Concept: Codable, Hashable, Sendable, Identifiable {
     var parentIDs: [String]
 }
 
-struct TermOccurrence: Codable, Hashable, Sendable {
+struct TermOccurrence: Codable, Hashable {
     var termID: String
     var pointer: TextPointer
 }
 
-struct ArticleKeyTerms: Codable, Hashable, Sendable {
+struct ArticleKeyTerms: Codable, Hashable {
     var articleID: String
     var termIDs: [String]
 }
 
-enum QuizType: String, Codable, Hashable, Sendable, CaseIterable {
+enum QuizType: String, Codable, Hashable, CaseIterable {
     case says
     case means
     case argues
@@ -108,7 +108,7 @@ enum QuizType: String, Codable, Hashable, Sendable, CaseIterable {
     }
 }
 
-enum QuizStatus: String, Codable, Hashable, Sendable {
+enum QuizStatus: String, Codable, Hashable {
     case draft
     case machinePassed
     case reviewedOnce
@@ -116,7 +116,7 @@ enum QuizStatus: String, Codable, Hashable, Sendable {
     case retired
 }
 
-struct QuizQuestion: Codable, Hashable, Sendable, Identifiable {
+struct QuizQuestion: Codable, Hashable, Identifiable {
     var id: String
     var articleID: String
     var type: QuizType
@@ -131,14 +131,14 @@ struct QuizQuestion: Codable, Hashable, Sendable, Identifiable {
     var version: Int
 }
 
-struct ReadingOrderEntry: Codable, Hashable, Sendable {
+struct ReadingOrderEntry: Codable, Hashable {
     var section: String
     var order: Int
     var articleID: String
 }
 
 /// The whole read-only content file that ships inside the app.
-struct ContentBundle: Codable, Hashable, Sendable {
+struct ContentBundle: Codable, Hashable {
     var formatVersion: Int
     var contentVersion: String
     var parts: [Part]

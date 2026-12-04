@@ -1,6 +1,6 @@
 import Foundation
 
-enum ContentError: Error, Equatable, Sendable {
+enum ContentError: Error, Equatable {
     case unsupportedFormat(Int)
     case duplicateID(String)
     case missingReference(String)
@@ -11,7 +11,7 @@ enum ContentError: Error, Equatable, Sendable {
 
 /// Validated, indexed view of a `ContentBundle`. Creating one fails loudly on any
 /// broken reference or pointer, so bad content can never reach a reader.
-struct ContentStore: Sendable {
+struct ContentStore {
     static let supportedFormatVersion = 1
 
     let bundle: ContentBundle

@@ -1,7 +1,7 @@
 import Foundation
 
 /// One saved quiz answer, reduced to what the review queue needs.
-struct AnswerSummary: Hashable, Sendable {
+struct AnswerSummary: Hashable {
     var questionID: String
     var isCorrect: Bool
     var isReview: Bool
