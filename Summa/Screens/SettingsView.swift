@@ -123,7 +123,7 @@ struct SettingsView: View {
         .foregroundStyle(Theme.text)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.eggshell.ignoresSafeArea())
-        .fullScreenCover(isPresented: $editingPace) {
+        .sheet(isPresented: $editingPace) {
             PaceView(
                 title: "How long each day?",
                 buttonTitle: "Save",
@@ -135,7 +135,7 @@ struct SettingsView: View {
                 }
             )
         }
-        .fullScreenCover(isPresented: $editingProfile) {
+        .sheet(isPresented: $editingProfile) {
             NavigationStack {
                 ProfileView(profile: model.profile ?? Profile())
             }
