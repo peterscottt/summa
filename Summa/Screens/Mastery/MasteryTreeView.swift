@@ -51,8 +51,19 @@ struct MasteryTreeView: View {
                 .padding(.top, 6)
                 .layoutPriority(-1)
 
-            MasteryLegendView()
-                .padding(.horizontal, Theme.pagePadding)
+            // What each diamond on the tree means.
+            HStack {
+                MasteryLegendItemView(title: "Mastered", level: .mastered)
+                Spacer()
+                MasteryLegendItemView(title: "Learning", level: .learning)
+                Spacer()
+                MasteryLegendItemView(title: "Met", level: .met)
+                Spacer()
+                MasteryLegendItemView(title: "Locked", level: .locked)
+            }
+            .font(Theme.serif(12))
+            .accessibilityHidden(true)
+            .padding(.horizontal, Theme.pagePadding)
             if let picked, let term = model.content.term(picked.id) {
                 Button {
                     model.masteryConceptID = picked.id

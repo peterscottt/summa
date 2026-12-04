@@ -10,7 +10,15 @@ struct ProfileView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                ProfileInitialView(name: profile.displayName)
+                // A green outlined square holding the first letter of the name. An empty name shows a question mark.
+                let letter = profile.displayName.first.map { String($0).uppercased() } ?? "?"
+                Text(letter)
+                    .font(Theme.display(40))
+                    .foregroundStyle(Theme.green)
+                    .frame(width: 72, height: 72)
+                    .background(Theme.eggshell)
+                    .overlay(Rectangle().stroke(Theme.green, lineWidth: 2))
+                    .accessibilityHidden(true)
                     .padding(.top, 16)
 
                 SectionLabelView(title: "Display name").padding(.top, 28)

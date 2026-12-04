@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The middle of the Today screen: the question, the streak, the rose window and the footer.
+/// The middle of the Today screen: the question, the streak, the rose window, and the article's title with Begin.
 struct TodayContentView: View {
     @Environment(AppModel.self) private var model
 
@@ -34,10 +34,42 @@ struct TodayContentView: View {
                 .frame(maxWidth: 230)
                 .padding(.top, 16)
                 Spacer(minLength: 12)
-                TodayFooterView(article: article)
+                // The article's title and Begin, or "Come back tomorrow."
+                VStack(spacing: 4) {
+                    Text(model.isDoneToday ? "Done today · Next" : "Article \(article.number)")
+                        .summaLabel(color: Theme.eggshell)
+                        .accessibilityIdentifier("todayLabel")
+                    Text(article.title)
+                        .font(Theme.display(24))
+                        .multilineTextAlignment(.center)
+                        .minimumScaleFactor(0.7)
+                        .lineLimit(3)
+                    if model.isDoneToday {
+                        Text("Come back tomorrow.")
+                            .font(Theme.serif(14))
+                            .padding(.top, 8)
+                    } else {
+                        Button(model.isMidSession ? "Continue" : "Begin") {
+                            model.showingSession = true
+                        }
+                        .buttonStyle(MainButtonStyle(kind: .eggshell))
+                        .accessibilityIdentifier("todayButton")
+                        .padding(.top, 10)
+                    }
+                }
             }
         } else {
-            SectionFinishedView()
+            // Shown once every article in the treatise is read.
+            VStack(spacing: 12) {
+                Spacer()
+                Text("Treatise on Happiness")
+                    .summaLabel(color: Theme.eggshell)
+                Text("Read")
+                    .font(Theme.display(56))
+                Text("More is coming.")
+                    .font(Theme.serif(18))
+                Spacer()
+            }
         }
     }
 }

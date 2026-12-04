@@ -9,9 +9,20 @@ struct RootView: View {
         ZStack {
             Group {
                 switch model.tab {
-                case .map: MapTabView()
+                case .map:
+                    switch model.mapScreen {
+                    case .wall: MapWallView()
+                    case .treatise: TreatiseView()
+                    case .today: TodayView()
+                    }
                 case .book: BookTabView()
-                case .mastery: MasteryTabView()
+                case .mastery:
+                    if let id = model.masteryConceptID, let concept = model.content.concept(id) {
+                        ConceptView(concept: concept)
+                            .id(id)
+                    } else {
+                        MasteryTreeView()
+                    }
                 }
             }
             // The lesson covers this screen completely, so VoiceOver must not reach under it.
