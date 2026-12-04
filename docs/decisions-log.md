@@ -210,4 +210,4 @@ Peter approved removing code the app never uses, the Screen Time lock leftovers 
 - TRIM-01: `LessonHeaderView` took `minutesLeft` and never showed it. The parameter and the argument at its five call sites are gone, so the four lesson screens no longer read the clock just to pass it along. `HandoffView` still reads `minutesLeft` for its "minutes left today" line. Done after CLS-14 was committed, because both change that file.
 - Rebase: once `class-techniques` was finished (`9b2e9b3`), `trim-dead-code` was replayed onto it. The only conflict was in this file, where both sides had added a section; both were kept.
 - Checked, 11:12 to 11:30 at `c7c6a67`, iPhone 18 Pro simulator, on battery and held awake with `caffeinate`: SummaKit 84 passed (85 less the deleted test), emulator tests 15 passed in 2 suites, UI suite 28 run with 0 failures and 1 skipped (the large-text screenshot test, so the screenshots were not retaken or compared).
-- Not done: `trim-dead-code` is not merged into `class-techniques` and not pushed. That is Peter's call.
+- Merged: Peter said to merge, so `class-techniques` was fast-forwarded to `trim-dead-code` at `386ad23`. Not pushed.
