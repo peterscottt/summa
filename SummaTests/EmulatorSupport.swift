@@ -29,6 +29,7 @@ enum Emulator {
             _ = try await URLSession.shared.data(from: url)
             return true
         } catch {
+            print("😡 ERROR: The Firebase Local Emulator did not answer. \(error.localizedDescription)")
             return false
         }
     }

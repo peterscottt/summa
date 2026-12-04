@@ -6,11 +6,10 @@ import XCTest
 /// `-resetStore YES`, `-clockSpeed N`, `-summaNow yyyy-MM-ddTHH:mm:ss`.
 @MainActor
 final class SessionFlowTests: XCTestCase {
-    private var app: XCUIApplication!
+    private let app = XCUIApplication()
 
     override func setUp() async throws {
         continueAfterFailure = false
-        app = XCUIApplication()
     }
 
     // MARK: Helpers

@@ -3,11 +3,10 @@ import XCTest
 /// Signup, the Map tab and Settings.
 @MainActor
 final class AppShellTests: XCTestCase {
-    private var app: XCUIApplication!
+    private let app = XCUIApplication()
 
     override func setUp() async throws {
         continueAfterFailure = false
-        app = XCUIApplication()
     }
 
     private func launch(_ arguments: [String]) {

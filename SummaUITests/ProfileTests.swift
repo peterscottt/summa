@@ -3,11 +3,10 @@ import XCTest
 /// The display name at signup, and the Profile screen in Settings.
 @MainActor
 final class ProfileTests: XCTestCase {
-    private var app: XCUIApplication!
+    private let app = XCUIApplication()
 
     override func setUp() async throws {
         continueAfterFailure = false
-        app = XCUIApplication()
     }
 
     private func launch(_ arguments: [String]) {

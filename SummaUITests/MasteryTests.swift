@@ -3,11 +3,10 @@ import XCTest
 /// The Mastery tab: the skill tree fills in only by finishing lessons.
 @MainActor
 final class MasteryTests: XCTestCase {
-    private var app: XCUIApplication!
+    private let app = XCUIApplication()
 
     override func setUp() async throws {
         continueAfterFailure = false
-        app = XCUIApplication()
     }
 
     private var primary: XCUIElement { app.buttons["primaryButton"] }

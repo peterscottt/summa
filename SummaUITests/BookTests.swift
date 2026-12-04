@@ -3,11 +3,10 @@ import XCTest
 /// The Book tab: browse, read, search and bookmark. Reading here never counts.
 @MainActor
 final class BookTests: XCTestCase {
-    private var app: XCUIApplication!
+    private let app = XCUIApplication()
 
     override func setUp() async throws {
         continueAfterFailure = false
-        app = XCUIApplication()
         app.launchArguments = ["-resetStore", "YES", "-skipSignup", "YES", "-localStore", "YES"]
         app.launch()
         XCTAssertTrue(app.staticTexts["todayLabel"].waitForExistence(timeout: 10))

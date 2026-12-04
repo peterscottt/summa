@@ -2,6 +2,16 @@ import Foundation
 import Testing
 @testable import SummaKit
 
+/// Deletes a test's temporary file, if the test made one.
+private func removeFile(at url: URL) {
+    guard FileManager.default.fileExists(atPath: url.path) else { return }
+    do {
+        try FileManager.default.removeItem(at: url)
+    } catch {
+        print("😡 ERROR: Could not delete the test file \(url.path). \(error.localizedDescription)")
+    }
+}
+
 @MainActor
 @Suite struct LocalUserStoreTests {
     private func tempURL() -> URL {
@@ -146,7 +156,7 @@ import Testing
 
     @Test func everythingIsReadBackFromTheFile() async throws {
         let url = tempURL()
-        defer { try? FileManager.default.removeItem(at: url) }
+        defer { removeFile(at: url) }
         let day = SummaDay(year: 2026, month: 11, day: 24)
 
         let a = LocalUserStore(fileURL: url)
@@ -182,7 +192,7 @@ import Testing
 
     @Test func inMemoryWritesNoFile() async throws {
         let url = tempURL()
-        defer { try? FileManager.default.removeItem(at: url) }
+        defer { removeFile(at: url) }
         let store = LocalUserStore(inMemory: true, fileURL: url)
         var settings = ReaderSettings()
         settings.defaultMinutes = 20
@@ -192,7 +202,7 @@ import Testing
 
     @Test func eraseAllEmptiesTheFileToo() async throws {
         let url = tempURL()
-        defer { try? FileManager.default.removeItem(at: url) }
+        defer { removeFile(at: url) }
         let a = LocalUserStore(fileURL: url)
         try await a.toggleBookmark("I-II.1", at: Date(timeIntervalSince1970: 1))
         try await a.eraseAll()
@@ -202,7 +212,7 @@ import Testing
 
     @Test func unreadableFileStartsEmpty() async throws {
         let url = tempURL()
-        defer { try? FileManager.default.removeItem(at: url) }
+        defer { removeFile(at: url) }
         try Data("not json".utf8).write(to: url)
         let a = LocalUserStore(fileURL: url)
         #expect(try await a.settings() == ReaderSettings())

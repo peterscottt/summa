@@ -10,7 +10,7 @@ import XCTest
 /// This is not a person listening with VoiceOver on a phone.
 @MainActor
 final class AccessibilityAuditTests: XCTestCase {
-    private var app: XCUIApplication!
+    private let app = XCUIApplication()
     private var notes = Set<String>()
 
     private let enforced: XCUIAccessibilityAuditType = [.sufficientElementDescription, .elementDetection, .trait]
@@ -19,7 +19,6 @@ final class AccessibilityAuditTests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = true
         notes = []
-        app = XCUIApplication()
     }
 
     override func tearDown() async throws {
