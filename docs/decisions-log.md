@@ -166,3 +166,7 @@ Peter asked for Create Account on the sign-in screen to be a full button, after 
 ## 2026-12-04: Class techniques, CLS-01
 
 Peter chose to start the CLS tickets before the showcase, in a separate worktree (`.claude/worktrees/class-techniques`), so the `firestore-aaba55` checkout he demos from is not touched. This overrides decision 3 of the PRD for where the work happens, not for what is demoed. The branch was cut at `f88b03a`, three FS-05 follow-up commits after the Gate 2 commit `9dea78a` the PRD names. The PRD was copied from Downloads to `docs/class-techniques-prd.md` so it sits with the other PRDs, and the baseline counts are at the top of both copies. Baseline: SummaKit 85 passed, emulator tests 15 passed, UI suite 29 run with 0 failures, 16 large-text screenshots in `build/screenshots-baseline`.
+
+## 2026-12-04: Class techniques, CLS-04 and CLS-09
+
+CLS-04: the 16 large-text screenshots were compared with the baseline pixel by pixel. Every difference is inside the status bar clock (x 176 to 313, y 77 to 116); the rest of each image is identical. CLS-09: the PRD says to add `GoogleService-Info.plist` to "both `Summa/` folders". This repo has one `Summa/` folder, so the README names that one. Fable wrote the README directly instead of handing it to an executor, because it is a short document and no code.
