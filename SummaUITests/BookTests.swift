@@ -90,22 +90,6 @@ final class BookTests: XCTestCase {
         XCTAssertTrue(app.buttons["article-I-II.2.1"].waitForExistence(timeout: 5))
     }
 
-    func testSwipingMovesBetweenArticlesAndQuestions() {
-        app.buttons["tab-book"].tap()
-        app.buttons["question-I-II.1"].tap()
-        app.buttons["article-I-II.1.1"].tap()
-        XCTAssertTrue(text(containing: "Belongs to Man").waitForExistence(timeout: 5))
-        app.swipeLeft()
-        XCTAssertTrue(text(containing: "Rational Nature").waitForExistence(timeout: 5))
-        app.swipeRight()
-        XCTAssertTrue(text(containing: "Belongs to Man").waitForExistence(timeout: 5))
-
-        app.buttons["backLink"].tap()
-        XCTAssertTrue(app.buttons["article-I-II.1.8"].waitForExistence(timeout: 5))
-        app.swipeLeft()
-        XCTAssertTrue(app.buttons["article-I-II.2.1"].waitForExistence(timeout: 5))
-    }
-
     func testSearchByCitationAndByWord() {
         app.buttons["tab-book"].tap()
         let field = app.textFields["bookSearch"]

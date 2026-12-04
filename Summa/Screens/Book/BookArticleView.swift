@@ -59,10 +59,6 @@ struct BookArticleView: View {
                 .padding(.bottom, 40)
             }
             .id(articleID)
-            .sidewaysSwipe(
-                left: { model.goInBook(to: model.neighbourRoute(of: article, forward: true)) },
-                right: { model.goInBook(to: model.neighbourRoute(of: article, forward: false)) }
-            )
         }
         .foregroundStyle(Theme.text)
         .background(Theme.eggshell.ignoresSafeArea())

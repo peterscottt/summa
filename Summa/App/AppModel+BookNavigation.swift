@@ -2,7 +2,7 @@ import Foundation
 import SummaKit
 
 /// Moving between questions and articles in the Book tab. The Book's
-/// next and previous links and its sideways swipe all use these.
+/// next and previous links use these.
 extension AppModel {
     func neighbourQuestion(of question: Question?, forward: Bool) -> Question? {
         guard let question else { return nil }

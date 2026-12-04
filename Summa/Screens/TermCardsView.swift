@@ -1,7 +1,7 @@
 import SummaKit
 import SwiftUI
 
-/// The key term cards shown before reading. Next term by button or by swiping.
+/// The key term cards shown before reading. Next term by button.
 struct TermCardsView: View {
     @Environment(AppModel.self) private var model
     let articleID: String
@@ -36,13 +36,6 @@ struct TermCardsView: View {
                         insertion: .move(edge: .trailing).combined(with: .opacity),
                         removal: .move(edge: .leading).combined(with: .opacity)
                     ))
-                    .gesture(
-                        DragGesture(minimumDistance: 24).onEnded { value in
-                            if value.translation.width < -50 {
-                                next()
-                            }
-                        }
-                    )
             }
             Spacer(minLength: 0)
             PinnedBottomView(
