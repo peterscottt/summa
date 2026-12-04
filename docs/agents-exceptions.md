@@ -12,7 +12,7 @@ Peter approved these exceptions on 2026-11-30. The full plan is in `docs/agents-
 | `NavigationLink { } label: { }` only | `NavigationStack(path:)` + `.navigationDestination(for: BookRoute.self)` | The Book tab drives its path from code (`model.bookPath`, the next and previous links), which `NavigationLink { } label: { }` cannot do. |
 | No computed `some View` helpers | Two `extension View` modifier functions (`summaLabel`, `opensTermCards`) | They modify a view they are called on. They are not pieces of a long body. |
 | Swift Testing, never XCTest | `SummaUITests` uses XCTest | UI tests can only be written with XCTest's XCUITest. Unit tests already use Swift Testing. |
-| Learned-list only | Generics (`PinnedBottomView<Content>`), `Shape` and `Path` drawing, `ButtonStyle`, `AttributedString`, `UserNotifications`, `Set`, `UserDefaults` for launch arguments | Peter's decision 2 in the PRD. Each one is explained below. |
+| Learned-list only | `Shape` and `Path` drawing, `ButtonStyle`, `AttributedString`, `UserNotifications`, `Set`, `UserDefaults` for launch arguments | Peter's decision 2 in the PRD. Each one is explained below. |
 | No manager, service or store class on Firebase screens | One `FirestoreUserStore`, used by `AppModel` | Peter's decision 3 in `docs/firestore-prd.md` (2026-11-30): one store class, and SummaKit stays free of Firebase. |
 | `@FirestoreQuery` in `ListView` | `getDocuments()` once, right after sign-in | The saved data is read by `AppModel`, not by a view, and `@FirestoreQuery` only works inside a view. |
 | Model has `@DocumentID var id: String?` | The records have no `@DocumentID` | The records are also used by `LocalUserStore`, which has no Firebase. Each document's id is a value the record already has (the day, the bookmarked id) or one nobody looks up. |
@@ -58,7 +58,6 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 - `Canvas` and `GraphicsContext`: a view that gives you a blank sheet to draw on, so the rose window is drawn from the data instead of a picture.
 - Geometry math (`CGPoint`, `CGRect`, `sin`, `cos`, `.pi`, `CGAffineTransform`): this finds the spots on the screen where the drawings and the skill tree place things.
 - `GeometryReader`: this tells a view how much room it was given, for the places that need a real width in points.
-- Generics on a view (`PinnedBottomView<Content: View>`) and `@ViewBuilder`: the pinned bottom of a lesson screen takes any view for its buttons, and `@ViewBuilder` lets the caller fill that slot with braces. `LessonHeaderView` used the same shape until CLS-17 gave it plain step numbers.
 - `.onScrollGeometryChange`: this reports how far a scroll view has moved, so the Next button only appears once the reader reaches the end of the text.
 - `ScrollViewReader` and `.scrollDismissesKeyboard`: when the keyboard comes up, the screen scrolls so the intention field is not covered, and scrolling hides the keyboard.
 - `OpenURLAction`: this lets the app catch a tap on a key term inside the text and open its card instead of Safari.
