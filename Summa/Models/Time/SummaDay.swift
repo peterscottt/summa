@@ -5,20 +5,20 @@ import Foundation
 ///
 /// A day is worked out once, in the reader's time zone at that moment, and then
 /// stored as its `key`. Changing time zone later never rewrites a stored day.
-public struct SummaDay: Hashable, Codable, Sendable, Comparable, CustomStringConvertible {
-    public static let rolloverHour = 3
+struct SummaDay: Hashable, Codable, Sendable, Comparable, CustomStringConvertible {
+    static let rolloverHour = 3
 
-    public let year: Int
-    public let month: Int
-    public let day: Int
+    let year: Int
+    let month: Int
+    let day: Int
 
-    public init(year: Int, month: Int, day: Int) {
+    init(year: Int, month: Int, day: Int) {
         self.year = year
         self.month = month
         self.day = day
     }
 
-    public init(containing date: Date, calendar: Calendar = .current) {
+    init(containing date: Date, calendar: Calendar = .current) {
         let hour = calendar.component(.hour, from: date)
         let anchor = hour < Self.rolloverHour
             ? (calendar.date(byAdding: .day, value: -1, to: date) ?? date)
@@ -28,7 +28,7 @@ public struct SummaDay: Hashable, Codable, Sendable, Comparable, CustomStringCon
     }
 
     /// Stable storage key, for example "2026-11-24".
-    public var key: String {
+    var key: String {
         return "\(Self.padded(year, digits: 4))-\(Self.padded(month, digits: 2))-\(Self.padded(day, digits: 2))"
     }
 
@@ -41,14 +41,14 @@ public struct SummaDay: Hashable, Codable, Sendable, Comparable, CustomStringCon
         )
     }
 
-    public var description: String { return key }
+    var description: String { return key }
 
-    public static func < (lhs: SummaDay, rhs: SummaDay) -> Bool {
+    static func < (lhs: SummaDay, rhs: SummaDay) -> Bool {
         return (lhs.year, lhs.month, lhs.day) < (rhs.year, rhs.month, rhs.day)
     }
 
     /// The moment this day ends and the next begins: 3 AM on the following calendar day.
-    public func end(calendar: Calendar = .current) -> Date? {
+    func end(calendar: Calendar = .current) -> Date? {
         var parts = DateComponents()
         parts.year = year
         parts.month = month

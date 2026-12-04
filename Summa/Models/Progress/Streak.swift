@@ -1,6 +1,6 @@
 import Foundation
 
-public enum DayStatus: String, Codable, Hashable, Sendable {
+enum DayStatus: String, Codable, Hashable, Sendable {
     /// The day's session was finished.
     case done
     /// A missed day covered by that week's freeze.
@@ -10,12 +10,12 @@ public enum DayStatus: String, Codable, Hashable, Sendable {
     case pending
 }
 
-public struct StreakResult: Hashable, Sendable {
+struct StreakResult: Hashable, Sendable {
     /// Number of finished days in the current streak. Frozen days keep it alive but do not add to it.
-    public var count: Int
-    public var frozenDays: [SummaDay]
+    var count: Int
+    var frozenDays: [SummaDay]
     /// The last seven days, oldest first, ending with today.
-    public var lastSeven: [DayStatus]
+    var lastSeven: [DayStatus]
 }
 
 /// The streak is worked out from finished days. Nothing about it is stored.
@@ -23,8 +23,8 @@ public struct StreakResult: Hashable, Sendable {
 /// A day counts when its session is done. One missed day in each ISO week
 /// (Monday to Sunday) is covered by a freeze, as long as a finished day lies
 /// on the far side of it.
-public enum Streak {
-    public static func evaluate(doneDays: Set<SummaDay>, today: SummaDay) -> StreakResult {
+enum Streak {
+    static func evaluate(doneDays: Set<SummaDay>, today: SummaDay) -> StreakResult {
         var count = doneDays.contains(today) ? 1 : 0
         var frozen: [SummaDay] = []
 

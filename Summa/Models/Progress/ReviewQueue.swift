@@ -1,13 +1,13 @@
 import Foundation
 
 /// One saved quiz answer, reduced to what the review queue needs.
-public struct AnswerSummary: Hashable, Sendable {
-    public var questionID: String
-    public var isCorrect: Bool
-    public var isReview: Bool
-    public var answeredAt: Date
+struct AnswerSummary: Hashable, Sendable {
+    var questionID: String
+    var isCorrect: Bool
+    var isReview: Bool
+    var answeredAt: Date
 
-    public init(questionID: String, isCorrect: Bool, isReview: Bool, answeredAt: Date) {
+    init(questionID: String, isCorrect: Bool, isReview: Bool, answeredAt: Date) {
         self.questionID = questionID
         self.isCorrect = isCorrect
         self.isReview = isReview
@@ -20,11 +20,11 @@ public struct AnswerSummary: Hashable, Sendable {
 /// - Answered right in review, a question leaves the queue.
 /// - Answered wrong in review, it returns once more, then leaves.
 /// - At most three are asked per session, oldest miss first.
-public enum ReviewQueue {
-    public static let maxPerSession = 3
-    public static let maxReviewAttempts = 2
+enum ReviewQueue {
+    static let maxPerSession = 3
+    static let maxReviewAttempts = 2
 
-    public static func pending(answers: [AnswerSummary], limit: Int = maxPerSession) -> [String] {
+    static func pending(answers: [AnswerSummary], limit: Int = maxPerSession) -> [String] {
         struct State {
             var latestWrong = false
             var reviewsSinceLesson = 0

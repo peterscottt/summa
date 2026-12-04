@@ -5,7 +5,7 @@ import Foundation
 /// data is still there after the app is quit and opened again.
 /// Used by unit tests, UI tests and previews. Real accounts use the Firestore store.
 @MainActor
-public final class LocalUserStore: UserStoring {
+final class LocalUserStore: UserStoring {
     /// Everything the store holds, in the shape written to the file.
     private struct Saved: Codable {
         var settings = ReaderSettings()
@@ -17,7 +17,7 @@ public final class LocalUserStore: UserStoring {
     }
 
     /// Where the file goes when no other place is given.
-    public static var defaultFileURL: URL {
+    static var defaultFileURL: URL {
         return URL.applicationSupportDirectory.appending(path: "LocalUserStore.json")
     }
 
@@ -28,7 +28,7 @@ public final class LocalUserStore: UserStoring {
     /// - Parameters:
     ///   - inMemory: true keeps nothing between launches and never touches the disk.
     ///   - fileURL: where to save. Leave nil for `defaultFileURL`.
-    public init(inMemory: Bool = false, fileURL: URL? = nil) {
+    init(inMemory: Bool = false, fileURL: URL? = nil) {
         self.fileURL = inMemory ? nil : (fileURL ?? Self.defaultFileURL)
         guard let url = self.fileURL, FileManager.default.fileExists(atPath: url.path) else { return }
         do {
@@ -49,29 +49,29 @@ public final class LocalUserStore: UserStoring {
         try data.write(to: fileURL, options: .atomic)
     }
 
-    public func eraseAll() async throws {
+    func eraseAll() async throws {
         saved = Saved()
         try write()
     }
 
     // MARK: Settings
 
-    public func settings() async throws -> ReaderSettings {
+    func settings() async throws -> ReaderSettings {
         return saved.settings
     }
 
-    public func saveSettings(_ settings: ReaderSettings) async throws {
+    func saveSettings(_ settings: ReaderSettings) async throws {
         saved.settings = settings
         try write()
     }
 
     // MARK: Sessions
 
-    public func existingSession(for day: SummaDay) async throws -> SessionEntry? {
+    func existingSession(for day: SummaDay) async throws -> SessionEntry? {
         return saved.sessions.first { $0.dayKey == day.key }
     }
 
-    public func session(for day: SummaDay) async throws -> SessionEntry {
+    func session(for day: SummaDay) async throws -> SessionEntry {
         if let existing = try await existingSession(for: day) { return existing }
         var made = SessionEntry()
         made.dayKey = day.key
@@ -80,7 +80,7 @@ public final class LocalUserStore: UserStoring {
         return made
     }
 
-    public func saveSession(_ session: SessionEntry) async throws {
+    func saveSession(_ session: SessionEntry) async throws {
         if let index = saved.sessions.firstIndex(where: { $0.dayKey == session.dayKey }) {
             saved.sessions[index] = session
         } else {
@@ -89,13 +89,13 @@ public final class LocalUserStore: UserStoring {
         try write()
     }
 
-    public func doneDays() async throws -> Set<SummaDay> {
+    func doneDays() async throws -> Set<SummaDay> {
         return Set(saved.sessions.filter(\.isDone).compactMap { SummaDay(key: $0.dayKey) })
     }
 
     // MARK: Progress
 
-    public func recordCompletion(
+    func recordCompletion(
         articleID: String,
         day: SummaDay,
         finishedAt: Date,
@@ -110,13 +110,13 @@ public final class LocalUserStore: UserStoring {
         try write()
     }
 
-    public func finishedArticleIDs() async throws -> Set<String> {
+    func finishedArticleIDs() async throws -> Set<String> {
         return Set(saved.completions.map(\.articleID))
     }
 
     // MARK: Quiz answers
 
-    public func recordAnswer(
+    func recordAnswer(
         questionID: String,
         version: Int,
         chosenIndex: Int,
@@ -135,18 +135,18 @@ public final class LocalUserStore: UserStoring {
         try write()
     }
 
-    public func answers() async throws -> [QuizAnswer] {
+    func answers() async throws -> [QuizAnswer] {
         return saved.answers.sorted { $0.answeredAt < $1.answeredAt }
     }
 
     // MARK: Bookmarks
 
-    public func bookmarkIDs() async throws -> [String] {
+    func bookmarkIDs() async throws -> [String] {
         return saved.bookmarks.sorted { $0.createdAt > $1.createdAt }.map(\.targetID)
     }
 
     @discardableResult
-    public func toggleBookmark(_ id: String, at date: Date) async throws -> Bool {
+    func toggleBookmark(_ id: String, at date: Date) async throws -> Bool {
         if let index = saved.bookmarks.firstIndex(where: { $0.targetID == id }) {
             saved.bookmarks.remove(at: index)
             try write()
@@ -162,11 +162,11 @@ public final class LocalUserStore: UserStoring {
 
     // MARK: Profile
 
-    public func profile() async throws -> Profile? {
+    func profile() async throws -> Profile? {
         return saved.profile
     }
 
-    public func saveProfile(_ profile: Profile) async throws {
+    func saveProfile(_ profile: Profile) async throws {
         saved.profile = profile
         try write()
     }

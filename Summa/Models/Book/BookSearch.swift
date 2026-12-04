@@ -1,26 +1,26 @@
 import Foundation
 
 /// A place named by a citation such as "I-II q.94 a.2".
-public struct Citation: Hashable, Sendable {
-    public var part: String
-    public var question: Int
-    public var article: Int?
+struct Citation: Hashable, Sendable {
+    var part: String
+    var question: Int
+    var article: Int?
 }
 
-public struct BookSearchResult: Hashable, Sendable, Identifiable {
-    public var articleID: String
+struct BookSearchResult: Hashable, Sendable, Identifiable {
+    var articleID: String
     /// The passage the words were found in. Nil for a citation or a title match.
-    public var passageID: String?
+    var passageID: String?
     /// The text around the match. Empty for a citation or a title match.
-    public var snippet: String
+    var snippet: String
 
-    public var id: String { return articleID + "#" + (passageID ?? "") }
+    var id: String { return articleID + "#" + (passageID ?? "") }
 }
 
 /// Search in the Book by word or by citation.
-public enum BookSearch {
+enum BookSearch {
     /// Reads citations like "I-II q.94 a.2", "I-II, Q. 1, Art. 2", "i-ii 1 2" or "III q1".
-    public static func citation(_ query: String) -> Citation? {
+    static func citation(_ query: String) -> Citation? {
         // Make every form look alike: capital letters, with a space where a word or mark was.
         var cleaned = query.uppercased()
         for word in ["QUESTION", "ARTICLE", "ART", ",", "."] {
@@ -67,7 +67,7 @@ public enum BookSearch {
         return value
     }
 
-    public static func search(_ query: String, in content: ContentStore, limit: Int = 50) -> [BookSearchResult] {
+    static func search(_ query: String, in content: ContentStore, limit: Int = 50) -> [BookSearchResult] {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard trimmed.count >= 2 else { return [] }
 

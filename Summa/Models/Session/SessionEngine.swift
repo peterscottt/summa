@@ -1,7 +1,7 @@
 import Foundation
 
 /// Where the reader is in today's session.
-public enum SessionStep: Codable, Hashable, Sendable {
+enum SessionStep: Codable, Hashable, Sendable {
     /// Choosing minutes and writing an intention. The clock has not started.
     case setup
     /// A question missed last time, asked before the first article.
@@ -22,7 +22,7 @@ public enum SessionStep: Codable, Hashable, Sendable {
 }
 
 /// Things the engine reports so the app can save them.
-public enum SessionEvent: Hashable, Sendable {
+enum SessionEvent: Hashable, Sendable {
     case answered(questionID: String, version: Int, chosenIndex: Int, isCorrect: Bool)
     /// A missed question from an earlier session was answered again.
     case reviewAnswered(questionID: String, version: Int, chosenIndex: Int, isCorrect: Bool)
@@ -39,57 +39,57 @@ public enum SessionEvent: Hashable, Sendable {
 ///
 /// The engine is `Codable` so it can be saved after every step and restored
 /// when the app is reopened.
-public struct SessionEngine: Codable, Hashable, Sendable {
-    public static let minimumMinutes = 5
-    public static let maximumMinutes = 60
-    public static let minuteStep = 5
+struct SessionEngine: Codable, Hashable, Sendable {
+    static let minimumMinutes = 5
+    static let maximumMinutes = 60
+    static let minuteStep = 5
     /// Rough time for an article's term cards and quiz, added when planning.
-    public static let overheadMinutesPerArticle = 2.0
-    public static let startingWordsPerMinute = 200.0
+    static let overheadMinutesPerArticle = 2.0
+    static let startingWordsPerMinute = 200.0
 
-    public let section: String
-    public private(set) var step: SessionStep = .setup
-    public private(set) var minutesSet: Int = 0
-    public private(set) var intention: String = ""
-    public private(set) var activeSeconds: Double = 0
+    let section: String
+    private(set) var step: SessionStep = .setup
+    private(set) var minutesSet: Int = 0
+    private(set) var intention: String = ""
+    private(set) var activeSeconds: Double = 0
     /// Articles finished in this session, in order.
-    public private(set) var finishedArticleIDs: [String] = []
+    private(set) var finishedArticleIDs: [String] = []
     /// True when the session ended because the section has no lesson left.
-    public private(set) var sectionFinished: Bool = false
+    private(set) var sectionFinished: Bool = false
     /// Missed questions asked at the start of this session, in order.
-    public private(set) var reviewQuestionIDs: [String] = []
+    private(set) var reviewQuestionIDs: [String] = []
     private var articleStartedAt: Double = 0
 
-    public init(section: String) {
+    init(section: String) {
         self.section = section
     }
 
     // MARK: Read-only state
 
-    public var goalSeconds: Double {
+    var goalSeconds: Double {
         return Double(minutesSet * 60)
     }
 
-    public var isClockRunning: Bool {
+    var isClockRunning: Bool {
         return step != .setup && step != .done
     }
 
-    public var minutesFilled: Bool {
+    var minutesFilled: Bool {
         return step != .setup && activeSeconds >= goalSeconds
     }
 
     /// Whole minutes left in today's session, rounded up. Shown in the top bar.
-    public var minutesLeft: Int {
+    var minutesLeft: Int {
         return Int((max(0, goalSeconds - activeSeconds) / 60).rounded(.up))
     }
 
     /// A session is 5 to 60 minutes, in steps of 5.
-    public static func clampMinutes(_ minutes: Int) -> Int {
+    static func clampMinutes(_ minutes: Int) -> Int {
         return min(maximumMinutes, max(minimumMinutes, (minutes / minuteStep) * minuteStep))
     }
 
     /// Begin stays locked until minutes are set and an intention is typed.
-    public static func canStart(minutes: Int, intention: String) -> Bool {
+    static func canStart(minutes: Int, intention: String) -> Bool {
         return minutes >= minimumMinutes
             && !intention.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
@@ -98,7 +98,7 @@ public struct SessionEngine: Codable, Hashable, Sendable {
 
     /// Leave setup and begin the first unread article. Does nothing after setup,
     /// or while minutes or the intention are still missing.
-    public mutating func start(
+    mutating func start(
         minutes: Int,
         intention: String,
         content: ContentStore,
@@ -123,14 +123,14 @@ public struct SessionEngine: Codable, Hashable, Sendable {
     }
 
     /// Add active time. Ignored in setup and after the session is done.
-    public mutating func tick(_ seconds: Double) {
+    mutating func tick(_ seconds: Double) {
         guard seconds > 0, isClockRunning else { return }
         activeSeconds += seconds
     }
 
     /// Move to the next step. Does nothing in setup (use `start`), on a quiz
     /// question (use `answer`), or when done.
-    public mutating func advance(content: ContentStore, finishedBefore: Set<String>) -> [SessionEvent] {
+    mutating func advance(content: ContentStore, finishedBefore: Set<String>) -> [SessionEvent] {
         switch step {
         case .setup, .quiz, .review, .done:
             return []
@@ -173,7 +173,7 @@ public struct SessionEngine: Codable, Hashable, Sendable {
 
     /// Answer the current quiz question. Does nothing outside a quiz question
     /// or for an option that does not exist.
-    public mutating func answer(_ chosenIndex: Int, content: ContentStore) -> [SessionEvent] {
+    mutating func answer(_ chosenIndex: Int, content: ContentStore) -> [SessionEvent] {
         if case let .review(index) = step {
             guard reviewQuestionIDs.indices.contains(index),
                   let question = content.quizQuestion(reviewQuestionIDs[index]),

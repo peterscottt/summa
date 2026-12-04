@@ -8,7 +8,7 @@ import Foundation
 /// Records are structs, so changing one does not change what is saved.
 /// Read it, change the copy, then hand it back with the matching save function.
 @MainActor
-public protocol UserStoring: AnyObject {
+protocol UserStoring: AnyObject {
     /// Deletes everything the reader has saved, the profile included.
     func eraseAll() async throws
 
@@ -69,7 +69,7 @@ public protocol UserStoring: AnyObject {
 
 extension UserStoring {
     /// All answers in the plain form the review queue reads.
-    public func answerSummaries() async throws -> [AnswerSummary] {
+    func answerSummaries() async throws -> [AnswerSummary] {
         return try await answers().map {
             AnswerSummary(
                 questionID: $0.questionID,

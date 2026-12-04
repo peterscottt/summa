@@ -1,6 +1,6 @@
 import Foundation
 
-public enum ContentError: Error, Equatable, Sendable {
+enum ContentError: Error, Equatable, Sendable {
     case unsupportedFormat(Int)
     case duplicateID(String)
     case missingReference(String)
@@ -11,10 +11,10 @@ public enum ContentError: Error, Equatable, Sendable {
 
 /// Validated, indexed view of a `ContentBundle`. Creating one fails loudly on any
 /// broken reference or pointer, so bad content can never reach a reader.
-public struct ContentStore: Sendable {
-    public static let supportedFormatVersion = 1
+struct ContentStore: Sendable {
+    static let supportedFormatVersion = 1
 
-    public let bundle: ContentBundle
+    let bundle: ContentBundle
     private let articlesByID: [String: Article]
     private let passagesByID: [String: Passage]
     private let passagesByArticle: [String: [Passage]]
@@ -22,7 +22,7 @@ public struct ContentStore: Sendable {
     private let keyTermIDsByArticle: [String: [String]]
     private let quizByArticle: [String: [QuizQuestion]]
 
-    public init(bundle: ContentBundle) throws {
+    init(bundle: ContentBundle) throws {
         guard bundle.formatVersion == Self.supportedFormatVersion else {
             throw ContentError.unsupportedFormat(bundle.formatVersion)
         }
@@ -128,76 +128,76 @@ public struct ContentStore: Sendable {
 
     // MARK: Loading
 
-    public static func load(data: Data) throws -> ContentStore {
+    static func load(data: Data) throws -> ContentStore {
         return try ContentStore(bundle: JSONDecoder().decode(ContentBundle.self, from: data))
     }
 
-    public static func load(url: URL) throws -> ContentStore {
+    static func load(url: URL) throws -> ContentStore {
         return try load(data: Data(contentsOf: url))
     }
 
     // MARK: Lookups
 
-    public func article(_ id: String) -> Article? {
+    func article(_ id: String) -> Article? {
         return articlesByID[id]
     }
 
-    public func question(_ id: String) -> Question? {
+    func question(_ id: String) -> Question? {
         return bundle.questions.first { $0.id == id }
     }
 
     /// Questions of a part in order.
-    public func questions(inPart partID: String) -> [Question] {
+    func questions(inPart partID: String) -> [Question] {
         return bundle.questions.filter { $0.partID == partID }.sorted { $0.number < $1.number }
     }
 
     /// Articles of a question in order.
-    public func articles(inQuestion questionID: String) -> [Article] {
+    func articles(inQuestion questionID: String) -> [Article] {
         return bundle.articles.filter { $0.questionID == questionID }.sorted { $0.number < $1.number }
     }
 
     /// Passages of an article in reading order.
-    public func passages(forArticle id: String) -> [Passage] {
+    func passages(forArticle id: String) -> [Passage] {
         return passagesByArticle[id] ?? []
     }
 
     /// The term cards shown before reading, in order.
-    public func keyTerms(forArticle id: String) -> [Term] {
+    func keyTerms(forArticle id: String) -> [Term] {
         return (keyTermIDsByArticle[id] ?? []).compactMap { termsByID[$0] }
     }
 
     /// The article's live questions, ordered says, means, argues.
-    public func quiz(forArticle id: String) -> [QuizQuestion] {
+    func quiz(forArticle id: String) -> [QuizQuestion] {
         return quizByArticle[id] ?? []
     }
 
     // MARK: Concepts
 
-    public func concept(_ id: String) -> Concept? {
+    func concept(_ id: String) -> Concept? {
         return bundle.concepts.first { $0.id == id }
     }
 
-    public func term(_ id: String) -> Term? {
+    func term(_ id: String) -> Term? {
         return termsByID[id]
     }
 
     /// Branch names in the order they first appear.
-    public var branches: [String] {
+    var branches: [String] {
         var seen: Set<String> = []
         return bundle.concepts.map(\.branch).filter { seen.insert($0).inserted }
     }
 
-    public func concepts(inBranch branch: String) -> [Concept] {
+    func concepts(inBranch branch: String) -> [Concept] {
         return bundle.concepts.filter { $0.branch == branch }
     }
 
     /// Concepts that build directly on this one.
-    public func children(ofConcept id: String) -> [Concept] {
+    func children(ofConcept id: String) -> [Concept] {
         return bundle.concepts.filter { $0.parentIDs.contains(id) }
     }
 
     /// The articles where the concept is a key term, in book order.
-    public func uses(ofConcept id: String) -> [Article] {
+    func uses(ofConcept id: String) -> [Article] {
         // The ids of the articles that list this concept as a key term.
         var articleIDs: Set<String> = []
         for entry in bundle.articleKeyTerms {
@@ -216,17 +216,17 @@ public struct ContentStore: Sendable {
     }
 
     /// A live quiz question by id. Retired questions are not returned.
-    public func quizQuestion(_ id: String) -> QuizQuestion? {
+    func quizQuestion(_ id: String) -> QuizQuestion? {
         return bundle.quizQuestions.first { $0.id == id && $0.status != .retired }
     }
 
     /// The real text a pointer refers to.
-    public func text(at pointer: TextPointer) throws -> String {
+    func text(at pointer: TextPointer) throws -> String {
         return try Self.resolve(pointer, in: passagesByID)
     }
 
     /// Lesson articles of a section in the order they are served.
-    public func lessonArticles(section: String) -> [Article] {
+    func lessonArticles(section: String) -> [Article] {
         return bundle.readingOrder
             .filter { $0.section == section }
             .sorted { $0.order < $1.order }
@@ -234,7 +234,7 @@ public struct ContentStore: Sendable {
     }
 
     /// The first lesson article of a section that is not in `finished`.
-    public func nextArticle(section: String, finished: Set<String>) -> Article? {
+    func nextArticle(section: String, finished: Set<String>) -> Article? {
         return lessonArticles(section: section).first { !finished.contains($0.id) }
     }
 
