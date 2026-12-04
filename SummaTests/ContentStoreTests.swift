@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import SummaKit
+@testable import Summa
 
 private let a1 = "I-II.1.1"
 private let a2 = "I-II.1.2"

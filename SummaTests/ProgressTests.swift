@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import SummaKit
+@testable import Summa
 
 // 2026-11-23 is a Monday. ISO week 48 runs Monday 23 to Sunday 29 November.
 private func nov(_ day: Int) -> SummaDay {

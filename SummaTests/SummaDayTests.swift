@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import SummaKit
+@testable import Summa
 
 private func calendar(_ zone: String) throws -> Calendar {
     var calendar = Calendar(identifier: .gregorian)

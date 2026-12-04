@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import SummaKit
+@testable import Summa
 
 // Three lesson articles. A1: 1000 words, two terms, has replies.
 // A2: 400 words, one term, has replies. A3: 600 words, no terms, no replies.

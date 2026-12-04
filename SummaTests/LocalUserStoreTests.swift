@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import SummaKit
+@testable import Summa
 
 /// Deletes a test's temporary file, if the test made one.
 private func removeFile(at url: URL) {

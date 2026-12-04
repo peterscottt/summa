@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import SummaKit
+@testable import Summa
 
 @Test func levelsFollowFinishedUses() {
     #expect(Mastery.level(finishedUses: 0) == .locked)

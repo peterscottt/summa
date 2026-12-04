@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import SummaKit
+@testable import Summa
 
 // Two questions with no lessons: I-II.1 (articles 1, 2) and I-II.2 (article 1).
 private func makeBook() throws -> ContentStore {

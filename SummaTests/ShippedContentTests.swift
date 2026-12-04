@@ -1,14 +1,12 @@
 import Foundation
 import Testing
-@testable import SummaKit
+@testable import Summa
 
 /// Loads the real `Content/content.json` from the repo, so a broken pointer,
 /// reference or quiz in shipped content fails the test run.
 private func shippedContentURL() -> URL {
     URL(fileURLWithPath: #filePath)
-        .deletingLastPathComponent()  // SummaKitTests
-        .deletingLastPathComponent()  // Tests
-        .deletingLastPathComponent()  // SummaKit
+        .deletingLastPathComponent()  // SummaTests
         .deletingLastPathComponent()  // repo root
         .appendingPathComponent("Content/content.json")
 }
