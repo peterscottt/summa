@@ -84,7 +84,7 @@ struct LoginView: View {
             do {
                 try await Auth.auth().signIn(withEmail: email, password: password)
             } catch {
-                print("😡 ERROR: Could not sign in \(email). \(error.localizedDescription)")
+                print("😡 ERROR: Could not sign in \(email). \(error)")
                 alertTitle = "Could not sign in"
                 alertMessage = error.localizedDescription
                 alertIsPresented = true
@@ -107,7 +107,7 @@ struct LoginView: View {
             do {
                 try await Auth.auth().createUser(withEmail: email, password: password)
             } catch {
-                print("😡 ERROR: Could not create an account for \(email). \(error.localizedDescription)")
+                print("😡 ERROR: Could not create an account for \(email). \(error)")
                 alertTitle = "Could not sign in"
                 alertMessage = error.localizedDescription
                 alertIsPresented = true

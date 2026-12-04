@@ -147,3 +147,7 @@ During the hand test Peter could not get rid of the keyboard on the sign-in scre
 ## 2026-12-04: FS-05 follow-up, Create Account explains itself when the boxes are empty
 
 During the hand test Peter tapped Create Account with both boxes empty and nothing happened. The touch log showed his taps arriving and the app making no call to Firebase: the button was switched off while the boxes were empty, but it looked the same as when it was on. Now Create Account is only switched off while a sign-in is in progress, and tapping it with an empty box shows an alert, "Email and password needed", telling the reader to type both in the boxes above. Sign In is unchanged. Checked on the simulator by hand (empty boxes, tap, alert shown). Fable made this small change directly. The UI test suite was not rerun.
+
+## 2026-12-04: FS-05 follow-up, sign-in errors are printed in full
+
+During the hand test Create Account showed Firebase's "An internal error has occurred" alert, and the app printed only that one-line summary, which hides the real reason. The two `😡 ERROR:` prints in `LoginView` now print the whole error. The alert shown to the reader is unchanged. Hand test so far (Peter, live project, iPhone 18 Pro simulator): Create Account then worked, and iOS asked "Save Password?". Loading the reading then failed with "Failed to get document because the client is offline"; Firestore's own log line gave the reason as "Permission denied on the service", so the app's start-failed screen appeared as designed.
