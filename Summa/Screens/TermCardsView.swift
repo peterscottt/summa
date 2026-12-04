@@ -38,17 +38,21 @@ struct TermCardsView: View {
                     ))
             }
             Spacer(minLength: 0)
-            PinnedBottomView(
-                progress: Double(index + 1) / Double(max(1, terms.count)),
-                progressLabel: "Terms seen"
-            ) {
+            VStack(spacing: 0) {
+                ProgressLineView(
+                    value: Double(index + 1) / Double(max(1, terms.count)),
+                    label: "Terms seen"
+                )
                 Button(action: next) {
                     ArrowLabelView(title: index + 1 < terms.count ? "Next term" : "Start reading")
                 }
                 .buttonStyle(MainButtonStyle())
                 .accessibilityIdentifier(AccessibilityID.primaryButton.rawValue)
                 .padding(.top, 18)
+                .padding(.horizontal, Theme.pagePadding)
+                .padding(.bottom, 14)
             }
+            .background(Theme.eggshell)
         }
         .foregroundStyle(Theme.text)
     }

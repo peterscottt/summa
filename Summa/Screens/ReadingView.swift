@@ -49,7 +49,8 @@ struct ReadingView: View {
                     reachedEnd = true
                 }
             }
-            PinnedBottomView(progress: reachedEnd ? 1 : metrics.progress, progressLabel: "\(part.title) read") {
+            VStack(spacing: 0) {
+                ProgressLineView(value: reachedEnd ? 1 : metrics.progress, label: "\(part.title) read")
                 VStack(spacing: 2) {
                     if reachedEnd {
                         Button {
@@ -69,7 +70,10 @@ struct ReadingView: View {
                     }
                 }
                 .padding(.top, 4)
+                .padding(.horizontal, Theme.pagePadding)
+                .padding(.bottom, 14)
             }
+            .background(Theme.eggshell)
         }
         .foregroundStyle(Theme.text)
         .animation(.easeOut(duration: 0.2), value: reachedEnd)
