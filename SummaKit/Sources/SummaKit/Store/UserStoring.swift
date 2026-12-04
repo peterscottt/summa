@@ -79,8 +79,4 @@ extension UserStoring {
             )
         }
     }
-
-    public func isBookmarked(_ id: String) async throws -> Bool {
-        return try await bookmarkIDs().contains(id)
-    }
 }
