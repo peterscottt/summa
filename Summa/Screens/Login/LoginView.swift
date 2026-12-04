@@ -53,13 +53,10 @@ struct LoginView: View {
                         .padding(.top, 28)
 
                     Button("Create Account") { createAccount() }
-                        .font(Theme.serif(17))
-                        .foregroundStyle(Theme.green)
-                        .frame(minHeight: 44)
-                        .frame(maxWidth: .infinity)
+                        .buttonStyle(MainButtonStyle())
                         .disabled(isWorking)
                         .accessibilityIdentifier("loginCreateAccount")
-                        .padding(.top, 8)
+                        .padding(.top, 12)
                 }
                 .padding(.horizontal, Theme.pagePadding)
                 .padding(.bottom, 30)
