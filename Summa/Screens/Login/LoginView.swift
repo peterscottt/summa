@@ -63,6 +63,8 @@ struct LoginView: View {
                 .padding(.horizontal, Theme.pagePadding)
                 .padding(.bottom, 30)
             }
+            // Dragging the page down puts the keyboard away.
+            .scrollDismissesKeyboard(.interactively)
         }
         .foregroundStyle(Theme.text)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
