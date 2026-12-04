@@ -495,8 +495,6 @@ final class AppModel {
                 )
             case let .articleFinished(articleID, secondsSpent):
                 saveCompletion(articleID: articleID, secondsSpent: secondsSpent)
-            case .sessionDone:
-                break
             }
         }
         persist()

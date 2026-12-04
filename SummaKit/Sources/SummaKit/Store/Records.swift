@@ -10,7 +10,6 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
     public var reminderOn: Bool = false
     /// Minutes after midnight. 480 is 8:00 AM.
     public var reminderMinuteOfDay: Int = 480
-    public var lockOn: Bool = false
 
     public init() {}
 }

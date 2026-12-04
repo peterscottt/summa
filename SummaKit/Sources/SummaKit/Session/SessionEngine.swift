@@ -27,7 +27,6 @@ public enum SessionEvent: Hashable, Sendable {
     /// A missed question from an earlier session was answered again.
     case reviewAnswered(questionID: String, version: Int, chosenIndex: Int, isCorrect: Bool)
     case articleFinished(articleID: String, secondsSpent: Double)
-    case sessionDone(unlockEarned: Bool)
 }
 
 /// The rules of a daily session, with no UI and no storage.
@@ -77,11 +76,6 @@ public struct SessionEngine: Codable, Hashable, Sendable {
 
     public var minutesFilled: Bool {
         return step != .setup && activeSeconds >= goalSeconds
-    }
-
-    /// The unlock rule: minutes filled and at least one article finished.
-    public var isUnlockEarned: Bool {
-        return minutesFilled && !finishedArticleIDs.isEmpty
     }
 
     /// Whole minutes left in today's session, rounded up. Shown in the top bar.
@@ -236,12 +230,11 @@ public struct SessionEngine: Codable, Hashable, Sendable {
         finishedBefore: Set<String>
     ) -> [SessionEvent] {
         finishedArticleIDs.append(articleID)
-        var events: [SessionEvent] = [
+        let events: [SessionEvent] = [
             .articleFinished(articleID: articleID, secondsSpent: activeSeconds - articleStartedAt),
         ]
         if minutesFilled {
             step = .done
-            events.append(.sessionDone(unlockEarned: isUnlockEarned))
             return events
         }
         let finished = finishedBefore.union(finishedArticleIDs)
@@ -250,7 +243,6 @@ public struct SessionEngine: Codable, Hashable, Sendable {
         } else {
             sectionFinished = true
             step = .done
-            events.append(.sessionDone(unlockEarned: isUnlockEarned))
         }
         return events
     }
