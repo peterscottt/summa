@@ -100,28 +100,6 @@ public struct SessionEngine: Codable, Hashable, Sendable {
             && !intention.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
-    /// The articles a session of this length is expected to cover. A new article
-    /// is started whenever time is left, so the last one may run over.
-    public static func plannedArticles(
-        minutes: Int,
-        section: String,
-        content: ContentStore,
-        finishedBefore: Set<String>,
-        wordsPerMinute: Double = startingWordsPerMinute
-    ) -> [Article] {
-        let budget = Double(clampMinutes(minutes))
-        var used = 0.0
-        var planned: [Article] = []
-        for article in content.lessonArticles(section: section) where !finishedBefore.contains(article.id) {
-            if !planned.isEmpty && used >= budget {
-                break
-            }
-            planned.append(article)
-            used += Double(article.wordCount) / wordsPerMinute + overheadMinutesPerArticle
-        }
-        return planned
-    }
-
     // MARK: Actions
 
     /// Leave setup and begin the first unread article. Does nothing after setup,

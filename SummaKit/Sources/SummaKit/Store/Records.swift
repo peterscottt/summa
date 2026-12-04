@@ -11,8 +11,6 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
     /// Minutes after midnight. 480 is 8:00 AM.
     public var reminderMinuteOfDay: Int = 480
     public var lockOn: Bool = false
-    /// The reader's own measured pace. Nil until enough sessions exist.
-    public var measuredWordsPerMinute: Double?
 
     public init() {}
 }

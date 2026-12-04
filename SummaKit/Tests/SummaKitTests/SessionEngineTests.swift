@@ -285,20 +285,6 @@ private func finishArticle(
     #expect(restored.activeSeconds == 95.5)
 }
 
-@Test func plannedArticlesFillTheMinutes() throws {
-    let content = try makeContent()
-    func planned(_ minutes: Int, _ finished: Set<String> = []) -> [String] {
-        SessionEngine.plannedArticles(minutes: minutes, section: "s", content: content, finishedBefore: finished)
-            .map(\.id)
-    }
-    // At 200 words a minute plus 2 minutes for cards and quiz: A1 is 7 minutes, A2 is 4, A3 is 5.
-    #expect(planned(5) == ["A1"])
-    #expect(planned(10) == ["A1", "A2"])
-    #expect(planned(15) == ["A1", "A2", "A3"])
-    #expect(planned(5, ["A1"]) == ["A2", "A3"])
-    #expect(planned(5, ["A1", "A2", "A3"]).isEmpty)
-}
-
 @Test func beginStaysLockedUntilMinutesAndIntentionAreSet() throws {
     let content = try makeContent()
     var engine = SessionEngine(section: "s")

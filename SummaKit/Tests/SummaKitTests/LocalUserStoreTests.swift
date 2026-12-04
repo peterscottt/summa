@@ -23,7 +23,6 @@ private func removeFile(at url: URL) {
         let store = LocalUserStore(inMemory: true)
         var first = try await store.settings()
         #expect(first.defaultMinutes == 15)
-        #expect(first.measuredWordsPerMinute == nil)
         first.defaultMinutes = 20
         #expect(try await store.settings().defaultMinutes == 15)
         try await store.saveSettings(first)
