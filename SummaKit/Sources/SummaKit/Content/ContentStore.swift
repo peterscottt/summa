@@ -198,8 +198,21 @@ public struct ContentStore: Sendable {
 
     /// The articles where the concept is a key term, in book order.
     public func uses(ofConcept id: String) -> [Article] {
-        let articleIDs = Set(bundle.articleKeyTerms.filter { $0.termIDs.contains(id) }.map(\.articleID))
-        return bundle.articles.filter { articleIDs.contains($0.id) }
+        // The ids of the articles that list this concept as a key term.
+        var articleIDs: Set<String> = []
+        for entry in bundle.articleKeyTerms {
+            if entry.termIDs.contains(id) {
+                articleIDs.insert(entry.articleID)
+            }
+        }
+        // Those articles, in book order.
+        var articles: [Article] = []
+        for article in bundle.articles {
+            if articleIDs.contains(article.id) {
+                articles.append(article)
+            }
+        }
+        return articles
     }
 
     /// A live quiz question by id. Retired questions are not returned.

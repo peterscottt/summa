@@ -192,7 +192,13 @@ final class AppModel {
 
     /// Article numbers in a question that are finished as lessons.
     func finishedNumbers(in question: Question) -> Set<Int> {
-        return Set(content.bundle.articles.filter { $0.questionID == question.id && finished.contains($0.id) }.map(\.number))
+        var numbers: Set<Int> = []
+        for article in content.bundle.articles {
+            if article.questionID == question.id && finished.contains(article.id) {
+                numbers.insert(article.number)
+            }
+        }
+        return numbers
     }
 
     func status(of question: Question) -> ReadStatus {
@@ -234,8 +240,9 @@ final class AppModel {
     func finishEstimate(minutesPerDay: Int) -> String {
         let left = treatiseArticles.filter { !finished.contains($0.id) }
         guard !left.isEmpty else { return "Read" }
-        let minutes = left.reduce(0.0) {
-            $0 + Double($1.wordCount) / SessionEngine.startingWordsPerMinute + SessionEngine.overheadMinutesPerArticle
+        var minutes = 0.0
+        for article in left {
+            minutes += Double(article.wordCount) / SessionEngine.startingWordsPerMinute + SessionEngine.overheadMinutesPerArticle
         }
         let days = Int((minutes / Double(max(5, minutesPerDay))).rounded(.up))
         return days == 1 ? "About 1 day" : "About \(days) days"
