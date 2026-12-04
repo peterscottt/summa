@@ -12,7 +12,7 @@ extension AppModel {
 
     /// The article before or after this one in its question. After the last
     /// article, the next question's page; nothing before the first.
-    func neighbourRoute(of article: Article?, forward: Bool) -> (route: BookRoute, label: String)? {
+    func neighbourRoute(of article: Article?, forward: Bool) -> BookTarget? {
         guard let article else { return nil }
         guard let question = question(of: article) else {
             print("😡 ERROR: Article \(article.id) has no question.")
@@ -26,15 +26,15 @@ extension AppModel {
         let target = forward ? index + 1 : index - 1
         if siblings.indices.contains(target) {
             let other = siblings[target]
-            return (.article(other.id), "Article \(other.number)")
+            return BookTarget(route: .article(other.id), label: "Article \(other.number)")
         }
         guard forward else { return nil }
         let all = content.questions(inPart: question.partID)
         guard let next = all.first(where: { $0.number > question.number }) else { return nil }
-        return (.question(next.id), "Question \(next.number)")
+        return BookTarget(route: .question(next.id), label: "Question \(next.number)")
     }
 
-    func goInBook(to target: (route: BookRoute, label: String)?) {
+    func goInBook(to target: BookTarget?) {
         guard let target else { return }
         switch target.route {
         case let .question(id):
