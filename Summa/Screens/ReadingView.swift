@@ -10,7 +10,6 @@ struct ReadingView: View {
     let articleID: String
     let part: Part
 
-    @State private var position = ScrollPosition(edge: .top)
     @State private var metrics = ScrollMetrics()
     @State private var reachedEnd = false
 
@@ -41,7 +40,6 @@ struct ReadingView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 28)
             }
-            .scrollPosition($position)
             .onScrollGeometryChange(for: ScrollMetrics.self) { geometry in
                 ScrollMetrics(
                     offset: geometry.contentOffset.y + geometry.contentInsets.top,
