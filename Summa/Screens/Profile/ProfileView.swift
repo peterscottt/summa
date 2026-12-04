@@ -38,23 +38,11 @@ struct ProfileView: View {
                 )
 
                 SectionLabelView(title: "Sharing").padding(.top, 16)
-                Button {
-                    profile.showsProgress.toggle()
-                } label: {
-                    HStack {
-                        Text("Share my streak and progress").font(Theme.serif(17))
-                        Spacer()
-                        SquareSwitchView(isOn: profile.showsProgress)
-                    }
+                Toggle("Share my streak and progress", isOn: $profile.showsProgress)
+                    .font(Theme.serif(17))
+                    .tint(Theme.green)
                     .frame(minHeight: 50)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Share my streak and progress")
-                .accessibilityValue(profile.showsProgress ? "On" : "Off")
-                .accessibilityAddTraits(.isButton)
-                .accessibilityIdentifier("profileShare")
+                    .accessibilityIdentifier("profileShare")
                 Text("When this is on, your streak and the number of articles you have finished are saved to your profile.")
                     .font(Theme.serif(14))
                     .foregroundStyle(Theme.quiet)

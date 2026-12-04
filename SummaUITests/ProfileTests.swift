@@ -105,15 +105,15 @@ final class ProfileTests: XCTestCase {
         signUp(name: "Thomas")
         openSettings()
         openProfile()
-        let share = app.buttons["profileShare"]
-        XCTAssertEqual(share.value as? String, "Off")
+        let share = app.switches["profileShare"]
+        XCTAssertEqual(share.value as? String, "0")
         share.tap()
-        XCTAssertEqual(share.value as? String, "On")
+        XCTAssertEqual(share.value as? String, "1")
         app.buttons["profileSave"].tap()
 
         XCTAssertTrue(app.buttons["settingsProfile"].waitForExistence(timeout: 5))
         openProfile()
-        XCTAssertEqual(app.buttons["profileShare"].value as? String, "On")
+        XCTAssertEqual(app.switches["profileShare"].value as? String, "1")
         app.buttons["profileCancel"].tap()
 
         // The choice is saved: it survives a relaunch.
@@ -121,6 +121,6 @@ final class ProfileTests: XCTestCase {
         launch([])
         openSettings()
         openProfile()
-        XCTAssertEqual(app.buttons["profileShare"].value as? String, "On")
+        XCTAssertEqual(app.switches["profileShare"].value as? String, "1")
     }
 }
