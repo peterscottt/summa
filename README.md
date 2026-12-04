@@ -13,15 +13,11 @@ The project file is built from `project.yml` by XcodeGen. After a file is added,
 
 ## Run the tests
 
-There are three sets of tests.
-
-**Logic tests (SummaKit).** These take seconds and need no Simulator:
-
-    cd SummaKit && swift test
-
-**UI tests and emulator tests.** These run in the Simulator. Find a simulator id with `xcrun simctl list devices available`, then:
+There are three sets of tests: logic tests, emulator tests and UI tests. All of them run in the Simulator. Find a simulator id with `xcrun simctl list devices available`, then:
 
     xcodebuild test -project Summa.xcodeproj -scheme Summa -destination 'platform=iOS Simulator,id=<simulator id>' -derivedDataPath build
+
+To run only the logic and emulator tests, which takes about a minute, add `-only-testing:SummaTests` to that command.
 
 Pick the simulator by id, not by name. Run only one `xcodebuild` at a time, and keep the Mac plugged in so it does not sleep during a run.
 
@@ -34,8 +30,9 @@ Tests never touch the real Firebase project.
 ## Where things are
 
 - `Summa/`: the SwiftUI app. One View per file.
-- `SummaKit/`: a Swift package with the logic (lessons, the session clock, the day boundary). It has no Firebase.
-- `SummaUITests/` and `SummaTests/`: the UI tests and the emulator tests.
+- `Summa/Models/`: the logic (lessons, the session clock, the day boundary). It has no views and no Firebase.
+- `SummaUITests/`: the UI tests.
+- `SummaTests/`: the logic tests and the emulator tests.
 - `Content/`: the lesson text the app ships with.
 - `docs/`: plans, the decisions log, and `agents-exceptions.md`, which lists every technique in the app that was not taught in class.
 - `AGENTS.md`: the course's code rules that the app target follows.
