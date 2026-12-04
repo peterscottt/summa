@@ -2,7 +2,7 @@
 
 Written 2026-11-30. Based on the code at commit `73252e5`.
 
-**Status, 2026-12-03:** FS-01 to FS-10 are built and committed, and FS-11's documents are updated. Everything was checked on the stand-in store and the Firebase Local Emulator. Nothing has been run against the live project yet: the hand test at the end of FS-11 is Peter's to do, and its result is not recorded.
+**Status, 2026-12-03:** FS-01 to FS-10 are built and committed, and FS-11's documents are updated. Everything was checked on the stand-in store and the Firebase Local Emulator. The hand test on the live project was started on 2026-12-04: steps 1 and 2 passed, steps 3 to 6 are not run yet (see FS-11).
 
 Rule from Peter (2026-11-30): Firebase is used for any database.
 
@@ -214,7 +214,15 @@ Update `CLAUDE.md` (the "No server, no sign-in" rule, the launch arguments, wher
 5. Delete the app, reinstall, sign in: progress, streak and bookmarks are back.
 6. Delete Account: the console shows nothing under that uid and the account is gone from Authentication.
 
-**Hand test result:** not run yet. Claude cannot type a password into the real sign-in or create accounts on the live project, so these six steps are Peter's. Write the result of each step here.
+**Hand test result (Peter, live project `summaapp-b3f3e`, 2026-12-04, iPhone 18 Pro Max simulator, build `f88b03a`):**
+
+Before the app could work, three things had to be set up in the Firebase console, all by Peter: Email/Password sign-in, the Firestore database (created as `(default)` in production mode), and the Security Rules (the text of `firestore.rules`, pasted and published). Until the database existed the app showed its "Could not load your reading" screen; Firestore's own reason was "Permission denied on the service".
+
+- Step 1, passed: Create Account, the display name, a finished session and a bookmark all worked.
+- Step 2, passed: the console shows `profiles/{uid}` with exactly five fields, `showsProgress` false and both counts 0; `users/{uid}` with the six settings fields; `sessions/2026-12-03` with `isDone` true after the session was finished; and documents in `answers` and `completions`. The bookmark (`bookmarks/I-II.3.2`) is confirmed in the app's own Firestore cache as accepted by the server; Peter has not yet looked at it in the console.
+- Steps 3 to 6: not run yet.
+
+Two things to know when checking the console: its list of sub-collections under a document does not always show every one (it listed `answers` and `completions` but not `sessions`, though a direct link to `sessions/2026-12-03` opened the document); and a session read before 3 AM is saved under the day before, as designed.
 
 **Gate 2: unit tests, emulator tests, full UI suite. Then the PR.**
 
