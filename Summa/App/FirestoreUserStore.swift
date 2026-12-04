@@ -14,9 +14,6 @@ import SummaKit
 ///   profiles/{uid}                   the public profile
 @MainActor
 final class FirestoreUserStore: UserStoring {
-    /// A Firestore document cannot be larger than 1 MB. Warn long before that.
-    static let engineStateWarningBytes = 500_000
-
     /// The reader's Firebase Auth id. Every path below starts from it.
     private let uid: String
 
@@ -113,9 +110,6 @@ final class FirestoreUserStore: UserStoring {
     }
 
     func saveSession(_ session: SessionEntry) async throws {
-        if let state = session.engineState, state.count > Self.engineStateWarningBytes {
-            print("😡 ERROR: The saved session for \(session.dayKey) is \(state.count) bytes. A Firestore document cannot be larger than 1 MB.")
-        }
         let data = try Firestore.Encoder().encode(session)
         try await sessions.document(session.dayKey).setData(data)
     }
