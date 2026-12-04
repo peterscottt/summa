@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Drag one bar to pick minutes a day. Used at signup and from Settings.
+/// Drag one slider to pick minutes a day. Used at signup and from Settings.
 struct PaceView: View {
     @Environment(AppModel.self) private var model
     let title: String
@@ -9,7 +9,7 @@ struct PaceView: View {
     let onBack: () -> Void
     let onDone: (Int) -> Void
 
-    @State private var minutes = 15
+    @State private var minutes = 15.0
 
     var body: some View {
         VStack(spacing: 0) {
@@ -32,7 +32,7 @@ struct PaceView: View {
                     .padding(.top, 20)
                     .accessibilityAddTraits(.isHeader)
                 VStack(spacing: 2) {
-                    Text("\(minutes)")
+                    Text("\(Int(minutes))")
                         .font(Theme.display(112))
                         .foregroundStyle(Theme.green)
                         .contentTransition(.numericText())
@@ -45,7 +45,7 @@ struct PaceView: View {
                 MinutesBarView(minutes: $minutes, range: 5...60)
                     .padding(.top, 22)
                 SectionLabelView(title: "Time to finish").padding(.top, 28)
-                Text(model.finishEstimate(minutesPerDay: minutes))
+                Text(model.finishEstimate(minutesPerDay: Int(minutes)))
                     .font(Theme.display(38))
                     .frame(maxWidth: .infinity)
                     .padding(.top, 16)
@@ -58,7 +58,7 @@ struct PaceView: View {
                 .foregroundStyle(Theme.quiet)
                 .padding(.bottom, 14)
             Button {
-                onDone(minutes)
+                onDone(Int(minutes))
             } label: {
                 ArrowLabelView(title: buttonTitle)
             }
@@ -71,6 +71,6 @@ struct PaceView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.eggshell.ignoresSafeArea())
         .animation(.snappy(duration: 0.15), value: minutes)
-        .onAppear { minutes = initialMinutes }
+        .onAppear { minutes = Double(initialMinutes) }
     }
 }

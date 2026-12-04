@@ -31,7 +31,7 @@ final class AppShellTests: XCTestCase {
         XCTAssertTrue(estimate.label.hasPrefix("About "), estimate.label)
         let before = estimate.label
         // A faster pace finishes sooner.
-        app.otherElements["minutesBar"].coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.25)).tap()
+        app.sliders["minutesBar"].adjust(toNormalizedSliderPosition: 0.95)
         XCTAssertNotEqual(estimate.label, before)
         app.buttons["paceDone"].tap()
 
@@ -88,7 +88,7 @@ final class AppShellTests: XCTestCase {
         XCTAssertTrue(pace.label.contains("15"), pace.label)
         pace.tap()
         XCTAssertTrue(app.buttons["paceDone"].waitForExistence(timeout: 5))
-        app.otherElements["minutesBar"].coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.25)).tap()
+        app.sliders["minutesBar"].adjust(toNormalizedSliderPosition: 0.95)
         app.buttons["paceDone"].tap()
         XCTAssertTrue(pace.waitForExistence(timeout: 5))
         XCTAssertFalse(pace.label.contains("15"), pace.label)

@@ -29,9 +29,9 @@ final class SessionFlowTests: XCTestCase {
     private func begin(minutes: Int) {
         app.buttons["todayButton"].tap()
         XCTAssertTrue(primary.waitForExistence(timeout: 5))
-        let bar = app.otherElements["minutesBar"]
+        let bar = app.sliders["minutesBar"]
         XCTAssertTrue(bar.waitForExistence(timeout: 5))
-        bar.coordinate(withNormalizedOffset: CGVector(dx: CGFloat(minutes) / 60, dy: 0.25)).tap()
+        bar.adjust(toNormalizedSliderPosition: CGFloat(minutes) / 60)
         typeIntention("patience")
         XCTAssertTrue(primary.isEnabled)
         primary.tap()
@@ -106,7 +106,7 @@ final class SessionFlowTests: XCTestCase {
         // The pace chosen at signup is shown as a reminder; the minutes still start blank.
         XCTAssertEqual(app.staticTexts["paceGoal"].label, "Your goal is 15 minutes a day")
 
-        app.otherElements["minutesBar"].coordinate(withNormalizedOffset: CGVector(dx: 10.0 / 60, dy: 0.25)).tap()
+        app.sliders["minutesBar"].adjust(toNormalizedSliderPosition: 10.0 / 60)
         XCTAssertFalse(primary.isEnabled, "Minutes alone must not unlock Begin")
 
         typeIntention("patience")

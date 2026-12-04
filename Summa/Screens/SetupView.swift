@@ -10,7 +10,7 @@ struct SetupView: View {
     }
 
     @Environment(AppModel.self) private var model
-    @State private var minutes = 0
+    @State private var minutes = 0.0
     @State private var intention = ""
     @FocusState private var intentionFocused: Bool
 
@@ -29,7 +29,7 @@ struct SetupView: View {
                     }
                     SectionLabelView(title: "Time").padding(.top, 30)
                     HStack(alignment: .firstTextBaseline, spacing: 12) {
-                        Text("\(minutes)")
+                        Text("\(Int(minutes))")
                             .font(Theme.display(96))
                             .foregroundStyle(minutes == 0 ? Theme.quiet : Theme.text)
                             .contentTransition(.numericText())
@@ -84,7 +84,7 @@ struct SetupView: View {
             }
             Button {
                 intentionFocused = false
-                model.begin(minutes: minutes, intention: intention)
+                model.begin(minutes: Int(minutes),intention: intention)
             } label: {
                 ArrowLabelView(title: "Begin")
             }
@@ -100,6 +100,6 @@ struct SetupView: View {
     }
 
     private var canBegin: Bool {
-        return SessionEngine.canStart(minutes: minutes, intention: intention)
+        return SessionEngine.canStart(minutes: Int(minutes),intention: intention)
     }
 }

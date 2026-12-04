@@ -35,7 +35,6 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 - `AttributedString`: this is text that can carry colors and links for parts of a sentence.
 - `ScrollPosition`: this lets the code read and set where a scroll view is scrolled to.
 - `UserNotifications`: this asks permission for, and schedules, the daily reminder.
-- `DragGesture`: this detects a finger dragging sideways, for swiping between articles.
 - `Set`: a collection that holds each value only once, used where order does not matter.
 - `UserDefaults` used to read launch arguments: the testing flags such as `-resetStore YES` are read from it at startup.
 - `@Binding`: a view's two-way link to a value its parent owns.
@@ -85,3 +84,4 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 - Delete Account (`user.delete()` and `AuthErrorCode.requiresRecentLogin`): this erases the reader's data and then the Firebase account, and handles the error Firebase gives when the sign-in is too old.
 - Security Rules past the base rule (`hasOnly`, `.size()`): a reader can only touch documents under their own id, and a profile can only hold five named fields.
 - Swift Testing extras (`@Suite`, `.serialized`, `try #require`, `Issue.record`, `@testable import`, `#filePath`): the Firestore tests only run when the emulator is up, and one at a time so they do not share a sign-in.
+- `Slider(value:in:step:)`: the `step:` label is not on the learned list; it makes the minutes slider move 5 minutes at a time.

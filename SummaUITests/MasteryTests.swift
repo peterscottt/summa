@@ -37,7 +37,7 @@ final class MasteryTests: XCTestCase {
         app.buttons["tab-map"].tap()
         app.buttons["todayButton"].tap()
         XCTAssertTrue(primary.waitForExistence(timeout: 5))
-        app.otherElements["minutesBar"].coordinate(withNormalizedOffset: CGVector(dx: 5.0 / 60, dy: 0.25)).tap()
+        app.sliders["minutesBar"].adjust(toNormalizedSliderPosition: 5.0 / 60)
         let field = app.textFields["intentionField"]
         for _ in 0..<3 {
             field.tap()

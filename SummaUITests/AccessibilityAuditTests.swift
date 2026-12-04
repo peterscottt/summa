@@ -137,9 +137,9 @@ final class AccessibilityAuditTests: XCTestCase {
 
         app.buttons["todayButton"].tap()
         XCTAssertTrue(primary.waitForExistence(timeout: 5))
-        let bar = app.otherElements["minutesBar"]
+        let bar = app.sliders["minutesBar"]
         XCTAssertTrue(bar.waitForExistence(timeout: 5))
-        bar.coordinate(withNormalizedOffset: CGVector(dx: 5.0 / 60, dy: 0.25)).tap()
+        bar.adjust(toNormalizedSliderPosition: 5.0 / 60)
         audit("Setup minutes and intention")
         typeIntention("patience")
         primary.tap()

@@ -47,15 +47,11 @@ final class LargeTextScreenshots: XCTestCase {
 
         app.buttons["todayButton"].tap()
         XCTAssertTrue(primary.waitForExistence(timeout: 5))
-        let bar = app.otherElements["minutesBar"]
+        let bar = app.sliders["minutesBar"]
         XCTAssertTrue(bar.waitForExistence(timeout: 5))
         // At large sizes the bar sits under the pinned Begin button until the page is scrolled.
         if bar.frame.maxY > 600 { app.swipeUp(); usleep(800_000) }
-        let window = app.windows.firstMatch.frame
-        let target = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(
-            dx: (bar.frame.minX + bar.frame.width * 5.0 / 60) / window.width,
-            dy: (bar.frame.minY + 14) / window.height))
-        target.tap()
+        bar.adjust(toNormalizedSliderPosition: 5.0 / 60)
         usleep(500_000)
         let field = app.textFields["intentionField"]
         for _ in 0..<3 {
