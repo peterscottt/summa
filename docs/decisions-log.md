@@ -174,3 +174,7 @@ CLS-04: the 16 large-text screenshots were compared with the baseline pixel by p
 ## 2026-12-04: Class techniques, CLS-07 and CLS-08
 
 CLS-07: eight UI test classes used `XCUIApplication!`, not the seven the PRD counts; all eight were changed. In `SummaDayTests` the two calendars were file-level constants, which cannot use `try`, so each test now makes its own calendar; the checks are the same. The four `defer { try? … }` lines in `LocalUserStoreTests` call a new `removeFile(at:)` helper that prints an error if deleting fails. CLS-07 was checked with the SummaKit tests and a test build only; the UI suite for it runs in Gate 1. CLS-08: `return` was added in 39 places, each change being that one word. `QuizType.sortIndex` used a `switch` as its value; Fable added `return` to its three cases directly.
+
+## 2026-12-04: Class techniques, Gate 1 passed
+
+One full run at commit `903c1a5` on the iPhone 18 Pro simulator, on AC power: SummaKit 85 passed, emulator tests 15 passed in 2 suites, UI suite 29 run with 0 failures. The 16 large-text screenshots match the CLS-01 baseline pixel for pixel outside the status bar clock.
