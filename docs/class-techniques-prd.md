@@ -25,13 +25,13 @@ This PRD changes how a few controls look. That reverses part of the 2026-11-30 d
 | # | Question | Answer |
 |---|---|---|
 | 1 | Does "Design wins" still hold for small controls? | Split it. Design wins for the buttons, tab bar and fonts. Built-in controls win for the switch, the minutes bar, the icons and the sheets. |
-| 2 | Raise the iOS target from 18 to 26? | No. Stay on 18. Glass buttons and `Button(role: .confirm)` stay out of scope. |
+| 2 | Raise the iOS target from 18 to 26? | No. Stay on 18. Glass buttons and `Button(role: .confirm)` stay out of scope. **Changed 2026-12-04: Yes, raise to 26.** |
 | 3 | When does this work happen? | All after the showcase (Friday 2026-12-04, 3 PM). No code changes before it. |
 | 4 | Delete the swipe gestures? | Yes. The decks teach `.swipeActions` (swipe a list row to delete), not `DragGesture`. Buttons already do each job. |
 | 5 | Minutes bar | `Slider`. If the UI tests turn flaky, fall back to `Stepper` as CLS-13 says. |
 | 6 | Citation search | Rewrite with `split`. The feature stays. |
 | 7 | The 80 or so one-line loops | Rewrite the four hardest. Learn the rest. |
-| 8 | Phase 3 optional swaps (CLS-17 to CLS-22) | Skip for now. Decide after Phases 1 and 2 are seen. |
+| 8 | Phase 3 optional swaps (CLS-17 to CLS-22) | Skip for now. Decide after Phases 1 and 2 are seen. **Changed 2026-12-04: do CLS-17, 18, 19, 20 and 22 on branch `class-techniques-2`. CLS-21 (the Book's navigation bar) is still not started.** |
 
 What these answers mean for the tickets:
 - CLS-01 to CLS-16 and CLS-23 are in scope.

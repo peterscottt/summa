@@ -18,7 +18,7 @@ iPhone app that serves the Summa Theologiae as daily lessons with a Screen Time 
 - `scripts/`: text pipeline scripts. Raw downloads go in `scripts/raw/` and are never edited by hand.
 
 ## Rules
-- iOS 18 and up. Firebase is the only server: email and password sign-in, and Cloud Firestore for everything a reader saves (`docs/firestore-prd.md`). No other server.
+- iOS 26 and up (raised from 18 on 2026-12-04 so the course's iOS 26 controls can be used). Firebase is the only server: email and password sign-in, and Cloud Firestore for everything a reader saves (`docs/firestore-prd.md`). No other server.
 - `Summa/GoogleService-Info.plist` is not in Git. A fresh clone does not build until Peter's copy is put in `Summa/`. Never print, paste or commit it.
 - Tests never touch the real Firebase project. UI tests pass `-localStore YES`; account and store tests use the emulator. Start it from the repo folder with `PATH=/opt/homebrew/opt/openjdk@21/bin:$HOME/.npm-global/bin:$PATH firebase emulators:start --only auth,firestore --project demo-summa`.
 - Never loosen the Security Rules, and never publish them for Peter.

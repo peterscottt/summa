@@ -7,7 +7,7 @@ A reader signs in once. After that the app works with no connection.
 
 Put your own copy of `GoogleService-Info.plist` in the `Summa/` folder, next to `ContentView.swift`. The file comes from the Firebase console. It is not in Git and must never be committed.
 
-Then open `Summa.xcodeproj` in Xcode. The app needs iOS 18 or later.
+Then open `Summa.xcodeproj` in Xcode. The app needs iOS 26 or later.
 
 The project file is built from `project.yml` by XcodeGen. After a file is added, moved or deleted, install XcodeGen (`brew install xcodegen`), run `xcodegen generate` from the repo folder, and commit the new `Summa.xcodeproj`.
 
