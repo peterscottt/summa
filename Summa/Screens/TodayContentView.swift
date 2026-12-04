@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// The middle of the Today screen: the question, the streak, the rose window and the footer.

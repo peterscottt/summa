@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// At accessibility sizes the card can be taller than the space, so it scrolls.

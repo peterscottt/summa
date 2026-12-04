@@ -1,7 +1,6 @@
 import FirebaseAuth
 import FirebaseFirestore
 import Foundation
-import SummaKit
 import Testing
 @testable import Summa
 

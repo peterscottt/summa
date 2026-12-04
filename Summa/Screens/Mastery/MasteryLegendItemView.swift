@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// One entry in the legend: a diamond and its name.

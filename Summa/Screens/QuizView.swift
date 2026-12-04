@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// One quiz question. Before an answer is checked it shows three choices.

@@ -1,6 +1,5 @@
 import FirebaseFirestore
 import Foundation
-import SummaKit
 
 /// The real store: the reader's saved data in Cloud Firestore, under their own id.
 /// It has the same functions as `LocalUserStore`, so `AppModel` cannot tell them apart.

@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// After checking: right or wrong, every option marked, the source line, and why.

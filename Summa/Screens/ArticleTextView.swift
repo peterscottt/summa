@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// The text of one part of an article, set the same way in lessons and in the Book.

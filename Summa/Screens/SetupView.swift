@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// Minutes and intention. Both start blank every day, and Begin stays locked

@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// One question from an article's quiz, or its feedback once a choice is made.

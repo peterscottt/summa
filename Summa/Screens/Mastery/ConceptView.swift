@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 struct ConceptView: View {

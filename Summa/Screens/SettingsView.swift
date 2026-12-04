@@ -1,5 +1,4 @@
 import FirebaseAuth
-import SummaKit
 import SwiftUI
 
 struct SettingsView: View {

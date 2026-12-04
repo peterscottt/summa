@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// The reading page for one step of an article: objections, answer, or replies.

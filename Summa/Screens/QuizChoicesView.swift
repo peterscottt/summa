@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// Before checking: the options to choose from. Tapping one selects it.

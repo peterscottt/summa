@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// One article in a question: number, title, and whether it is read or today's lesson.

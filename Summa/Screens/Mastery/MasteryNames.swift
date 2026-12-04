@@ -1,5 +1,4 @@
 import Foundation
-import SummaKit
 
 extension MasteryLevel {
     var name: String {

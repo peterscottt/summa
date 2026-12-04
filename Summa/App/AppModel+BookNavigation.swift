@@ -1,5 +1,4 @@
 import Foundation
-import SummaKit
 
 /// Moving between questions and articles in the Book tab. The Book's
 /// next and previous links use these.

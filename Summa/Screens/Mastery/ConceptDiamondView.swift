@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// A concept's diamond in one of the four states.

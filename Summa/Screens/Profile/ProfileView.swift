@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// Edits the reader's profile. The screen edits its own copy, so Cancel needs no extra code.

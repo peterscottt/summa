@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// One term card, drawn as the top of a small stack.

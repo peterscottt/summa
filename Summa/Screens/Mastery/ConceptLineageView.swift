@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// What this concept builds on, and what it leads to.

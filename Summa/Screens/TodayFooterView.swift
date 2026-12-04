@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// The bottom of the Today screen: the article's title and Begin, or "Come back tomorrow."

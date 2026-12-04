@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// One question in a part: number, title, how much is read, and its status.

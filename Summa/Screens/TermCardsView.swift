@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// The key term cards shown before reading. Next term by button.

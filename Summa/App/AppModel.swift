@@ -1,6 +1,5 @@
 import Foundation
 import Observation
-import SummaKit
 
 /// Glue between the session engine, the bundled content and the saved data.
 /// Every change is made here in memory first, so the screen updates at once, and is then saved to the store in the background.

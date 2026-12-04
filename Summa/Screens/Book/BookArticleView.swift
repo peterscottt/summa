@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// The whole article on one scrolling page. No steps, no quiz, no tab bar.

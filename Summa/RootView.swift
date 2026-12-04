@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// Today's screen, with the lesson flow sliding over it.

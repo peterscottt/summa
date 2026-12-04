@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 struct BookQuestionView: View {

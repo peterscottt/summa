@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// The fan drawing, in the design's 342 by 430 box.

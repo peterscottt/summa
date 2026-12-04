@@ -1,7 +1,6 @@
 import FirebaseAuth
 import FirebaseFirestore
 import Foundation
-import SummaKit
 @testable import Summa
 
 /// Thrown when the host app was not started with `-firebaseEmulator YES`.
