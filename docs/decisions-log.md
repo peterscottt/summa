@@ -196,3 +196,16 @@ One full run at commit `903c1a5` on the iPhone 18 Pro simulator, on AC power: Su
 - Rebase: while this work ran, four commits landed on `claude/firestore-aaba55` (FS-11 hand-test records and "FS-05: Make Create Account a full button"). `class-techniques` was rebased onto `3464f9d` before anything was pushed. The only conflicts were in this file, where both sides had added entries; both were kept.
 - Final gate, 10:45 to 11:05 on the rebased branch, iPhone 18 Pro simulator, no sleep in the power log during the run (on battery, lid open): SummaKit 85 passed, emulator tests 15 passed in 2 suites, UI suite 28 run with 0 failures. The 16 screenshots match the Gate 2 set pixel for pixel outside the status bar clock. The seven greps in section 7 of the PRD print nothing, and `GeometryReader` is left only in `TodayView` and `SkillTreeView`.
 - Not done, for Peter: try the reminder switch with notifications refused; swipe the profile sheet down and check nothing is saved; decide whether UI tests should set the slider exactly (they ask for 5 minutes and get 10).
+
+## 2026-12-04: Dead code cleanup (TRIM-02 to TRIM-06)
+
+Peter approved removing code the app never uses, the Screen Time lock leftovers included. Done on branch `trim-dead-code`, cut from `class-techniques` at `49dd4bc`, in its own worktree, because another session had uncommitted CLS-14 work and a test run going in the `class-techniques` worktree.
+
+- TRIM-02: `AppModel.lastError` was set in eight places and read nowhere. Each place already prints a `😡 ERROR:` line, which stays.
+- TRIM-03: the 500,000-byte warning in `FirestoreUserStore.saveSession` is gone. The saved engine is a few hundred bytes.
+- TRIM-04: `SessionEngine.plannedArticles` and `ReaderSettings.measuredWordsPerMinute` are gone, with the one test and four test lines that existed only for them. The settings tests still save and read back `startDate`, so no other field was swapped in.
+- TRIM-05: `isBookmarked` is gone. The two tests that called it now check `bookmarkIDs().contains(...)`.
+- TRIM-06: `ReaderSettings.lockOn`, `SessionEngine.isUnlockEarned` and the `sessionDone(unlockEarned:)` event are gone. The test `unlockIsEarnedTheMomentMinutesFillAfterOneArticle` is now `minutesFillWhileTheSecondArticleIsInProgress` and checks `minutesFilled`. `docs/firestore-prd.md` section 9 still says `lockOn` moves to Firestore; that line is history and was left as written. A settings document already saved with `lockOn` or `measuredWordsPerMinute` still loads, because fields the struct does not name are ignored.
+- Kept on purpose: `session(for:)`, which about 20 test lines use to set up a day, and `secondsSpent` and `questionVersion`, which are facts in the saved records.
+- Not done yet: TRIM-01 (the unused `minutesLeft` on `LessonHeaderView`), which waits for CLS-14 because both change that file.
+- Checked: SummaKit 84 passed (85 less the deleted test). Not checked: the app target has not been built with these changes, and the emulator and UI tests have not been run, because `xcodebuild` was in use by the other session.
