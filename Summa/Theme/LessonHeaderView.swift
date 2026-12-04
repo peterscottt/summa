@@ -1,9 +1,16 @@
 import SwiftUI
 
-/// Close button and a centre slot. The top of every lesson screen.
-struct LessonHeaderView<Center: View>: View {
+/// Close button and, in the middle, the row of step diamonds. The top of every lesson screen.
+struct LessonHeaderView: View {
     let onClose: () -> Void
-    @ViewBuilder var center: Center
+    /// How many diamonds to show in the middle. Zero shows none.
+    var stepCount = 0
+    /// Zero-based index of the current step.
+    var currentStep = 0
+    /// True draws a line between the diamonds.
+    var connected = false
+    /// What VoiceOver reads for the diamonds.
+    var stepLabel = ""
 
     var body: some View {
         HStack {
@@ -18,7 +25,9 @@ struct LessonHeaderView<Center: View>: View {
             }
             .accessibilityLabel("Close lesson")
             Spacer(minLength: 0)
-            center
+            if stepCount > 0 {
+                StepDiamondsView(count: stepCount, current: currentStep, connected: connected, label: stepLabel)
+            }
             Spacer(minLength: 0)
             Color.clear
                 .frame(width: 52, height: 44)

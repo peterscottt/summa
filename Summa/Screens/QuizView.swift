@@ -18,7 +18,7 @@ struct QuizView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            LessonHeaderView(onClose: model.closeSession) { EmptyView() }
+            LessonHeaderView(onClose: model.closeSession)
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     if chosen == nil, let article = model.content.article(question.articleID) {

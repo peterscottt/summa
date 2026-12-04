@@ -9,7 +9,7 @@ struct HandoffView: View {
         let next = model.content.article(nextArticleID)
         let done = model.engine.finishedArticleIDs.count
         VStack(spacing: 0) {
-            LessonHeaderView(onClose: model.closeSession) { EmptyView() }
+            LessonHeaderView(onClose: model.closeSession)
             Spacer()
             VStack(alignment: .leading, spacing: 0) {
                 Text(done == 1 ? "1 article read" : "\(done) articles read")
