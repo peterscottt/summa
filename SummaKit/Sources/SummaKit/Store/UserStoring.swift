@@ -70,7 +70,7 @@ public protocol UserStoring: AnyObject {
 extension UserStoring {
     /// All answers in the plain form the review queue reads.
     public func answerSummaries() async throws -> [AnswerSummary] {
-        try await answers().map {
+        return try await answers().map {
             AnswerSummary(
                 questionID: $0.questionID,
                 isCorrect: $0.isCorrect,
@@ -81,6 +81,6 @@ extension UserStoring {
     }
 
     public func isBookmarked(_ id: String) async throws -> Bool {
-        try await bookmarkIDs().contains(id)
+        return try await bookmarkIDs().contains(id)
     }
 }

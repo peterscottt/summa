@@ -129,56 +129,56 @@ public struct ContentStore: Sendable {
     // MARK: Loading
 
     public static func load(data: Data) throws -> ContentStore {
-        try ContentStore(bundle: JSONDecoder().decode(ContentBundle.self, from: data))
+        return try ContentStore(bundle: JSONDecoder().decode(ContentBundle.self, from: data))
     }
 
     public static func load(url: URL) throws -> ContentStore {
-        try load(data: Data(contentsOf: url))
+        return try load(data: Data(contentsOf: url))
     }
 
     // MARK: Lookups
 
     public func article(_ id: String) -> Article? {
-        articlesByID[id]
+        return articlesByID[id]
     }
 
     public func question(_ id: String) -> Question? {
-        bundle.questions.first { $0.id == id }
+        return bundle.questions.first { $0.id == id }
     }
 
     /// Questions of a part in order.
     public func questions(inPart partID: String) -> [Question] {
-        bundle.questions.filter { $0.partID == partID }.sorted { $0.number < $1.number }
+        return bundle.questions.filter { $0.partID == partID }.sorted { $0.number < $1.number }
     }
 
     /// Articles of a question in order.
     public func articles(inQuestion questionID: String) -> [Article] {
-        bundle.articles.filter { $0.questionID == questionID }.sorted { $0.number < $1.number }
+        return bundle.articles.filter { $0.questionID == questionID }.sorted { $0.number < $1.number }
     }
 
     /// Passages of an article in reading order.
     public func passages(forArticle id: String) -> [Passage] {
-        passagesByArticle[id] ?? []
+        return passagesByArticle[id] ?? []
     }
 
     /// The term cards shown before reading, in order.
     public func keyTerms(forArticle id: String) -> [Term] {
-        (keyTermIDsByArticle[id] ?? []).compactMap { termsByID[$0] }
+        return (keyTermIDsByArticle[id] ?? []).compactMap { termsByID[$0] }
     }
 
     /// The article's live questions, ordered says, means, argues.
     public func quiz(forArticle id: String) -> [QuizQuestion] {
-        quizByArticle[id] ?? []
+        return quizByArticle[id] ?? []
     }
 
     // MARK: Concepts
 
     public func concept(_ id: String) -> Concept? {
-        bundle.concepts.first { $0.id == id }
+        return bundle.concepts.first { $0.id == id }
     }
 
     public func term(_ id: String) -> Term? {
-        termsByID[id]
+        return termsByID[id]
     }
 
     /// Branch names in the order they first appear.
@@ -188,12 +188,12 @@ public struct ContentStore: Sendable {
     }
 
     public func concepts(inBranch branch: String) -> [Concept] {
-        bundle.concepts.filter { $0.branch == branch }
+        return bundle.concepts.filter { $0.branch == branch }
     }
 
     /// Concepts that build directly on this one.
     public func children(ofConcept id: String) -> [Concept] {
-        bundle.concepts.filter { $0.parentIDs.contains(id) }
+        return bundle.concepts.filter { $0.parentIDs.contains(id) }
     }
 
     /// The articles where the concept is a key term, in book order.
@@ -204,17 +204,17 @@ public struct ContentStore: Sendable {
 
     /// A live quiz question by id. Retired questions are not returned.
     public func quizQuestion(_ id: String) -> QuizQuestion? {
-        bundle.quizQuestions.first { $0.id == id && $0.status != .retired }
+        return bundle.quizQuestions.first { $0.id == id && $0.status != .retired }
     }
 
     /// The real text a pointer refers to.
     public func text(at pointer: TextPointer) throws -> String {
-        try Self.resolve(pointer, in: passagesByID)
+        return try Self.resolve(pointer, in: passagesByID)
     }
 
     /// Lesson articles of a section in the order they are served.
     public func lessonArticles(section: String) -> [Article] {
-        bundle.readingOrder
+        return bundle.readingOrder
             .filter { $0.section == section }
             .sorted { $0.order < $1.order }
             .compactMap { articlesByID[$0.articleID] }
@@ -222,7 +222,7 @@ public struct ContentStore: Sendable {
 
     /// The first lesson article of a section that is not in `finished`.
     public func nextArticle(section: String, finished: Set<String>) -> Article? {
-        lessonArticles(section: section).first { !finished.contains($0.id) }
+        return lessonArticles(section: section).first { !finished.contains($0.id) }
     }
 
     // MARK: Helpers

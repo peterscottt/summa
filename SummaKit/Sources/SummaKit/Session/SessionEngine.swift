@@ -68,35 +68,35 @@ public struct SessionEngine: Codable, Hashable, Sendable {
     // MARK: Read-only state
 
     public var goalSeconds: Double {
-        Double(minutesSet * 60)
+        return Double(minutesSet * 60)
     }
 
     public var isClockRunning: Bool {
-        step != .setup && step != .done
+        return step != .setup && step != .done
     }
 
     public var minutesFilled: Bool {
-        step != .setup && activeSeconds >= goalSeconds
+        return step != .setup && activeSeconds >= goalSeconds
     }
 
     /// The unlock rule: minutes filled and at least one article finished.
     public var isUnlockEarned: Bool {
-        minutesFilled && !finishedArticleIDs.isEmpty
+        return minutesFilled && !finishedArticleIDs.isEmpty
     }
 
     /// Whole minutes left in today's session, rounded up. Shown in the top bar.
     public var minutesLeft: Int {
-        Int((max(0, goalSeconds - activeSeconds) / 60).rounded(.up))
+        return Int((max(0, goalSeconds - activeSeconds) / 60).rounded(.up))
     }
 
     /// A session is 5 to 60 minutes, in steps of 5.
     public static func clampMinutes(_ minutes: Int) -> Int {
-        min(maximumMinutes, max(minimumMinutes, (minutes / minuteStep) * minuteStep))
+        return min(maximumMinutes, max(minimumMinutes, (minutes / minuteStep) * minuteStep))
     }
 
     /// Begin stays locked until minutes are set and an intention is typed.
     public static func canStart(minutes: Int, intention: String) -> Bool {
-        minutes >= minimumMinutes
+        return minutes >= minimumMinutes
             && !intention.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 

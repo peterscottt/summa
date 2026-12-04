@@ -170,3 +170,7 @@ Peter chose to start the CLS tickets before the showcase, in a separate worktree
 ## 2026-12-04: Class techniques, CLS-04 and CLS-09
 
 CLS-04: the 16 large-text screenshots were compared with the baseline pixel by pixel. Every difference is inside the status bar clock (x 176 to 313, y 77 to 116); the rest of each image is identical. CLS-09: the PRD says to add `GoogleService-Info.plist` to "both `Summa/` folders". This repo has one `Summa/` folder, so the README names that one. Fable wrote the README directly instead of handing it to an executor, because it is a short document and no code.
+
+## 2026-12-04: Class techniques, CLS-07 and CLS-08
+
+CLS-07: eight UI test classes used `XCUIApplication!`, not the seven the PRD counts; all eight were changed. In `SummaDayTests` the two calendars were file-level constants, which cannot use `try`, so each test now makes its own calendar; the checks are the same. The four `defer { try? … }` lines in `LocalUserStoreTests` call a new `removeFile(at:)` helper that prints an error if deleting fails. CLS-07 was checked with the SummaKit tests and a test build only; the UI suite for it runs in Gate 1. CLS-08: `return` was added in 39 places, each change being that one word. `QuizType.sortIndex` used a `switch` as its value; Fable added `return` to its three cases directly.

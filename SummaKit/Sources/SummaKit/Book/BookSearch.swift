@@ -14,7 +14,7 @@ public struct BookSearchResult: Hashable, Sendable, Identifiable {
     /// The text around the match. Empty for a citation or a title match.
     public var snippet: String
 
-    public var id: String { articleID + "#" + (passageID ?? "") }
+    public var id: String { return articleID + "#" + (passageID ?? "") }
 }
 
 /// Search in the Book by word or by citation.
