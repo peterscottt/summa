@@ -41,7 +41,11 @@ struct BookQuestionView: View {
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("article-\(article.id)")
                     }
-                    QuestionNeighboursView(question: question)
+                    NeighboursView(
+                        previous: model.neighbourTarget(of: question, forward: false),
+                        next: model.neighbourTarget(of: question, forward: true)
+                    )
+                    .padding(.top, 14)
                 }
                 .padding(.horizontal, Theme.pagePadding)
                 .padding(.top, 12)

@@ -1,13 +1,12 @@
 import SwiftUI
 
-/// Links to the article before and after this one, or on to the next question.
-struct ArticleNeighboursView: View {
-    let article: Article?
+/// Links to the page before and after this one in the Book.
+struct NeighboursView: View {
+    let previous: BookTarget?
+    let next: BookTarget?
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        let previous = model.neighbourRoute(of: article, forward: false)
-        let next = model.neighbourRoute(of: article, forward: true)
         HStack {
             if let previous {
                 Button {
@@ -40,6 +39,5 @@ struct ArticleNeighboursView: View {
         .buttonStyle(.plain)
         .font(Theme.serif(14, weight: .semibold))
         .foregroundStyle(Theme.green)
-        .padding(.top, 26)
     }
 }

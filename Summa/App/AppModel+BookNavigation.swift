@@ -9,6 +9,12 @@ extension AppModel {
         return forward ? all.first { $0.number > question.number } : all.last { $0.number < question.number }
     }
 
+    /// The question before or after this one, as a place the Book can go to.
+    func neighbourTarget(of question: Question?, forward: Bool) -> BookTarget? {
+        guard let neighbour = neighbourQuestion(of: question, forward: forward) else { return nil }
+        return BookTarget(route: .question(neighbour.id), label: "Question \(neighbour.number)")
+    }
+
     /// The article before or after this one in its question. After the last
     /// article, the next question's page; nothing before the first.
     func neighbourRoute(of article: Article?, forward: Bool) -> BookTarget? {
