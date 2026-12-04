@@ -386,3 +386,89 @@ private func startedWithReview(_ ids: [String], _ content: ContentStore, finishe
     #expect(content.quizQuestion("A1.says")?.articleID == "A1")
     #expect(content.quizQuestion("nope") == nil)
 }
+
+// MARK: Keep reading after the session is done
+
+/// A 5-minute session whose first article used up the minutes.
+private func doneAfterOneArticle(_ content: ContentStore) -> SessionEngine {
+    var engine = started(5, content)
+    engine.tick(300)
+    finishArticle(&engine, content)
+    return engine
+}
+
+@Test func keepReadingOpensTheNextArticleAndTheDayStaysDone() throws {
+    let content = try makeContent()
+    var engine = doneAfterOneArticle(content)
+    #expect(engine.step == .done)
+    #expect(engine.isDayDone)
+
+    engine.keepReading(content: content, finishedBefore: ["A1"])
+    #expect(engine.step == .terms(articleID: "A2", index: 0))
+    #expect(engine.isDayDone)
+    #expect(engine.isClockRunning)
+    // The minutes and the intention are the ones set at the start of the day.
+    #expect(engine.minutesSet == 5)
+    #expect(engine.intention == "For patience")
+}
+
+@Test func anExtraArticleCountsAndEndsAfterOneArticle() throws {
+    let content = try makeContent()
+    var engine = doneAfterOneArticle(content)
+    engine.keepReading(content: content, finishedBefore: ["A1"])
+    engine.tick(120)
+    let events = finishArticle(&engine, content, finishedBefore: ["A1"])
+    #expect(events.suffix(2) == [
+        .articleFinished(articleID: "A2", secondsSpent: 120),
+        .sessionDone(unlockEarned: true),
+    ])
+    #expect(engine.step == .done)
+    #expect(engine.finishedArticleIDs == ["A1", "A2"])
+    #expect(engine.activeSeconds == 420)
+    #expect(!engine.sectionFinished)
+}
+
+@Test func keepReadingDoesNothingBeforeTheSessionIsDone() throws {
+    let content = try makeContent()
+    var engine = SessionEngine(section: "s")
+    engine.keepReading(content: content, finishedBefore: [])
+    #expect(engine.step == .setup)
+    #expect(!engine.isDayDone)
+
+    engine = started(60, content)
+    engine.keepReading(content: content, finishedBefore: [])
+    #expect(engine.step == .terms(articleID: "A1", index: 0))
+    #expect(!engine.isDayDone)
+}
+
+@Test func keepReadingToTheLastArticleFinishesTheSection() throws {
+    let content = try makeContent()
+    var engine = doneAfterOneArticle(content)
+    engine.keepReading(content: content, finishedBefore: ["A1"])
+    finishArticle(&engine, content, finishedBefore: ["A1"])
+    engine.keepReading(content: content, finishedBefore: ["A1", "A2"])
+    #expect(engine.step == .objections(articleID: "A3"))
+    finishArticle(&engine, content, finishedBefore: ["A1", "A2"])
+    #expect(engine.step == .done)
+    #expect(engine.sectionFinished)
+
+    // Nothing is left, so the button would do nothing.
+    engine.keepReading(content: content, finishedBefore: ["A1", "A2", "A3"])
+    #expect(engine.step == .done)
+}
+
+@Test func anExtraArticleSurvivesSavingAndASessionSavedBeforeThisStillReads() throws {
+    let content = try makeContent()
+    // A done session that never kept reading is saved exactly as it was before this existed.
+    let done = doneAfterOneArticle(content)
+    let oldData = try JSONEncoder().encode(done)
+    #expect(!String(decoding: oldData, as: UTF8.self).contains("isReadingExtra"))
+    var engine = try JSONDecoder().decode(SessionEngine.self, from: oldData)
+    #expect(engine.isDayDone)
+
+    engine.keepReading(content: content, finishedBefore: ["A1"])
+    let restored = try JSONDecoder().decode(SessionEngine.self, from: JSONEncoder().encode(engine))
+    #expect(restored == engine)
+    #expect(restored.isDayDone)
+    #expect(restored.step == .terms(articleID: "A2", index: 0))
+}

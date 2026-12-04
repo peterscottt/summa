@@ -139,7 +139,37 @@ final class SessionFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["todayLabel"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["todayLabel"].label.lowercased(), "done today · next")
         XCTAssertTrue(app.staticTexts["1-day streak"].exists)
-        XCTAssertFalse(app.buttons["todayButton"].exists)
+        XCTAssertEqual(app.buttons["todayButton"].label, "Keep reading")
+    }
+
+    func testReaderCanKeepReadingAfterTheSessionIsDone() {
+        launch(reset: true, clockSpeed: 200)
+        begin(minutes: 5)
+        XCTAssertEqual(walkArticle(), .done)
+        primary.tap()
+        XCTAssertTrue(app.staticTexts["todayLabel"].waitForExistence(timeout: 5))
+
+        // Keep reading goes straight into the next article, with no minutes or intention to set.
+        app.buttons["todayButton"].tap()
+        XCTAssertFalse(app.otherElements["minutesBar"].waitForExistence(timeout: 2))
+
+        // Leaving halfway and relaunching: today is still done, and the article is picked up again.
+        sleep(1)
+        app.terminate()
+        launch(reset: false, clockSpeed: 200)
+        XCTAssertEqual(app.staticTexts["todayLabel"].label.lowercased(), "done today · next")
+        XCTAssertTrue(app.staticTexts["1-day streak"].exists)
+        XCTAssertEqual(app.buttons["todayButton"].label, "Continue")
+        app.buttons["todayButton"].tap()
+
+        // One extra article, then Done again. The streak is still one day.
+        XCTAssertEqual(walkArticle(), .done)
+        XCTAssertEqual(app.staticTexts["doneHeadline"].label.lowercased(), "2 articles read")
+        primary.tap()
+        XCTAssertTrue(app.staticTexts["todayLabel"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["todayLabel"].label.lowercased(), "done today · next")
+        XCTAssertTrue(app.staticTexts["1-day streak"].exists)
+        XCTAssertEqual(app.buttons["todayButton"].label, "Keep reading")
     }
 
     func testReaderIsHandedToTheNextArticleWhenTimeIsLeft() {
@@ -227,7 +257,7 @@ final class SessionFlowTests: XCTestCase {
         // 2:59 AM still belongs to the day before.
         launch(reset: false, now: "2026-11-25T02:59:00")
         XCTAssertEqual(app.staticTexts["todayLabel"].label.lowercased(), "done today · next")
-        XCTAssertFalse(app.buttons["todayButton"].exists)
+        XCTAssertEqual(app.buttons["todayButton"].label, "Keep reading")
         app.terminate()
 
         // 3:00 AM is a new day, with the next article ready.

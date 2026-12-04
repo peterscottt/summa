@@ -43,7 +43,7 @@ After trying the app (2026-11-24):
 | 10 | The prayer checkbox is hidden. | Deferred in the build plan. |
 | 11 | Closing a lesson with the X pauses the session clock. Today then shows "Continue". | "The clock counts time spent inside the session." |
 | 12 | A session that is in progress when 3 AM passes keeps belonging to the day it started. A new day only starts once that session is done or was never begun. | An article is never cut off, so a session should not be either. |
-| 13 | After today's session is done, Today names the next article and says "Come back tomorrow." There is no "Read ahead" button. | One session per day keeps the streak, the clock and the lock simple. The drawn "Read ahead" needs a rule for extra sessions. |
+| 13 | After today's session is done, Today names the next article and says "Come back tomorrow." There is no "Read ahead" button. | One session per day keeps the streak, the clock and the lock simple. The drawn "Read ahead" needs a rule for extra sessions. Changed on 2026-12-04, see KL-01 at the end. |
 | 14 | Between articles there is a plain hand-off screen: articles read so far, the next article, minutes left, "Next article". | Needed by decision 2 (several articles per session). No design exists. |
 | 15 | The answer step opens with a raised green first letter on the first line, not a boxed drop cap. | SwiftUI text cannot wrap lines around a drop cap (build plan design flag). |
 | 16 | Citations stay inline. "On the contrary" has no separate source caption. | Build plan design flag. |
@@ -151,3 +151,24 @@ During the hand test Peter tapped Create Account with both boxes empty and nothi
 ## 2026-12-04: FS-05 follow-up, sign-in errors are printed in full
 
 During the hand test Create Account showed Firebase's "An internal error has occurred" alert, and the app printed only that one-line summary, which hides the real reason. The two `😡 ERROR:` prints in `LoginView` now print the whole error. The alert shown to the reader is unchanged. Hand test so far (Peter, live project, iPhone 18 Pro simulator): Create Account then worked, and iOS asked "Save Password?". Loading the reading then failed with "Failed to get document because the client is offline"; Firestore's own log line gave the reason as "Permission denied on the service", so the app's start-failed screen appeared as designed.
+
+## 2026-12-04: KL-01, keep reading after today's session is done
+
+During the hand test Peter finished a session, saw "Come back tomorrow." and said a reader should be able to keep learning. This replaces decision 13 above.
+
+Peter chose these four (asked before any code was written):
+1. Keep reading offers the next article as a full lesson, not review.
+2. It goes straight in, one article per tap, with no minutes or intention to set.
+3. An extra article moves the map, mastery and the finish date, and its time is added to today's total. The streak stays one per day.
+4. The button says "Keep reading". The label above it stays "Done today · Next".
+
+Choices Fable made without asking:
+- The extra reading is saved inside today's one session record, not a new record. The Firestore layout and rules are untouched.
+- Once a day is done it stays done. If the reader leaves an extra article halfway, the streak and the saved `isDone` keep the day, and the Today button says "Continue". If they come back after 3 AM, the half-read article is simply the new day's article.
+- Missed quiz questions are not asked again before an extra article. They still wait for the start of the next day's session.
+- The top of the lesson screens shows no "minutes left" during an extra article, because no minutes are being counted down.
+- The session engine remembers extra reading in a new optional value, so a session saved before this change still opens.
+- When the last article of the treatise is read as an extra, the Done screen says the treatise is finished and Today has no Keep reading button.
+- The app lock is not built yet, so nothing was changed there. When it is, an unlocked day should stay unlocked during extra reading (`isDayDone` in the engine says so).
+- The UI tests for this ticket ran on the iPhone 17 simulator, to stay out of the way of other sessions using the iPhone 18 Pro.
+- Full run after the change (2026-12-04, 02:00 to 02:20, iPhone 17 simulator, no sleep in the power log). UI suite: 30 tests, 29 passed, 0 failed, 1 skipped (LargeTextScreenshots, which only runs when a screenshot folder is set). Emulator unit tests (`SummaTests`): 15 passed in 2 suites, with the Firebase Local Emulator running. SummaKit: 90 passed. The run waited for another session's test run to finish first. The result was added to the KL-01 commit by amending it, since nothing had been pushed.

@@ -1,7 +1,7 @@
 import SummaKit
 import SwiftUI
 
-/// The bottom of the Today screen: the article's title and Begin, or "Come back tomorrow."
+/// The bottom of the Today screen: the article's title and Begin, or Keep reading once today is done.
 struct TodayFooterView: View {
     let article: Article
     @Environment(AppModel.self) private var model
@@ -17,9 +17,17 @@ struct TodayFooterView: View {
                 .minimumScaleFactor(0.7)
                 .lineLimit(3)
             if model.isDoneToday {
-                Text("Come back tomorrow.")
-                    .font(Theme.serif(14))
-                    .padding(.top, 8)
+                // An extra article that was left halfway is picked up where it stopped.
+                Button(model.isMidSession ? "Continue" : "Keep reading") {
+                    if model.isMidSession {
+                        model.showingSession = true
+                    } else {
+                        model.keepReading()
+                    }
+                }
+                .buttonStyle(MainButtonStyle(kind: .eggshell))
+                .accessibilityIdentifier("todayButton")
+                .padding(.top, 10)
             } else {
                 Button(model.isMidSession ? "Continue" : "Begin") {
                     model.showingSession = true

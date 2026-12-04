@@ -37,6 +37,8 @@ public enum SessionEvent: Hashable, Sendable {
 /// - A wrong answer never stops an article from counting.
 /// - The clock counts everything inside the session. The app pauses it in the
 ///   background simply by not calling `tick`.
+/// - After the session is done the reader may keep reading, one extra article
+///   at a time. The day stays done while they do.
 ///
 /// The engine is `Codable` so it can be saved after every step and restored
 /// when the app is reopened.
@@ -60,6 +62,9 @@ public struct SessionEngine: Codable, Hashable, Sendable {
     /// Missed questions asked at the start of this session, in order.
     public private(set) var reviewQuestionIDs: [String] = []
     private var articleStartedAt: Double = 0
+    /// True once the reader has kept reading after the session was done.
+    /// Optional so that sessions saved before this existed can still be read.
+    private var isReadingExtra: Bool?
 
     public init(section: String) {
         self.section = section
@@ -77,6 +82,12 @@ public struct SessionEngine: Codable, Hashable, Sendable {
 
     public var minutesFilled: Bool {
         step != .setup && activeSeconds >= goalSeconds
+    }
+
+    /// True once the day's session has been finished. It stays true while the
+    /// reader is in an extra article.
+    public var isDayDone: Bool {
+        step == .done || isReadingExtra == true
     }
 
     /// The unlock rule: minutes filled and at least one article finished.
@@ -148,6 +159,17 @@ public struct SessionEngine: Codable, Hashable, Sendable {
         } else {
             step = .review(index: 0)
         }
+    }
+
+    /// After the session is done, open the next unread article as an extra lesson.
+    /// Does nothing before the session is done, or when no lesson is left.
+    /// Missed questions are not asked again here; they wait for the next day.
+    public mutating func keepReading(content: ContentStore, finishedBefore: Set<String>) {
+        guard step == .done else { return }
+        let finished = finishedBefore.union(finishedArticleIDs)
+        guard let next = content.nextArticle(section: section, finished: finished) else { return }
+        isReadingExtra = true
+        begin(next.id, content: content)
     }
 
     /// Add active time. Ignored in setup and after the session is done.
@@ -261,12 +283,19 @@ public struct SessionEngine: Codable, Hashable, Sendable {
         var events: [SessionEvent] = [
             .articleFinished(articleID: articleID, secondsSpent: activeSeconds - articleStartedAt),
         ]
+        let finished = finishedBefore.union(finishedArticleIDs)
+        // An extra article always ends the sitting: the reader chooses each one.
+        if isReadingExtra == true {
+            sectionFinished = content.nextArticle(section: section, finished: finished) == nil
+            step = .done
+            events.append(.sessionDone(unlockEarned: isUnlockEarned))
+            return events
+        }
         if minutesFilled {
             step = .done
             events.append(.sessionDone(unlockEarned: isUnlockEarned))
             return events
         }
-        let finished = finishedBefore.union(finishedArticleIDs)
         if let next = content.nextArticle(section: section, finished: finished) {
             step = .handoff(nextArticleID: next.id)
         } else {
