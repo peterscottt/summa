@@ -2,7 +2,7 @@
 
 Written 2026-11-30. Based on the code at commit `73252e5`.
 
-**Status, 2026-12-03:** FS-01 to FS-10 are built and committed, and FS-11's documents are updated. Everything was checked on the stand-in store and the Firebase Local Emulator. The hand test on the live project was started on 2026-12-04: steps 1 and 2 passed, steps 3 to 6 are not run yet (see FS-11).
+**Status, 2026-12-03:** FS-01 to FS-10 are built and committed, and FS-11's documents are updated. Everything was checked on the stand-in store and the Firebase Local Emulator. The hand test on the live project was started on 2026-12-04: steps 1, 2, 5 and 6 passed; steps 3 and 4 (working offline) were skipped and are not run (see FS-11).
 
 Rule from Peter (2026-11-30): Firebase is used for any database.
 
@@ -220,7 +220,11 @@ Before the app could work, three things had to be set up in the Firebase console
 
 - Step 1, passed: Create Account, the display name, a finished session and a bookmark all worked.
 - Step 2, passed: the console shows `profiles/{uid}` with exactly five fields, `showsProgress` false and both counts 0; `users/{uid}` with the six settings fields; `sessions/2026-12-03` with `isDone` true after the session was finished; and documents in `answers` and `completions`. The bookmark (`bookmarks/I-II.3.2`) is confirmed in the app's own Firestore cache as accepted by the server; Peter has not yet looked at it in the console.
-- Steps 3 to 6: not run yet.
+- Steps 3 and 4 (working offline, then syncing), **not run**: Peter chose to skip them on 2026-12-04. Working with no connection has therefore never been tested, on the emulator or on the live project. It should be run before the app goes to real readers.
+- Step 5, passed with one difference: Claude deleted the app from the simulator (its data folder was confirmed gone) and installed it fresh. It opened with the reading restored from the server: Articles I and II finished, "Done today", a 1-day streak. It did not ask for a sign-in, because iOS keeps the sign-in in its keychain when an app is deleted. So getting progress back is proven; typing the password again on a fresh install was not needed and so not tested.
+- Step 6, passed on the app's side, in two parts. First try: the sign-in was about 50 minutes old, so the reading was erased, Firebase refused to delete the account ("requires recent authentication"), and the app showed its alert saying so. This is the path the emulator tests could not reach. Second try: Peter signed out, signed in, set the app up again (name, Welcome, pace), tapped Delete Account, and the app returned to the sign-in screen with no error printed. Not yet checked by Peter in the console: that `users` and `profiles` hold nothing under his id and that Authentication no longer lists his email.
+
+A weakness found in step 6: after the "fresh sign-in needed" alert the reader's profile and settings are already erased, so signing in again sends them through the name, Welcome and pace screens before they can reach Delete Account a second time. Asking for the password in that alert and finishing the deletion there would be better. Not changed.
 
 Two things to know when checking the console: its list of sub-collections under a document does not always show every one (it listed `answers` and `completions` but not `sessions`, though a direct link to `sessions/2026-12-03` opened the document); and a session read before 3 AM is saved under the day before, as designed.
 
