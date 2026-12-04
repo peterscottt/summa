@@ -178,3 +178,12 @@ CLS-07: eight UI test classes used `XCUIApplication!`, not the seven the PRD cou
 ## 2026-12-04: Class techniques, Gate 1 passed
 
 One full run at commit `903c1a5` on the iPhone 18 Pro simulator, on AC power: SummaKit 85 passed, emulator tests 15 passed in 2 suites, UI suite 29 run with 0 failures. The 16 large-text screenshots match the CLS-01 baseline pixel for pixel outside the status bar clock.
+
+## 2026-12-04: Class techniques, Phase 2 and Gate 2
+
+- CLS-10: the reminder switch's `.onChange` only acts when the switch differs from the saved value, so loading the saved value, and `setReminder` turning the switch back off after a refusal, do not call it a second time. The refused-permission path was not run; no UI test covers it.
+- CLS-11: swiping the profile sheet down was not tried by hand. `ProfileView` edits its own copy, so nothing is saved unless Save is tapped.
+- CLS-12: `goToNeighbour` in `BookQuestionView` was deleted with the swipe, which was its only caller.
+- CLS-13: the 0 and 60 labels under the bar are gone, because the PRD's new body is the `Slider` alone. `adjust(toNormalizedSliderPosition:)` is inexact as the PRD warned: a test that asks for 5 minutes gets 10. No test checks the exact number, the tests passed on the first run, and the `Stepper` fallback was not used.
+- CLS-14: the eleven SF Symbol names were checked on this Mac and all exist. The first Gate 2 run failed two `SessionFlowTests` on the `verdict` text ("Multiple matching elements found"). The log showed two nested static texts with that identifier: once the icon beside "Right" / "Not quite" was an `Image`, the row's `.accessibilityElement(children: .combine)` made a combined element around the text. Fable fixed it directly: `.accessibilityHidden(true)` on the 15 symbol images that sit beside text (as drawn shapes they were never accessibility elements), and the `.combine` line removed from `QuizFeedbackView`, where the text is now the row's only accessible child. Hiding the images alone did not fix it. The five icon-only buttons keep their own accessibility labels and were not changed.
+- Gate 2: the first run went through a closed lid on battery (Clamshell Sleep at 02:42) and is void. Second run, 10:09 to 10:36 at the CLS-14 changes: SummaKit 85 passed, emulator tests 15 passed in 2 suites, UI suite 28 run with 0 failures (one fewer than the baseline because CLS-12 deleted the swipe test), 16 screenshots taken and each looked at. The Mac was on battery and the lid was closed from 10:24 to 10:29 during this run; it still passed.

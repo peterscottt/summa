@@ -15,7 +15,7 @@ struct ArticleNeighboursView: View {
                     model.goInBook(to: previous)
                 } label: {
                     HStack(spacing: 8) {
-                        Chevron(pointsLeft: true).stroke(style: StrokeStyle(lineWidth: 1.8)).frame(width: 7, height: 12)
+                        Image(systemName: "chevron.left").resizable().scaledToFit().accessibilityHidden(true).frame(width: 7, height: 12)
                         Text(previous.label)
                     }
                     .frame(minHeight: 44)
@@ -30,7 +30,7 @@ struct ArticleNeighboursView: View {
                 } label: {
                     HStack(spacing: 8) {
                         Text(next.label)
-                        Chevron().stroke(style: StrokeStyle(lineWidth: 1.8)).frame(width: 7, height: 12)
+                        Image(systemName: "chevron.right").resizable().scaledToFit().accessibilityHidden(true).frame(width: 7, height: 12)
                     }
                     .frame(minHeight: 44)
                     .contentShape(Rectangle())

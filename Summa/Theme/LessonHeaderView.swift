@@ -9,8 +9,10 @@ struct LessonHeaderView<Center: View>: View {
     var body: some View {
         HStack {
             Button(action: onClose) {
-                CloseShape()
-                    .stroke(Theme.text, lineWidth: 1.8)
+                Image(systemName: "xmark")
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundStyle(Theme.text)
                     .frame(width: 14, height: 14)
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())

@@ -15,8 +15,10 @@ struct PaceView: View {
         VStack(spacing: 0) {
             HStack {
                 Button(action: onBack) {
-                    Chevron(pointsLeft: true)
-                        .stroke(Theme.green, style: StrokeStyle(lineWidth: 1.8))
+                    Image(systemName: "chevron.left")
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundStyle(Theme.green)
                         .frame(width: 7, height: 12)
                         .frame(width: 44, height: 44)
                         .contentShape(Rectangle())

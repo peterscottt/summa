@@ -12,8 +12,8 @@ struct AnswerRowView: View {
         HStack(spacing: 14) {
             Group {
                 switch style {
-                case .right: CheckShape().stroke(Theme.eggshell, lineWidth: 2).frame(width: 18, height: 14)
-                case .picked: CrossShape().stroke(Theme.text, lineWidth: 2).frame(width: 14, height: 14)
+                case .right: Image(systemName: "checkmark").resizable().scaledToFit().accessibilityHidden(true).foregroundStyle(Theme.eggshell).frame(width: 18, height: 14)
+                case .picked: Image(systemName: "xmark").resizable().scaledToFit().accessibilityHidden(true).foregroundStyle(Theme.text).frame(width: 14, height: 14)
                 case .other: Diamond().stroke(Theme.faint, lineWidth: 1.5).frame(width: 13, height: 13)
                 }
             }

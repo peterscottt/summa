@@ -66,7 +66,7 @@ struct MasteryTreeView: View {
                                 .multilineTextAlignment(.leading)
                         }
                         Spacer()
-                        Chevron().stroke(Theme.green, style: StrokeStyle(lineWidth: 1.8)).frame(width: 7, height: 12)
+                        Image(systemName: "chevron.right").resizable().scaledToFit().accessibilityHidden(true).foregroundStyle(Theme.green).frame(width: 7, height: 12)
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 10)
