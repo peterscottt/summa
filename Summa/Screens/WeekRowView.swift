@@ -7,7 +7,8 @@ struct WeekRowView: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            ForEach(Array(days.enumerated()), id: \.offset) { index, status in
+            ForEach(0..<days.count, id: \.self) { index in
+                let status = days[index]
                 let isToday = index == days.count - 1
                 ZStack {
                     switch status {

@@ -7,7 +7,8 @@ struct LocationLineView: View {
 
     var body: some View {
         HStack(spacing: 9) {
-            ForEach(Array(parts.enumerated()), id: \.offset) { index, part in
+            ForEach(0..<parts.count, id: \.self) { index in
+                let part = parts[index]
                 if index > 0 {
                     Diamond().fill(color).frame(width: 7, height: 7)
                 }

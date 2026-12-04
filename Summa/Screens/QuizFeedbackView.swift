@@ -27,7 +27,8 @@ struct QuizFeedbackView: View {
         .accessibilityElement(children: .combine)
 
         VStack(spacing: 10) {
-            ForEach(Array(question.options.enumerated()), id: \.offset) { optionIndex, option in
+            ForEach(0..<question.options.count, id: \.self) { optionIndex in
+                let option = question.options[optionIndex]
                 if optionIndex == question.correctIndex {
                     AnswerRowView(option: option, label: wasRight ? nil : "Right answer", style: .right)
                 } else if optionIndex == chosen {
