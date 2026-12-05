@@ -622,3 +622,14 @@ extension SessionStep {
         }
     }
 }
+
+/// Sample data for previews: the bundled lessons, no sign-in, nothing saved.
+extension AppModel {
+    static var preview: AppModel {
+        do {
+            return try AppModel.live(store: LocalUserStore(inMemory: true))
+        } catch {
+            fatalError("😡 ERROR: Could not make the preview AppModel. \(error.localizedDescription)")
+        }
+    }
+}
