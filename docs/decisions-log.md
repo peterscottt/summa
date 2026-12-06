@@ -230,3 +230,8 @@ Cut from `class-techniques` at `bbdf185` in its own worktree. Fable made these s
 
 
 - **XC-08 (plan step): a preview for `SettingsView`.** Peter said "go" on the plan. One helper, `AppModel.preview`, sits at the bottom of `AppModel.swift`; it calls the existing `AppModel.live` with an in-memory `LocalUserStore`, so no existing function changed and no package was added. `SettingsView.swift` gained only the `#Preview`. Full test run on the "Summa Tests" simulator afterwards: UI 28 tests, 0 failed, 1 skipped; emulator tests 15 passed. Not checked: the preview in Xcode's canvas, which Claude cannot open. `SettingsView` reads `Auth.auth()`, so if the canvas crashes, that is the likely cause.
+
+## 2026-12-05: The Xcode project file is committed
+
+- Peter asked for the app to be a plain Xcode app project for Professor Gallagher, and said "that sounds good" to the plan. `*.xcodeproj` came out of `.gitignore` and `Summa.xcodeproj` is now in Git (the project file, the shared scheme and the package versions; `xcuserdata/` stays ignored). The committed file is the one `xcodegen generate` makes from `project.yml` on `main`; it has no paths from Peter's Mac and it built for the simulator before the commit. `project.yml` stays, so the file can be regenerated.
+- Not changed: `GoogleService-Info.plist` is still out of Git, so a fresh clone builds only after that file is copied in. `SummaKit` is still a package inside the repo.
