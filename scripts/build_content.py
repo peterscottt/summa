@@ -14,15 +14,17 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from quiz_rules import check_quiz  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
-PARSED = [ROOT / "scripts/out/I-II.1.json"]
-LESSONS = [ROOT / "Content/lessons/I-II.1.json"]
+PARSED = [ROOT / f"scripts/out/I-II.{number}.json" for number in range(1, 6)]
+LESSONS = sorted((ROOT / "Content/lessons").glob("*.json"))
 OUT = ROOT / "Content/content.json"
 REVIEW_DIR = ROOT / "docs/review"
 
 FORMAT_VERSION = 1
 CONTENT_VERSION = "0.1.0-m1-draft"
-QUIZ_TYPES = ["says", "means", "argues"]
 
 errors = []
 
@@ -95,7 +97,7 @@ def main():
     for article in articles:
         article["hasLesson"] = False
 
-    terms, occurrences, key_terms, quiz, reading_order = [], [], [], [], []
+    terms, occurrences, key_terms, quiz, reading_order, concepts = [], [], [], [], [], []
     review_pages = {}
     for path in LESSONS:
         lesson = json.loads(path.read_text(encoding="utf-8"))
@@ -110,7 +112,21 @@ def main():
                 "sourceQuote": pointer_for(term["quote"], passages, f"term {term['id']}"),
                 "conceptID": None,
             })
+        for concept in lesson.get("concepts", []):
+            if concept["id"] not in lesson_terms:
+                errors.append(f"concept {concept['id']} is not a term")
+            concepts.append({
+                "id": concept["id"],
+                "branch": concept["branch"],
+                "parentIDs": concept["parents"],
+            })
         review = [f"# Review: {lesson['question']} lessons", "", lesson["note"], ""]
+        if lesson.get("concepts"):
+            review += ["## Mastery tree", "", lesson.get("conceptsNote", ""), ""]
+            for concept in lesson["concepts"]:
+                parents = ", ".join(concept["parents"]) or "nothing (root)"
+                review.append(f"- **{concept['id']}** ({concept['branch']}) builds on {parents}")
+            review.append("")
         for entry in lesson["articles"]:
             article = articles_by_id.get(entry["id"])
             if article is None:
@@ -149,16 +165,9 @@ def main():
                     "",
                 ]
 
-            types = [q["type"] for q in entry["questions"]]
-            if sorted(types) != sorted(QUIZ_TYPES):
-                errors.append(f"{entry['id']}: needs one question of each type, has {types}")
+            errors.extend(check_quiz(entry["questions"], passages))
             review += ["### Quiz", ""]
             for question in entry["questions"]:
-                if len(question["options"]) != 3:
-                    errors.append(f"{question['id']}: needs exactly 3 options")
-                lengths = [len(o) for o in question["options"]]
-                if max(lengths) > 1.5 * min(lengths):
-                    errors.append(f"{question['id']}: option lengths too uneven {lengths}")
                 options, correct_index = shuffled_options(question)
                 quiz.append({
                     "id": question["id"],
@@ -212,6 +221,7 @@ def main():
         "articleKeyTerms": key_terms,
         "quizQuestions": quiz,
         "readingOrder": reading_order,
+        "concepts": concepts,
     }
     OUT.write_text(json.dumps(bundle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     REVIEW_DIR.mkdir(parents=True, exist_ok=True)

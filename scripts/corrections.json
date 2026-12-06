@@ -1,0 +1,14 @@
+[
+  {
+    "passage": "I-II.3.5.answer",
+    "old": "consists first and principally, in an operation of the practical intellect",
+    "new": "consists first and principally in contemplation, but secondarily, in an operation of the practical intellect",
+    "reason": "The Gutenberg text drops \"in contemplation, but secondarily,\" which reverses the meaning. Restored from the New Advent copy of the same translation (newadvent.org/summa/2003.htm), found by scripts/crosscheck_newadvent.py on 2026-11-26."
+  },
+  {
+    "passage": "I-II.4.5.answer",
+    "old": "beauty of body and keenness of perfection belong",
+    "new": "beauty of body and keenness of perception belong",
+    "reason": "The Gutenberg text reads \"perfection\" where the New Advent copy of the same translation reads \"perception\" (newadvent.org/summa/2004.htm). Judged a transcription slip; not checked against the Latin. Found by scripts/crosscheck_newadvent.py on 2026-11-26."
+  }
+]

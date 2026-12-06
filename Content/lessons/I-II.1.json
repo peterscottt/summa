@@ -9,8 +9,13 @@
       "english": "end",
       "definition": "What an action is for. The goal that moves someone to act.",
       "example": "You walk to the bakery for bread. The bread is the end of the walk.",
-      "quote": { "passage": "I-II.1.1.answer", "text": "But the object of the will is the end and the good." },
-      "match": ["end"]
+      "quote": {
+        "passage": "I-II.1.1.answer",
+        "text": "But the object of the will is the end and the good."
+      },
+      "match": [
+        "end"
+      ]
     },
     {
       "id": "human-action",
@@ -18,8 +23,14 @@
       "english": "human action",
       "definition": "An action a person does knowingly and willingly, as its master.",
       "example": "Deciding to apologize is a human action. Tapping your foot without noticing is not.",
-      "quote": { "passage": "I-II.1.1.answer", "text": "Therefore those actions are properly called human which proceed from a deliberate will." },
-      "match": ["human actions", "human action"]
+      "quote": {
+        "passage": "I-II.1.1.answer",
+        "text": "Therefore those actions are properly called human which proceed from a deliberate will."
+      },
+      "match": [
+        "human actions",
+        "human action"
+      ]
     },
     {
       "id": "will",
@@ -27,8 +38,13 @@
       "english": "will",
       "definition": "The power by which a person wants a good that reason shows them.",
       "example": "You see that rest would be good for you, and you want it. That wanting is the will at work.",
-      "quote": { "passage": "I-II.1.1.answer", "text": "Now man is master of his actions through his reason and will" },
-      "match": ["will"]
+      "quote": {
+        "passage": "I-II.1.1.answer",
+        "text": "Now man is master of his actions through his reason and will"
+      },
+      "match": [
+        "will"
+      ]
     },
     {
       "id": "final-cause",
@@ -36,8 +52,13 @@
       "english": "final cause",
       "definition": "The end, seen as a cause: the purpose that explains why an agent acts at all.",
       "example": "Asked why the builder is laying bricks, you answer: for a house. The house is the final cause.",
-      "quote": { "passage": "I-II.1.2.answer", "text": "Now the first of all causes is the final cause." },
-      "match": ["final cause"]
+      "quote": {
+        "passage": "I-II.1.2.answer",
+        "text": "Now the first of all causes is the final cause."
+      },
+      "match": [
+        "final cause"
+      ]
     },
     {
       "id": "rational-nature",
@@ -45,8 +66,13 @@
       "english": "rational nature",
       "definition": "A being with reason and will, which can therefore direct itself to an end.",
       "example": "A person chooses where to walk. An arrow goes where the archer sends it.",
-      "quote": { "passage": "I-II.1.2.answer", "text": "Therefore those things that are possessed of reason, move themselves to an end" },
-      "match": ["rational nature"]
+      "quote": {
+        "passage": "I-II.1.2.answer",
+        "text": "Therefore those things that are possessed of reason, move themselves to an end"
+      },
+      "match": [
+        "rational nature"
+      ]
     },
     {
       "id": "natural-appetite",
@@ -54,14 +80,255 @@
       "english": "natural appetite",
       "definition": "A thing's built-in leaning toward its own end, without knowing it as an end.",
       "example": "A plant grows toward the light. It does not know why.",
-      "quote": { "passage": "I-II.1.2.answer", "text": "it is caused by their natural inclination, which is called the \"natural appetite.\"" },
-      "match": ["natural appetite"]
+      "quote": {
+        "passage": "I-II.1.2.answer",
+        "text": "it is caused by their natural inclination, which is called the \"natural appetite.\""
+      },
+      "match": [
+        "natural appetite"
+      ]
+    },
+    {
+      "id": "species",
+      "latin": "species",
+      "english": "species",
+      "definition": "The kind a thing belongs to. It tells you what the thing is.",
+      "example": "Paying a debt and bribing a judge are different kinds of act, even if both hand over money.",
+      "quote": {
+        "passage": "I-II.1.3.answer",
+        "text": "Each thing receives its species in respect of an act and not in respect of potentiality"
+      },
+      "match": [
+        "species"
+      ]
+    },
+    {
+      "id": "last-end",
+      "latin": "finis ultimus",
+      "english": "last end",
+      "definition": "The final goal behind everything a person wants. Nothing further is wanted beyond it.",
+      "example": "You study to pass, pass to get work, and get work to live well. Living well is where the wanting stops.",
+      "quote": {
+        "passage": "I-II.1.4.answer",
+        "text": "if there were no last end, nothing would be desired"
+      },
+      "match": [
+        "last end"
+      ]
+    },
+    {
+      "id": "order-of-intention",
+      "latin": "ordo intentionis",
+      "english": "order of intention",
+      "definition": "The order in which ends move a person to act, starting from the last end. It runs opposite to the order in which things get done.",
+      "example": "You want a warm house, so you buy wood, so you walk to the shop. The warm house moved you first, but you reach it last.",
+      "quote": {
+        "passage": "I-II.1.4.answer",
+        "text": "and in either of these orders there must be something first"
+      },
+      "match": [
+        "order of intention"
+      ]
+    },
+    {
+      "id": "perfect-good",
+      "latin": "bonum perfectum",
+      "english": "perfect good",
+      "definition": "A good that is complete, so that nothing more is needed to fulfil a person.",
+      "example": "A snack can be tasty and still leave you wanting more. A perfect good would leave you wanting nothing.",
+      "quote": {
+        "passage": "I-II.1.5.answer",
+        "text": "Consequently it is not possible for the appetite so to tend to two things, as though each were its perfect good."
+      },
+      "match": [
+        "perfect good"
+      ]
+    },
+    {
+      "id": "first-intention",
+      "latin": "prima intentio",
+      "english": "first intention",
+      "definition": "The aim you set at the start. Its pull keeps working in later steps without being thought of again.",
+      "example": "You set off to see your sister. On the road you chat about music, yet every step still takes you to her.",
+      "quote": {
+        "passage": "I-II.1.6.reply3",
+        "text": "the virtue of the first intention, which was in respect of the last end, remains in every desire directed to any object whatever"
+      },
+      "match": [
+        "first intention"
+      ]
+    },
+    {
+      "id": "last-end-aspect",
+      "latin": "ratio ultimi finis",
+      "english": "aspect of last end",
+      "definition": "What makes something a last end: it is the fulfilment of a person's perfection. All people want this, whatever thing they pick to supply it.",
+      "example": "Everyone wants to be well fed. One person picks bread and another picks rice.",
+      "quote": {
+        "passage": "I-II.1.7.answer",
+        "text": "all desire the fulfilment of their perfection"
+      },
+      "match": [
+        "aspect of last end"
+      ]
+    },
+    {
+      "id": "happiness",
+      "latin": "beatitudo",
+      "english": "happiness",
+      "definition": "The gaining of the last end, which every person wants.",
+      "example": "Everyone wants a life that feels complete and settled. People differ on where to find it.",
+      "quote": {
+        "passage": "I-II.1.7.contra",
+        "text": "all men agree in desiring the last end, which is happiness"
+      },
+      "match": [
+        "happiness"
+      ]
+    },
+    {
+      "id": "end-for-which",
+      "latin": "finis cuius",
+      "english": "end as thing",
+      "definition": "The thing itself that is the goal.",
+      "example": "For a miser, the money. For a falling stone, a lower place.",
+      "quote": {
+        "passage": "I-II.1.8.answer",
+        "text": "the thing itself in which is found the aspect of good"
+      },
+      "match": [
+        "for which"
+      ]
+    },
+    {
+      "id": "end-by-which",
+      "latin": "finis quo",
+      "english": "end as use",
+      "definition": "Getting and having the thing that is the goal.",
+      "example": "For a miser, owning the money. For a falling stone, being in the lower place.",
+      "quote": {
+        "passage": "I-II.1.8.answer",
+        "text": "the use or acquisition of that thing"
+      },
+      "match": [
+        "by which"
+      ]
+    }
+  ],
+  "conceptsNote": "DRAFT. The links between concepts were sketched by Claude for the Mastery tree. They need redrawing by someone who knows Aquinas well.",
+  "concepts": [
+    {
+      "id": "end",
+      "branch": "Action",
+      "parents": []
+    },
+    {
+      "id": "human-action",
+      "branch": "Action",
+      "parents": [
+        "end"
+      ]
+    },
+    {
+      "id": "will",
+      "branch": "Action",
+      "parents": [
+        "end"
+      ]
+    },
+    {
+      "id": "final-cause",
+      "branch": "Action",
+      "parents": [
+        "end"
+      ]
+    },
+    {
+      "id": "rational-nature",
+      "branch": "Action",
+      "parents": [
+        "will"
+      ]
+    },
+    {
+      "id": "natural-appetite",
+      "branch": "Action",
+      "parents": [
+        "final-cause"
+      ]
+    },
+    {
+      "id": "species",
+      "branch": "Action",
+      "parents": [
+        "human-action"
+      ]
+    },
+    {
+      "id": "last-end",
+      "branch": "Last End",
+      "parents": [
+        "end"
+      ]
+    },
+    {
+      "id": "order-of-intention",
+      "branch": "Last End",
+      "parents": [
+        "last-end"
+      ]
+    },
+    {
+      "id": "perfect-good",
+      "branch": "Last End",
+      "parents": [
+        "last-end"
+      ]
+    },
+    {
+      "id": "first-intention",
+      "branch": "Last End",
+      "parents": [
+        "last-end"
+      ]
+    },
+    {
+      "id": "last-end-aspect",
+      "branch": "Last End",
+      "parents": [
+        "perfect-good"
+      ]
+    },
+    {
+      "id": "happiness",
+      "branch": "Last End",
+      "parents": [
+        "last-end"
+      ]
+    },
+    {
+      "id": "end-for-which",
+      "branch": "Last End",
+      "parents": [
+        "last-end"
+      ]
+    },
+    {
+      "id": "end-by-which",
+      "branch": "Last End",
+      "parents": [
+        "end-for-which"
+      ]
     }
   ],
   "articles": [
     {
       "id": "I-II.1.1",
-      "keyTerms": ["end", "human-action", "will"],
+      "keyTerms": [
+        "end",
+        "human-action",
+        "will"
+      ],
       "questions": [
         {
           "id": "I-II.1.1.says",
@@ -73,20 +340,26 @@
             "No human action is truly done for an end"
           ],
           "correct": 0,
-          "evidence": { "passage": "I-II.1.1.answer", "text": "Therefore all human actions must be for an end." },
+          "evidence": {
+            "passage": "I-II.1.1.answer",
+            "text": "Therefore all human actions must be for an end."
+          },
           "why": "Human actions come from the will, and what the will aims at is the end and the good."
         },
         {
           "id": "I-II.1.1.means",
           "type": "means",
-          "prompt": "Aquinas says some actions are \"of a man\" but not properly \"human.\" Which action fits that description?",
+          "prompt": "Aquinas separates actions \"of a man\" from properly \"human\" actions. Which of these is only an action \"of a man\"?",
           "options": [
             "Scratching your beard while your mind is elsewhere",
             "Walking to a place you had decided to visit",
             "Speaking up after weighing what you should say"
           ],
           "correct": 0,
-          "evidence": { "passage": "I-II.1.1.answer", "text": "And if any other actions are found in man, they can be called actions \"of a man,\" but not properly \"human\" actions, since they are not proper to man as man." },
+          "evidence": {
+            "passage": "I-II.1.1.answer",
+            "text": "And if any other actions are found in man, they can be called actions \"of a man,\" but not properly \"human\" actions, since they are not proper to man as man."
+          },
           "why": "An action is properly human only when it comes from a deliberate will, and an absent-minded movement does not."
         },
         {
@@ -99,14 +372,21 @@
             "The end is a result of acting and not really a cause"
           ],
           "correct": 0,
-          "evidence": { "passage": "I-II.1.1.reply1", "text": "Although the end be last in the order of execution, yet it is first in the order of the agent's intention." },
+          "evidence": {
+            "passage": "I-II.1.1.reply1",
+            "text": "Although the end be last in the order of execution, yet it is first in the order of the agent's intention."
+          },
           "why": "What you aim at moves you from the start, so it is a cause even though you reach it last."
         }
       ]
     },
     {
       "id": "I-II.1.2",
-      "keyTerms": ["final-cause", "rational-nature", "natural-appetite"],
+      "keyTerms": [
+        "final-cause",
+        "rational-nature",
+        "natural-appetite"
+      ],
       "questions": [
         {
           "id": "I-II.1.2.says",
@@ -118,7 +398,10 @@
             "Only those agents that are living and can sense"
           ],
           "correct": 0,
-          "evidence": { "passage": "I-II.1.2.answer", "text": "Every agent, of necessity, acts for an end." },
+          "evidence": {
+            "passage": "I-II.1.2.answer",
+            "text": "Every agent, of necessity, acts for an end."
+          },
           "why": "An agent not fixed on some particular effect would not do one thing rather than another, and that fixed effect is its end."
         },
         {
@@ -131,7 +414,10 @@
             "An animal's felt hunger for food and for drink"
           ],
           "correct": 0,
-          "evidence": { "passage": "I-II.1.2.answer", "text": "it is caused by their natural inclination, which is called the \"natural appetite.\"" },
+          "evidence": {
+            "passage": "I-II.1.2.answer",
+            "text": "it is caused by their natural inclination, which is called the \"natural appetite.\""
+          },
           "why": "In things without reason, natural inclination does the work that the will does in a rational being: it fixes them on a definite end."
         },
         {
@@ -144,8 +430,355 @@
             "Things without knowledge do not have any end at all"
           ],
           "correct": 0,
-          "evidence": { "passage": "I-II.1.2.reply1", "text": "when he is directed or led by another, for instance, when he acts at another's command, or when he is moved under another's compulsion, it is not necessary that he should know the end." },
+          "evidence": {
+            "passage": "I-II.1.2.reply1",
+            "text": "when he is directed or led by another, for instance, when he acts at another's command, or when he is moved under another's compulsion, it is not necessary that he should know the end."
+          },
           "why": "Knowing the end is needed to direct yourself to it, not to be directed to it, as an arrow is by the archer."
+        }
+      ]
+    },
+    {
+      "id": "I-II.1.3",
+      "keyTerms": [
+        "species",
+        "end",
+        "will"
+      ],
+      "questions": [
+        {
+          "id": "I-II.1.3.says",
+          "type": "says",
+          "prompt": "From what do human acts receive their species, according to Aquinas?",
+          "options": [
+            "From the end the will intends",
+            "From the material the act works upon",
+            "From the place and time of the act"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.3.answer",
+            "text": "moral acts properly speaking receive their species from the end"
+          },
+          "why": "The end is both where a human act starts, as the will's object, and where it finishes, so it defines the act."
+        },
+        {
+          "id": "I-II.1.3.means",
+          "type": "means",
+          "prompt": "Aquinas says acts the same in natural kind can differ in moral kind by their end. Which case fits?",
+          "options": [
+            "Giving money to repay a debt or to bribe a judge",
+            "Paying one debt on Monday and another debt on Friday",
+            "Paying for bread in cash one day and by card another"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.3.reply3",
+            "text": "there is no reason why acts which are the same considered in their natural species, should not be diverse, considered in their moral species"
+          },
+          "why": "The same outward act is a different moral act when the will aims it at a different end."
+        },
+        {
+          "id": "I-II.1.3.argues",
+          "type": "argues",
+          "prompt": "Objection 1 says the end is an extrinsic cause, so it cannot specify an act. How does Aquinas reply?",
+          "options": [
+            "The end is where the act starts from and heads toward",
+            "The end is outside the act but still names its kind",
+            "The end is only a label we add after the act is done"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.3.reply1",
+            "text": "The end is not altogether extrinsic to the act, because it is related to the act as principle or terminus"
+          },
+          "why": "An act by its nature proceeds from a source and toward a goal, so the end belongs to it."
+        }
+      ]
+    },
+    {
+      "id": "I-II.1.4",
+      "keyTerms": [
+        "last-end",
+        "order-of-intention"
+      ],
+      "questions": [
+        {
+          "id": "I-II.1.4.says",
+          "type": "says",
+          "prompt": "What does Aquinas conclude about a last end of human life?",
+          "options": [
+            "There must be a last end, since ends cannot go on forever",
+            "Ends can go on forever, so no last end is needed",
+            "Each man may pick a last end or go without one"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.4.answer",
+            "text": "Absolutely speaking, it is not possible to proceed indefinitely in the matter of ends, from any point of view."
+          },
+          "why": "If nothing came first among ends, nothing would move the appetite and nothing would ever begin."
+        },
+        {
+          "id": "I-II.1.4.means",
+          "type": "means",
+          "prompt": "In the order of intention the last end comes first. Which case fits this?",
+          "options": [
+            "You decide to bake a cake for a party, then buy flour",
+            "You buy the flour first, then decide what the party needs",
+            "You bake the cake, then find out who is coming to eat"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.4.answer",
+            "text": "Now the principle in the intention is the last end; while the principle in execution is the first of the things which are ordained to the end."
+          },
+          "why": "The goal you aim at moves you to start, even though you reach it last."
+        },
+        {
+          "id": "I-II.1.4.argues",
+          "type": "argues",
+          "prompt": "Objection 1 says good spreads itself without end, so ends go on forever. How does Aquinas reply?",
+          "options": [
+            "Good flows out only in a fixed measure, so it has a limit",
+            "Good flows out without end, but ends still have a last one",
+            "Good does not flow out at all, so nothing is diffused"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.4.reply1",
+            "text": "it follows that there is a certain measure to the flow of good things from the First Good"
+          },
+          "why": "The good flows out through the mind, which gives it a fixed form and so a limit."
+        }
+      ]
+    },
+    {
+      "id": "I-II.1.5",
+      "keyTerms": [
+        "last-end",
+        "perfect-good"
+      ],
+      "questions": [
+        {
+          "id": "I-II.1.5.says",
+          "type": "says",
+          "prompt": "Can a man's will aim at several last ends at once, according to Aquinas?",
+          "options": [
+            "No, a man's will can have only one last end",
+            "Yes, if the ends do not oppose each other",
+            "Yes, because the will stays free to choose again"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.5.answer",
+            "text": "It is impossible for one man's will to be directed at the same time to diverse things, as last ends."
+          },
+          "why": "The last end must fill the appetite so fully that nothing else is left to desire."
+        },
+        {
+          "id": "I-II.1.5.means",
+          "type": "means",
+          "prompt": "What does Aquinas mean by a man's \"perfect good\"?",
+          "options": [
+            "Something that leaves nothing else to want",
+            "Something very pleasant that you want today",
+            "Something good that you hope to get more of"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.5.answer",
+            "text": "It is therefore necessary for the last end so to fill man's appetite, that nothing is left besides it for man to desire."
+          },
+          "why": "A perfect good is complete, so wanting anything more would show that it was not yet perfect."
+        },
+        {
+          "id": "I-II.1.5.argues",
+          "type": "argues",
+          "prompt": "Objection 2 says things that can stand side by side can both be last ends. How does Aquinas reply?",
+          "options": [
+            "A perfect good needs nothing besides it to complete it",
+            "Two goods that agree can share one last end between them",
+            "Only goods that oppose each other can be last ends"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.5.reply2",
+            "text": "it is contrary to a thing's perfect good, that anything besides be required for that thing's perfection"
+          },
+          "why": "If a second thing were needed to complete you, the first would not be your perfect good."
+        }
+      ]
+    },
+    {
+      "id": "I-II.1.6",
+      "keyTerms": [
+        "last-end",
+        "first-intention"
+      ],
+      "questions": [
+        {
+          "id": "I-II.1.6.says",
+          "type": "says",
+          "prompt": "What does Aquinas conclude about the things a man wants?",
+          "options": [
+            "He wants everything he wants for the last end",
+            "He wants only his main aims for the last end",
+            "He wants some things for it and others for themselves"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.6.answer",
+            "text": "Man must, of necessity, desire all, whatsoever he desires, for the last end."
+          },
+          "why": "Whatever he wants, he wants as good, and so as a step toward the complete good."
+        },
+        {
+          "id": "I-II.1.6.means",
+          "type": "means",
+          "prompt": "Aquinas says we can act for the last end while giving it no thought at each step. Which case fits this?",
+          "options": [
+            "You keep walking to a town while chatting about other things",
+            "You turn back each time the town slips out of mind",
+            "You walk to the town only while you picture the town"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.6.reply3",
+            "text": "Thus while walking along the road one needs not to be thinking of the end at every step."
+          },
+          "why": "The first aim keeps working in each later step even when you are not thinking of it."
+        },
+        {
+          "id": "I-II.1.6.argues",
+          "type": "argues",
+          "prompt": "Objection 1 says jests are foreign to serious matter and so lie outside the last end. How does Aquinas reply?",
+          "options": [
+            "A jest serves the jester's own good through relaxation",
+            "A jest is a serious task dressed up as a joke",
+            "A jest is the one thing a man wants for no reason"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.6.reply1",
+            "text": "merely to the good of the jester, in so far as they afford him pleasure or relaxation"
+          },
+          "why": "A jest is done for the good of the one jesting, and his complete good is his last end."
+        }
+      ]
+    },
+    {
+      "id": "I-II.1.7",
+      "keyTerms": [
+        "last-end-aspect",
+        "happiness"
+      ],
+      "questions": [
+        {
+          "id": "I-II.1.7.says",
+          "type": "says",
+          "prompt": "In what way do all men share the same last end?",
+          "options": [
+            "All men desire the fulfilment of their own perfection",
+            "All men seek their fulfilment in the very same thing",
+            "All men will in fact reach the same last end at death"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.7.answer",
+            "text": "as to the aspect of last end, all agree in desiring the last end"
+          },
+          "why": "Everyone wants his own fulfilment, but people look for it in different things."
+        },
+        {
+          "id": "I-II.1.7.means",
+          "type": "means",
+          "prompt": "Aquinas compares the last end to the taste of sweet things. What does the comparison show?",
+          "options": [
+            "All want the same kind of good in different things",
+            "Every man tastes the same sweetness in sweet things",
+            "Only a man with poor taste seeks a last end at all"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.7.answer",
+            "text": "Thus to every taste the sweet is pleasant but to some, the sweetness of wine is most pleasant, to others, the sweetness of honey, or of something similar."
+          },
+          "why": "Everyone likes sweetness but one prefers wine and another honey, just as all men want fulfilment and differ on what gives it."
+        },
+        {
+          "id": "I-II.1.7.argues",
+          "type": "argues",
+          "prompt": "Objection 2 says men follow many pursuits, so they cannot share one last end. How does Aquinas reply?",
+          "options": [
+            "Pursuits differ because men seek the same end in different things",
+            "Pursuits differ because men have different last ends by nature",
+            "Pursuits differ because some men have no last end at all"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.7.reply2",
+            "text": "Various pursuits in life are found among men by reason of the various things in which men seek to find their last end"
+          },
+          "why": "The pursuits differ in what men chase, while the aim of finding fulfilment is the same in all."
+        }
+      ]
+    },
+    {
+      "id": "I-II.1.8",
+      "keyTerms": [
+        "end-for-which",
+        "end-by-which",
+        "last-end"
+      ],
+      "questions": [
+        {
+          "id": "I-II.1.8.says",
+          "type": "says",
+          "prompt": "How do other creatures relate to man's last end, according to Aquinas?",
+          "options": [
+            "They share the thing, but not man's way of gaining it",
+            "They share the thing and also man's way of gaining it",
+            "They share neither the thing nor a way of gaining it"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.8.answer",
+            "text": "all other things concur in man's last end, since God is the last end of man and of all other things"
+          },
+          "why": "God is the last end of every creature, but only reasoning beings gain Him by knowing and loving Him."
+        },
+        {
+          "id": "I-II.1.8.means",
+          "type": "means",
+          "prompt": "Aquinas says the end of a miser is money as \"thing\" and something else as \"use.\" What is the \"use\"?",
+          "options": [
+            "Having possession of the money",
+            "Spending the money on others",
+            "Counting the money each day"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.8.answer",
+            "text": "the end of the miser is money as \"thing,\" or possession of money as \"use.\""
+          },
+          "why": "The use of an end is getting and having it, so for the miser it is owning the money."
+        },
+        {
+          "id": "I-II.1.8.argues",
+          "type": "argues",
+          "prompt": "Objection 1 says man and other things share one beginning, so they share one end. What difference does Aquinas point to?",
+          "options": [
+            "Man reaches God by knowing and loving Him",
+            "Man reaches God by merely existing and living",
+            "Man reaches God by ruling the other creatures"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.1.8.answer",
+            "text": "For man and other rational creatures attain to their last end by knowing and loving God"
+          },
+          "why": "Creatures without reason reach their end only by being like God in existing or living, which is a different way of gaining it."
         }
       ]
     }

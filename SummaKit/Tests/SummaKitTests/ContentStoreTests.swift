@@ -163,3 +163,53 @@ private func loadError(_ bundle: ContentBundle) -> ContentError? {
     #expect(store.nextArticle(section: "happiness", finished: [a1])?.id == a2)
     #expect(store.nextArticle(section: "happiness", finished: [a1, a2]) == nil)
 }
+
+// MARK: Concepts
+
+private func willTerm() -> Term {
+    Term(id: "will", latin: "voluntas", english: "will", definition: "d", example: nil, sourceQuote: nil, conceptID: nil)
+}
+
+@Test func conceptsAreLookedUpByBranchAndUse() throws {
+    var bundle = makeBundle()
+    bundle.terms.append(willTerm())
+    bundle.concepts = [
+        Concept(id: "end", branch: "Action", parentIDs: []),
+        Concept(id: "will", branch: "Action", parentIDs: ["end"]),
+    ]
+    let store = try ContentStore(bundle: bundle)
+    #expect(store.branches == ["Action"])
+    #expect(store.concepts(inBranch: "Action").map(\.id) == ["end", "will"])
+    #expect(store.concepts(inBranch: "Law").isEmpty)
+    #expect(store.children(ofConcept: "end").map(\.id) == ["will"])
+    #expect(store.concept("will")?.parentIDs == ["end"])
+    #expect(store.term("will")?.latin == "voluntas")
+    #expect(store.uses(ofConcept: "end").map(\.id) == [a1])
+    #expect(store.uses(ofConcept: "will").isEmpty)
+}
+
+@Test func conceptsRoundTripThroughJSON() throws {
+    var bundle = makeBundle()
+    bundle.concepts = [Concept(id: "end", branch: "Action", parentIDs: [])]
+    let store = try ContentStore.load(data: try JSONEncoder().encode(bundle))
+    #expect(store.bundle.concepts == bundle.concepts)
+}
+
+@Test func aConceptMustBeATermWithKnownParents() {
+    var bundle = makeBundle()
+    bundle.concepts = [Concept(id: "nope", branch: "Action", parentIDs: [])]
+    #expect(loadError(bundle) == .missingReference("term nope"))
+
+    bundle.concepts = [Concept(id: "end", branch: "Action", parentIDs: ["ghost"])]
+    #expect(loadError(bundle) == .missingReference("concept ghost"))
+}
+
+@Test func conceptsCannotBuildOnThemselves() {
+    var bundle = makeBundle()
+    bundle.terms.append(willTerm())
+    bundle.concepts = [
+        Concept(id: "end", branch: "Action", parentIDs: ["will"]),
+        Concept(id: "will", branch: "Action", parentIDs: ["end"]),
+    ]
+    #expect(loadError(bundle) == .badConcept("cycle through end"))
+}

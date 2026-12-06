@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userID} {
+      allow read, write: if request.auth != null && request.auth.uid == userID;
+    }
+    match /users/{userID}/{collection}/{document} {
+      allow read, write: if request.auth != null && request.auth.uid == userID;
+    }
+    match /profiles/{userID} {
+      allow read, delete: if request.auth != null && request.auth.uid == userID;
+      allow create, update: if request.auth != null
+        && request.auth.uid == userID
+        && request.resource.data.keys().hasOnly(
+             ['displayName', 'joinedAt', 'showsProgress', 'streakCount', 'articlesFinished'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 1
+        && request.resource.data.displayName.size() <= 30;
+    }
+  }
+}

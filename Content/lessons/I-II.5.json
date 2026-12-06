@@ -1,0 +1,818 @@
+{
+  "note": "DRAFT placeholders written by Claude for SUM-31. Not checked by Peter or an Aquinas reader. Not shipped content. Quotes are written here as exact text; the build turns them into pointers and fails if the text is not found exactly once in the named passage. The Latin was written from memory and is unsure for: natura intellectualis, discursus, participatio beatitudinis, bonum perfectum et sufficiens, beatitudo contemplativa, immutabilitas, vires naturales, modus substantiae, dispositio praevia, habere naturaliter, ratio communis, ratio specialis.",
+  "section": "happiness",
+  "question": "I-II.5",
+  "terms": [
+    {
+      "id": "intellectual-nature",
+      "latin": "natura intellectualis",
+      "english": "intellectual nature",
+      "definition": "A nature, like an angel's, that grasps a truth all at once and does not have to reason its way to it.",
+      "example": "A friend sees the answer to a riddle at a glance, while you work it out step by step.",
+      "quote": {
+        "passage": "I-II.5.1.reply1",
+        "text": "the intellectual nature grasps forthwith the truth"
+      },
+      "match": [
+        "intellectual nature"
+      ]
+    },
+    {
+      "id": "reasoning-by-steps",
+      "latin": "discursus",
+      "english": "reasoning by steps",
+      "definition": "Coming to know a truth by moving from one thing to the next, which is how human reason works.",
+      "example": "Working out a sum line by line until you reach the answer.",
+      "quote": {
+        "passage": "I-II.5.1.reply1",
+        "text": "reason arrives by a kind of movement at that which the intellect grasps"
+      },
+      "match": [
+        "kind of movement",
+        "inquiry of reason"
+      ]
+    },
+    {
+      "id": "sovereign-good",
+      "latin": "summum bonum",
+      "english": "Sovereign Good",
+      "definition": "The highest good of all, which is God, and which makes men happy when they enjoy it.",
+      "example": "A mountain spring is the one source that fills every cup drawn from it.",
+      "quote": {
+        "passage": "I-II.5.2.answer",
+        "text": "there is but one Sovereign Good, namely, God"
+      },
+      "match": [
+        "Sovereign Good",
+        "Supreme Good"
+      ]
+    },
+    {
+      "id": "enjoyment",
+      "latin": "fruitio",
+      "english": "enjoyment",
+      "definition": "Resting in a good you have gained and taking joy in it.",
+      "example": "A boy sits down to enjoy a meal he has worked hard to earn.",
+      "quote": {
+        "passage": "I-II.5.2.answer",
+        "text": "the attainment or enjoyment of that same Good"
+      },
+      "match": [
+        "enjoyment",
+        "enjoys",
+        "enjoying",
+        "enjoy"
+      ]
+    },
+    {
+      "id": "participated-happiness",
+      "latin": "participatio beatitudinis",
+      "english": "participated happiness",
+      "definition": "A real share in happiness that is not the whole of it, like the happiness a man can have in this life.",
+      "example": "A boy with a few coins has a share of a fortune but not the whole of it.",
+      "quote": {
+        "passage": "I-II.5.3.answer",
+        "text": "A certain participation of Happiness can be had in this life"
+      },
+      "match": [
+        "participation of Happiness",
+        "participated Happiness"
+      ]
+    },
+    {
+      "id": "perfect-sufficient-good",
+      "latin": "bonum perfectum et sufficiens",
+      "english": "perfect and sufficient good",
+      "definition": "A good so complete that it shuts out every evil and leaves no desire unfilled.",
+      "example": "A warm house and a full meal on a cold night leave a hungry boy wanting nothing more.",
+      "quote": {
+        "passage": "I-II.5.3.answer",
+        "text": "perfect and sufficient good"
+      },
+      "match": [
+        "perfect and sufficient good"
+      ]
+    },
+    {
+      "id": "contemplative-happiness",
+      "latin": "beatitudo contemplativa",
+      "english": "contemplative happiness",
+      "definition": "The imperfect happiness of this life that comes from thinking about the truth.",
+      "example": "A scholar is happy while he studies the stars.",
+      "quote": {
+        "passage": "I-II.5.4.answer",
+        "text": "contemplative happiness, which is lost either by forgetfulness"
+      },
+      "match": [
+        "contemplative happiness"
+      ]
+    },
+    {
+      "id": "unchangeableness",
+      "latin": "immutabilitas",
+      "english": "unchangeableness",
+      "definition": "Having something in such a way that it can never be taken away or altered.",
+      "example": "A mountain stays where it is through every storm.",
+      "quote": {
+        "passage": "I-II.5.4.reply1",
+        "text": "whoever has happiness has it altogether unchangeably"
+      },
+      "match": [
+        "unchangeably",
+        "unchangeable"
+      ]
+    },
+    {
+      "id": "natural-powers",
+      "latin": "vires naturales",
+      "english": "natural powers",
+      "definition": "What a thing can do by its own nature, without any outside help.",
+      "example": "A bird can fly by its natural powers, but a man needs a machine to do so.",
+      "quote": {
+        "passage": "I-II.5.5.answer",
+        "text": "can be acquired by man by his natural powers"
+      },
+      "match": [
+        "natural powers",
+        "natural power"
+      ]
+    },
+    {
+      "id": "mode-of-substance",
+      "latin": "modus substantiae",
+      "english": "mode of substance",
+      "definition": "The way a thing is, set by its own nature, which limits how far it can know or act.",
+      "example": "A cup can hold only as much water as its size allows.",
+      "quote": {
+        "passage": "I-II.5.5.answer",
+        "text": "in keeping with the mode of his substance"
+      },
+      "match": [
+        "mode of his substance",
+        "mode of its substance",
+        "mode of created substance"
+      ]
+    },
+    {
+      "id": "preliminary-disposition",
+      "latin": "dispositio praevia",
+      "english": "preliminary disposition",
+      "definition": "A first step that makes something ready to receive a thing, though it does not give the thing itself.",
+      "example": "Plowing a field makes it ready for seed but does not grow the crop.",
+      "quote": {
+        "passage": "I-II.5.6.reply1",
+        "text": "certain preliminary dispositions thereto"
+      },
+      "match": [
+        "preliminary dispositions",
+        "preliminary disposition"
+      ]
+    },
+    {
+      "id": "light-of-glory",
+      "latin": "lumen gloriae",
+      "english": "light of glory",
+      "definition": "The light by which the blessed see God, which belongs to God by nature and is given to creatures only as a share.",
+      "example": "A mirror shines with the sun's light but cannot make a second sun.",
+      "quote": {
+        "passage": "I-II.5.6.reply2",
+        "text": "the light of glory, whereby God is seen"
+      },
+      "match": [
+        "light of glory"
+      ]
+    },
+    {
+      "id": "merit",
+      "latin": "meritum",
+      "english": "merit",
+      "definition": "A good work that moves a person toward the reward that belongs to such work.",
+      "example": "A runner's training earns his place in the race.",
+      "quote": {
+        "passage": "I-II.5.7.answer",
+        "text": "many movements of works which are called merits"
+      },
+      "match": [
+        "merits",
+        "merit",
+        "meritorious"
+      ]
+    },
+    {
+      "id": "happiness-by-nature",
+      "latin": "habere naturaliter",
+      "english": "having happiness by nature",
+      "definition": "Having happiness as part of what one is, with no movement toward it, which is true of God alone.",
+      "example": "Fire is hot by its own nature, but an iron bar is hot only when it is heated.",
+      "quote": {
+        "passage": "I-II.5.7.answer",
+        "text": "to have Happiness naturally belongs to God alone"
+      },
+      "match": [
+        "to have Happiness naturally"
+      ]
+    },
+    {
+      "id": "general-notion",
+      "latin": "ratio communis",
+      "english": "general notion of happiness",
+      "definition": "Happiness seen only as the perfect good that satisfies the will, without saying what that good is.",
+      "example": "Everyone wants to be full, even if they do not agree on what to eat.",
+      "quote": {
+        "passage": "I-II.5.8.answer",
+        "text": "the general notion of happiness consists in the perfect good"
+      },
+      "match": [
+        "general notion of happiness",
+        "general notion"
+      ]
+    },
+    {
+      "id": "specific-notion",
+      "latin": "ratio specialis",
+      "english": "specific notion of happiness",
+      "definition": "Happiness seen as the particular thing in which it is found, which men disagree about.",
+      "example": "One man looks for it in wealth, another in friends, another in study.",
+      "quote": {
+        "passage": "I-II.5.8.answer",
+        "text": "according to its specific notion, as to that in which it consists"
+      },
+      "match": [
+        "specific notion"
+      ]
+    }
+  ],
+  "conceptsNote": "DRAFT. The links between concepts were sketched by Claude for the Mastery tree. They need redrawing by someone who knows Aquinas well.",
+  "concepts": [
+    {
+      "id": "intellectual-nature",
+      "branch": "Reaching Happiness",
+      "parents": [
+        "rational-nature"
+      ]
+    },
+    {
+      "id": "reasoning-by-steps",
+      "branch": "Reaching Happiness",
+      "parents": [
+        "intellect"
+      ]
+    },
+    {
+      "id": "sovereign-good",
+      "branch": "Reaching Happiness",
+      "parents": [
+        "perfect-good"
+      ]
+    },
+    {
+      "id": "enjoyment",
+      "branch": "Reaching Happiness",
+      "parents": [
+        "sovereign-good"
+      ]
+    },
+    {
+      "id": "participated-happiness",
+      "branch": "Reaching Happiness",
+      "parents": [
+        "participation"
+      ]
+    },
+    {
+      "id": "perfect-sufficient-good",
+      "branch": "Reaching Happiness",
+      "parents": [
+        "perfect-good"
+      ]
+    },
+    {
+      "id": "contemplative-happiness",
+      "branch": "Reaching Happiness",
+      "parents": [
+        "contemplation"
+      ]
+    },
+    {
+      "id": "unchangeableness",
+      "branch": "Reaching Happiness",
+      "parents": [
+        "perfect-happiness"
+      ]
+    },
+    {
+      "id": "natural-powers",
+      "branch": "Reaching Happiness",
+      "parents": [
+        "imperfect-happiness"
+      ]
+    },
+    {
+      "id": "mode-of-substance",
+      "branch": "Reaching Happiness",
+      "parents": [
+        "natural-powers"
+      ]
+    },
+    {
+      "id": "preliminary-disposition",
+      "branch": "Reaching Happiness",
+      "parents": [
+        "last-end"
+      ]
+    },
+    {
+      "id": "light-of-glory",
+      "branch": "Reaching Happiness",
+      "parents": [
+        "divine-essence-vision"
+      ]
+    },
+    {
+      "id": "merit",
+      "branch": "Reaching Happiness",
+      "parents": [
+        "will"
+      ]
+    },
+    {
+      "id": "happiness-by-nature",
+      "branch": "Reaching Happiness",
+      "parents": [
+        "uncreated-good"
+      ]
+    },
+    {
+      "id": "general-notion",
+      "branch": "Reaching Happiness",
+      "parents": [
+        "perfect-sufficient-good"
+      ]
+    },
+    {
+      "id": "specific-notion",
+      "branch": "Reaching Happiness",
+      "parents": [
+        "general-notion"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "id": "I-II.5.1",
+      "keyTerms": [
+        "intellectual-nature",
+        "reasoning-by-steps"
+      ],
+      "questions": [
+        {
+          "id": "I-II.5.1.says",
+          "type": "says",
+          "prompt": "Why does Aquinas say man is able to attain happiness?",
+          "options": [
+            "His intellect can apprehend the universal and perfect good, and his will can desire it",
+            "His senses can reach each particular good, and his body can enjoy it",
+            "His strength can win the good by hard work, and his hands can hold it"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.1.answer",
+            "text": "his intellect can apprehend the universal and perfect good, and because his will can desire it"
+          },
+          "why": "Whoever can take in the Perfect Good can attain happiness, and man can."
+        },
+        {
+          "id": "I-II.5.1.means",
+          "type": "means",
+          "prompt": "What does Aquinas mean by saying the intellectual nature surpasses the rational nature?",
+          "options": [
+            "It grasps at once the truth that reason reaches only by inquiry",
+            "It knows the universal, while reason knows only single things",
+            "It knows a different truth, which reason can never come to reach"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.1.reply1",
+            "text": "the intellectual nature grasps forthwith the truth which the rational nature reaches by the inquiry of reason"
+          },
+          "why": "The two natures know the same truth, but one grasps it at once and the other moves toward it."
+        },
+        {
+          "id": "I-II.5.1.argues",
+          "type": "argues",
+          "prompt": "Objection 2 says man knows truth in material things, so he cannot see God. How does Aquinas reply?",
+          "options": [
+            "In the present life man knows by phantasms, but after this life he has another natural way",
+            "In every life man knows by phantasms, so he can see God only through images",
+            "In the present life man has another natural way, and phantasms are never used"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.1.reply2",
+            "text": "But after this state of life, he has another natural way"
+          },
+          "why": "The way of knowing by phantasms belongs only to this present state of life."
+        }
+      ]
+    },
+    {
+      "id": "I-II.5.2",
+      "keyTerms": [
+        "sovereign-good",
+        "enjoyment"
+      ],
+      "questions": [
+        {
+          "id": "I-II.5.2.says",
+          "type": "says",
+          "prompt": "How can one man be happier than another, according to Aquinas?",
+          "options": [
+            "By enjoying the one Sovereign Good more, since he is better disposed to enjoy Him",
+            "By enjoying a higher Sovereign Good, since there are many and some rank above others",
+            "By gaining more goods besides God, since added goods increase a man's happiness"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.2.answer",
+            "text": "as to the attainment or enjoyment of this Good, one man can be happier than another; because the more a man enjoys this Good the happier he is."
+          },
+          "why": "The Good is one, but men enjoy it in different degrees."
+        },
+        {
+          "id": "I-II.5.2.means",
+          "type": "means",
+          "prompt": "What does Aquinas say the one penny signifies?",
+          "options": [
+            "That happiness has one object, which is the same for all the happy",
+            "That every happy man enjoys that object to one equal degree",
+            "That the happy are all given one equal reward in the same dwelling"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.2.reply1",
+            "text": "The one penny signifies that Happiness is one in its object."
+          },
+          "why": "The many mansions then stand for the different degrees of enjoyment."
+        },
+        {
+          "id": "I-II.5.2.argues",
+          "type": "argues",
+          "prompt": "Objection 2 says happiness is the supreme good, so no man's happiness can be surpassed. How does Aquinas reply?",
+          "options": [
+            "Happiness is called supreme because it is the perfect possession of the Supreme Good",
+            "Happiness is called supreme because it is itself the Supreme Good, which is God",
+            "Happiness is called supreme only in speech, and it holds no real rank among goods"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.2.reply2",
+            "text": "Happiness is said to be the supreme good, inasmuch as it is the perfect possession or enjoyment of the Supreme Good."
+          },
+          "why": "What is called supreme is the possession of the Good, not the Good itself."
+        }
+      ]
+    },
+    {
+      "id": "I-II.5.3",
+      "keyTerms": [
+        "participated-happiness",
+        "perfect-sufficient-good"
+      ],
+      "questions": [
+        {
+          "id": "I-II.5.3.says",
+          "type": "says",
+          "prompt": "What does Aquinas say about happiness in this life?",
+          "options": [
+            "A share of it can be had, but perfect and true happiness cannot",
+            "Perfect happiness can be had, but only by the few who live well",
+            "No share of happiness can be had, since life is full of misery"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.3.answer",
+            "text": "A certain participation of Happiness can be had in this life: but perfect and true Happiness cannot be had in this life."
+          },
+          "why": "Only a part of happiness reaches us here, and the whole waits for the next life."
+        },
+        {
+          "id": "I-II.5.3.means",
+          "type": "means",
+          "prompt": "What does Aquinas mean by calling happiness a perfect and sufficient good?",
+          "options": [
+            "It shuts out every evil and fulfils every desire",
+            "It shuts out every sin but leaves some desires unfilled",
+            "It fills every desire but may leave some evil in a man"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.3.answer",
+            "text": "since happiness is a \"perfect and sufficient good,\" it excludes every evil, and fulfils every desire"
+          },
+          "why": "Life now has unavoidable evils and passing goods, so it cannot meet this standard."
+        },
+        {
+          "id": "I-II.5.3.argues",
+          "type": "argues",
+          "prompt": "Objection 2 says an imperfect sharing in the Sovereign Good leaves happiness intact, so man can be happy now. How does Aquinas reply?",
+          "options": [
+            "Not seeing God's Essence destroys true happiness, but the shortfall of the one who shares it does not",
+            "Any shortfall at all destroys true happiness, even the shortfall of the one who shares it",
+            "No shortfall destroys true happiness, not even that of not seeing God's Essence"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.3.reply2",
+            "text": "First, on the part of the object of Happiness, which is not seen in Its Essence: and this imperfection destroys the nature of true Happiness."
+          },
+          "why": "True happiness takes its nature from its object, which in this life is not seen as it is."
+        }
+      ]
+    },
+    {
+      "id": "I-II.5.4",
+      "keyTerms": [
+        "contemplative-happiness",
+        "unchangeableness"
+      ],
+      "questions": [
+        {
+          "id": "I-II.5.4.says",
+          "type": "says",
+          "prompt": "Can perfect happiness after this life be lost, according to Aquinas?",
+          "options": [
+            "No, since a man cannot leave it freely, and God does not take it away",
+            "Yes, since a man can fall into fault later, as Origen held",
+            "Yes, since God may take it away from a man as a trial"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.4.answer",
+            "text": "It is thus evident that the happy man cannot forsake Happiness of his own accord. Moreover, neither can he lose Happiness, through God taking it away from him."
+          },
+          "why": "The man who sees God cannot sin, and God takes happiness away only as a punishment for sin."
+        },
+        {
+          "id": "I-II.5.4.means",
+          "type": "means",
+          "prompt": "Aquinas says contemplative happiness can be lost by forgetfulness. What does this mean?",
+          "options": [
+            "A man's knowledge can fade, as when sickness takes it away",
+            "A man's virtue can fade, as when a vice takes hold of his will",
+            "A man's body can fade, as when old age brings his life to an end"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.4.answer",
+            "text": "which is lost either by forgetfulness, for instance, when knowledge is lost through sickness"
+          },
+          "why": "Happiness of this life rests on what a man knows, and what he knows can be lost."
+        },
+        {
+          "id": "I-II.5.4.argues",
+          "type": "argues",
+          "prompt": "Objection 3 says happiness has a beginning, so it must have an end. How does Aquinas reply?",
+          "options": [
+            "Its beginning comes from the condition of the one who shares it, and its endlessness from the good he shares",
+            "Its beginning and its endlessness both come from the condition of the one who shares it",
+            "Its beginning comes from the good he shares, and its endlessness from the one who shares it"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.4.reply3",
+            "text": "Happiness has a beginning owing to the condition of the participator: but it has no end by reason of the condition of the good"
+          },
+          "why": "The beginning and the endlessness have two different causes."
+        }
+      ]
+    },
+    {
+      "id": "I-II.5.5",
+      "keyTerms": [
+        "natural-powers",
+        "mode-of-substance"
+      ],
+      "questions": [
+        {
+          "id": "I-II.5.5.says",
+          "type": "says",
+          "prompt": "Can man reach final happiness by his natural powers, according to Aquinas?",
+          "options": [
+            "No, and neither can any other creature",
+            "No, though an angel can reach it",
+            "Yes, since nature gave him reason and hands"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.5.answer",
+            "text": "Consequently neither man, nor any creature, can attain final Happiness by his natural powers."
+          },
+          "why": "Final happiness is the vision of God's Essence, which no creature can reach by its own nature."
+        },
+        {
+          "id": "I-II.5.5.means",
+          "type": "means",
+          "prompt": "Aquinas says a creature knows according to the mode of its substance. What does this mean?",
+          "options": [
+            "A creature can know only as far as its own nature allows, so it falls short of seeing God's Essence",
+            "A creature knows only the things below it, and nothing at all above its own nature",
+            "A creature knows as far as it likes, so no truth is closed to its natural powers"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.5.answer",
+            "text": "every knowledge that is according to the mode of created substance, falls short of the vision of the Divine Essence"
+          },
+          "why": "God's Essence infinitely surpasses every created substance."
+        },
+        {
+          "id": "I-II.5.5.argues",
+          "type": "argues",
+          "prompt": "Objection 1 says nature always supplies necessary things, so man can reach happiness by his natural powers. How does Aquinas reply?",
+          "options": [
+            "Nature gave him free will, with which he can turn to God so that God may make him happy",
+            "Nature gave him reason and hands, with which he can make himself happy",
+            "Nature failed him in this, so he cannot turn to God in any way at all"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.5.reply1",
+            "text": "But it did give him free-will, with which he can turn to God, that He may make him happy."
+          },
+          "why": "Nature did not fail him, since it gave him the means to turn to the One who makes him happy."
+        }
+      ]
+    },
+    {
+      "id": "I-II.5.6",
+      "keyTerms": [
+        "preliminary-disposition",
+        "light-of-glory"
+      ],
+      "questions": [
+        {
+          "id": "I-II.5.6.says",
+          "type": "says",
+          "prompt": "Who makes man perfectly happy, according to Aquinas?",
+          "options": [
+            "God alone, since happiness surpasses the nature of every creature",
+            "The highest angels, who hand it on to man as a gift",
+            "Any happy creature, which can pass on its own happiness"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.6.answer",
+            "text": "Therefore it is impossible that it be bestowed through the action of any creature: but by God alone is man made happy, if we speak of perfect Happiness."
+          },
+          "why": "What surpasses created nature can only be done by God directly."
+        },
+        {
+          "id": "I-II.5.6.means",
+          "type": "means",
+          "prompt": "Aquinas says the angels help man by certain preliminary dispositions. What does this mean?",
+          "options": [
+            "They help prepare man for his last end, but he reaches the end itself through God",
+            "They give man his last end itself, as the highest power does",
+            "They give man no help at all, since he needs none to reach his end"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.6.reply1",
+            "text": "man is indeed helped by the angels in the attainment of his last end, in respect of certain preliminary dispositions thereto: whereas he attains the last end itself through the First Agent, which is God"
+          },
+          "why": "Like shipbuilding for sailing, the lower power readies things and the highest power uses them."
+        },
+        {
+          "id": "I-II.5.6.argues",
+          "type": "argues",
+          "prompt": "Objection 3 says an angel can enlighten man's intellect, so an angel can make him happy. How does Aquinas reply?",
+          "options": [
+            "An angel can enlighten man about some of God's works, but not about His Essence, which God shows to all directly",
+            "An angel can enlighten man about God's Essence, since the happy angels already see it",
+            "An angel can enlighten neither a man nor a lower angel about anything at all"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.6.reply3",
+            "text": "A happy angel enlightens the intellect of a man or of a lower angel, as to certain notions of the Divine works: but not as to the vision of the Divine Essence"
+          },
+          "why": "Happiness is the vision of God's Essence, and no angel can give that."
+        }
+      ]
+    },
+    {
+      "id": "I-II.5.7",
+      "keyTerms": [
+        "merit",
+        "happiness-by-nature"
+      ],
+      "questions": [
+        {
+          "id": "I-II.5.7.says",
+          "type": "says",
+          "prompt": "Who alone needs no previous work to be moved toward happiness, according to Aquinas?",
+          "options": [
+            "God alone, since only He has happiness by nature",
+            "The angels as well as God, since both rank above man",
+            "God and man alike, since happiness is a free gift"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.7.answer",
+            "text": "Therefore it belongs to God alone not to be moved towards Happiness by any previous operation."
+          },
+          "why": "Having happiness by nature belongs to God alone."
+        },
+        {
+          "id": "I-II.5.7.means",
+          "type": "means",
+          "prompt": "Aquinas says man obtains happiness by many movements of works called merits. What are these works?",
+          "options": [
+            "Works of virtue by which man moves toward happiness, which is their reward",
+            "Gifts handed to man by God, which buy happiness for him all at once",
+            "Works that make God able to give happiness, which He could not give alone"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.7.answer",
+            "text": "whereas man obtains it by many movements of works which are called merits. Wherefore also according to the Philosopher (Ethic. i, 9), happiness is the reward of works of virtue."
+          },
+          "why": "Man is not given happiness at once, but moves toward it step by step."
+        },
+        {
+          "id": "I-II.5.7.argues",
+          "type": "argues",
+          "prompt": "Objection 1 says God needs no dispositions before acting, so man's works are unneeded. How does Aquinas reply?",
+          "options": [
+            "Works are needed so that the right order in things is kept, and not because God's power falls short",
+            "Works are needed because God's power falls short, so man must help Him",
+            "Works are needed to make God willing, since He would otherwise refuse happiness"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.7.reply1",
+            "text": "Works are necessary to man in order to gain Happiness; not on account of the insufficiency of the Divine power which bestows Happiness, but that the order in things be observed."
+          },
+          "why": "God could give happiness without works, but His wisdom keeps the order of things."
+        }
+      ]
+    },
+    {
+      "id": "I-II.5.8",
+      "keyTerms": [
+        "general-notion",
+        "specific-notion"
+      ],
+      "questions": [
+        {
+          "id": "I-II.5.8.says",
+          "type": "says",
+          "prompt": "In what way does every man desire happiness, according to Aquinas?",
+          "options": [
+            "Under its general notion, as the perfect good that satisfies his will",
+            "Under its specific notion, as the very thing in which it is found",
+            "Under every notion, since all men know where it is found"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.8.answer",
+            "text": "First according to the general notion of happiness: and thus, of necessity, every man desires happiness."
+          },
+          "why": "To desire happiness is just to desire that one's will be satisfied."
+        },
+        {
+          "id": "I-II.5.8.means",
+          "type": "means",
+          "prompt": "What does Aquinas mean by happiness according to its specific notion?",
+          "options": [
+            "The thing in which it is found, which not everyone knows",
+            "The wish that one's own will be fully satisfied, which everyone has",
+            "The pleasure a man feels when a wish of his is met"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.8.answer",
+            "text": "according to its specific notion, as to that in which it consists"
+          },
+          "why": "Men do not all know in what thing the general notion of happiness is found."
+        },
+        {
+          "id": "I-II.5.8.argues",
+          "type": "argues",
+          "prompt": "How does Aquinas defend the saying that the happy man has all he desires?",
+          "options": [
+            "It is true when it is understood of what man desires by his natural appetite",
+            "It is true only of what man desires through the apprehension of reason",
+            "It is true of everything man desires, whether by nature or by reason"
+          ],
+          "correct": 0,
+          "evidence": {
+            "passage": "I-II.5.8.reply3",
+            "text": "if we understand it simply of all that man desires by his natural appetite, thus it is true that he who has all that he desires, is happy"
+          },
+          "why": "Nothing but the perfect good satisfies man's natural desire, and that good is happiness."
+        }
+      ]
+    }
+  ]
+}

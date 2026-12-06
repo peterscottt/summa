@@ -60,7 +60,7 @@ public struct Passage: Codable, Hashable, Sendable, Identifiable {
     public var paragraphs: [String]
 
     /// The text that `TextPointer` offsets index into.
-    public var text: String { paragraphs.joined(separator: "\n") }
+    public var text: String { return paragraphs.joined(separator: "\n") }
 }
 
 public struct Term: Codable, Hashable, Sendable, Identifiable {
@@ -71,6 +71,16 @@ public struct Term: Codable, Hashable, Sendable, Identifiable {
     public var example: String?
     public var sourceQuote: TextPointer?
     public var conceptID: String?
+}
+
+/// A node on the Mastery skill tree. A concept is a key term placed in a branch.
+public struct Concept: Codable, Hashable, Sendable, Identifiable {
+    /// The same id as the term it stands for.
+    public var id: String
+    /// The area of the tree it belongs to, for example "Action".
+    public var branch: String
+    /// Concepts this one builds on.
+    public var parentIDs: [String]
 }
 
 public struct TermOccurrence: Codable, Hashable, Sendable {
@@ -91,9 +101,9 @@ public enum QuizType: String, Codable, Hashable, Sendable, CaseIterable {
     /// Order the three questions are asked in.
     public var sortIndex: Int {
         switch self {
-        case .says: 0
-        case .means: 1
-        case .argues: 2
+        case .says: return 0
+        case .means: return 1
+        case .argues: return 2
         }
     }
 }
@@ -141,4 +151,5 @@ public struct ContentBundle: Codable, Hashable, Sendable {
     public var articleKeyTerms: [ArticleKeyTerms]
     public var quizQuestions: [QuizQuestion]
     public var readingOrder: [ReadingOrderEntry]
+    public var concepts: [Concept] = []
 }

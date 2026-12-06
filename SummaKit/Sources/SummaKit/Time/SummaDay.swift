@@ -29,13 +29,22 @@ public struct SummaDay: Hashable, Codable, Sendable, Comparable, CustomStringCon
 
     /// Stable storage key, for example "2026-11-24".
     public var key: String {
-        String(format: "%04d-%02d-%02d", year, month, day)
+        return "\(Self.padded(year, digits: 4))-\(Self.padded(month, digits: 2))-\(Self.padded(day, digits: 2))"
     }
 
-    public var description: String { key }
+    /// A whole number with leading zeros, always in plain Western digits,
+    /// because these strings are saved as keys. "%04d" would do the same,
+    /// but the course rules ask for .formatted.
+    static func padded(_ value: Int, digits: Int) -> String {
+        return value.formatted(
+            .number.precision(.integerLength(digits...)).grouping(.never).locale(Locale(identifier: "en_US_POSIX"))
+        )
+    }
+
+    public var description: String { return key }
 
     public static func < (lhs: SummaDay, rhs: SummaDay) -> Bool {
-        (lhs.year, lhs.month, lhs.day) < (rhs.year, rhs.month, rhs.day)
+        return (lhs.year, lhs.month, lhs.day) < (rhs.year, rhs.month, rhs.day)
     }
 
     /// The moment this day ends and the next begins: 3 AM on the following calendar day.
