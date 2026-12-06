@@ -5,21 +5,11 @@ A reader signs in once. After that the app works with no connection.
 
 ## Open the project on a fresh clone
 
-The Xcode project file is not in Git. It is built from `project.yml`. Do these three steps before opening anything:
-
-1. Install XcodeGen:
-
-       brew install xcodegen
-
-2. From the repo folder, build the project file:
-
-       xcodegen generate
-
-   Run this again whenever a file is added, moved or deleted.
-
-3. Put your own copy of `GoogleService-Info.plist` in the `Summa/` folder, next to `ContentView.swift`. The file comes from the Firebase console. It is not in Git and must never be committed.
+Put your own copy of `GoogleService-Info.plist` in the `Summa/` folder, next to `ContentView.swift`. The file comes from the Firebase console. It is not in Git and must never be committed.
 
 Then open `Summa.xcodeproj` in Xcode. The app needs iOS 18 or later.
+
+The project file is built from `project.yml` by XcodeGen. After a file is added, moved or deleted, install XcodeGen (`brew install xcodegen`), run `xcodegen generate` from the repo folder, and commit the new `Summa.xcodeproj`.
 
 ## Run the tests
 

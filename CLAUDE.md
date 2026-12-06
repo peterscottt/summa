@@ -3,7 +3,7 @@
 iPhone app that serves the Summa Theologiae as daily lessons with a Screen Time lock. A reader signs in once; after that it works with no connection. The v1 plan is `docs/summa-app-build-plan.md`. Where it disagrees with `docs/summa-app-concept.md`, the concept doc wins.
 
 ## Layout
-- `project.yml`: XcodeGen. Run `xcodegen generate` after changing it. `Summa.xcodeproj` is not committed.
+- `project.yml`: XcodeGen. Run `xcodegen generate` after changing it, then commit the regenerated `Summa.xcodeproj` too. The project file is committed so the app opens in Xcode without XcodeGen.
 - `Summa/`: SwiftUI app target, one View per file, each named for its view (see `AGENTS.md`).
   - `Summa/ContentView.swift`: the front door. It shows the sign-in screen or the app, and makes the `AppModel` for the signed-in reader.
   - `Summa/App/`: `AppModel`, the shared model every screen reads; `FirestoreUserStore`, the reader's saved data in Cloud Firestore; `AppModel+BookNavigation.swift`; small non-view types (`AppTab`, `ReadStatus`, `MapScreen`, `Reminder`, `AppStrings`).
