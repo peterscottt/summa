@@ -8,9 +8,10 @@ struct BookmarkButtonView: View {
 
     var body: some View {
         Button(action: action) {
-            Ribbon()
-                .fill(isOn ? Theme.green : Color.clear)
-                .overlay(Ribbon().stroke(Theme.green, lineWidth: 1.6))
+            Image(systemName: isOn ? "bookmark.fill" : "bookmark")
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(Theme.green)
                 .frame(width: 13, height: 18)
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())

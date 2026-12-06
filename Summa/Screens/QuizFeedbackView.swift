@@ -12,9 +12,9 @@ struct QuizFeedbackView: View {
         HStack(spacing: 8) {
             Group {
                 if wasRight {
-                    CheckShape().stroke(Theme.green, lineWidth: 2)
+                    Image(systemName: "checkmark").resizable().scaledToFit().accessibilityHidden(true).foregroundStyle(Theme.green)
                 } else {
-                    CrossShape().stroke(Theme.text, lineWidth: 2)
+                    Image(systemName: "xmark").resizable().scaledToFit().accessibilityHidden(true).foregroundStyle(Theme.text)
                 }
             }
             .frame(width: 14, height: 12)
@@ -24,10 +24,10 @@ struct QuizFeedbackView: View {
                 .foregroundStyle(wasRight ? Theme.green : Theme.text)
         }
         .padding(.top, 14)
-        .accessibilityElement(children: .combine)
 
         VStack(spacing: 10) {
-            ForEach(Array(question.options.enumerated()), id: \.offset) { optionIndex, option in
+            ForEach(0..<question.options.count, id: \.self) { optionIndex in
+                let option = question.options[optionIndex]
                 if optionIndex == question.correctIndex {
                     AnswerRowView(option: option, label: wasRight ? nil : "Right answer", style: .right)
                 } else if optionIndex == chosen {

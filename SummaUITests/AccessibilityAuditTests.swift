@@ -10,7 +10,7 @@ import XCTest
 /// This is not a person listening with VoiceOver on a phone.
 @MainActor
 final class AccessibilityAuditTests: XCTestCase {
-    private var app: XCUIApplication!
+    private let app = XCUIApplication()
     private var notes = Set<String>()
 
     private let enforced: XCUIAccessibilityAuditType = [.sufficientElementDescription, .elementDetection, .trait]
@@ -19,7 +19,6 @@ final class AccessibilityAuditTests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = true
         notes = []
-        app = XCUIApplication()
     }
 
     override func tearDown() async throws {
@@ -33,7 +32,7 @@ final class AccessibilityAuditTests: XCTestCase {
     private func launch(skipSignup: Bool = true, clockSpeed: Int = 1) {
         var arguments = ["-resetStore", "YES", "-clockSpeed", "\(clockSpeed)"]
         if skipSignup { arguments += ["-skipSignup", "YES"] }
-        app.launchArguments = arguments
+        app.launchArguments = arguments + ["-localStore", "YES"]
         app.launch()
     }
 
@@ -118,6 +117,13 @@ final class AccessibilityAuditTests: XCTestCase {
 
     func testSignupScreens() {
         launch(skipSignup: false)
+        let nameField = app.textFields["nameField"]
+        XCTAssertTrue(nameField.waitForExistence(timeout: 10))
+        audit("Signup name")
+        XCTAssertFalse(app.buttons["nameContinue"].isEnabled)
+        nameField.tap()
+        nameField.typeText("Thomas")
+        app.buttons["nameContinue"].tap()
         XCTAssertTrue(app.buttons["welcomeBegin"].waitForExistence(timeout: 10))
         audit("Signup welcome")
         app.buttons["welcomeBegin"].tap()
@@ -131,9 +137,9 @@ final class AccessibilityAuditTests: XCTestCase {
 
         app.buttons["todayButton"].tap()
         XCTAssertTrue(primary.waitForExistence(timeout: 5))
-        let bar = app.otherElements["minutesBar"]
+        let bar = app.sliders["minutesBar"]
         XCTAssertTrue(bar.waitForExistence(timeout: 5))
-        bar.coordinate(withNormalizedOffset: CGVector(dx: 5.0 / 60, dy: 0.25)).tap()
+        bar.adjust(toNormalizedSliderPosition: 5.0 / 60)
         audit("Setup minutes and intention")
         typeIntention("patience")
         primary.tap()

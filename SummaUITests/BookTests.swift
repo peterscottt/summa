@@ -3,12 +3,11 @@ import XCTest
 /// The Book tab: browse, read, search and bookmark. Reading here never counts.
 @MainActor
 final class BookTests: XCTestCase {
-    private var app: XCUIApplication!
+    private let app = XCUIApplication()
 
     override func setUp() async throws {
         continueAfterFailure = false
-        app = XCUIApplication()
-        app.launchArguments = ["-resetStore", "YES", "-skipSignup", "YES"]
+        app.launchArguments = ["-resetStore", "YES", "-skipSignup", "YES", "-localStore", "YES"]
         app.launch()
         XCTAssertTrue(app.staticTexts["todayLabel"].waitForExistence(timeout: 10))
     }
@@ -88,22 +87,6 @@ final class BookTests: XCTestCase {
         scrollToBottom(until: app.buttons["bookNext"])
         XCTAssertTrue(app.buttons["bookNext"].label.contains("Question 2"))
         app.buttons["bookNext"].tap()
-        XCTAssertTrue(app.buttons["article-I-II.2.1"].waitForExistence(timeout: 5))
-    }
-
-    func testSwipingMovesBetweenArticlesAndQuestions() {
-        app.buttons["tab-book"].tap()
-        app.buttons["question-I-II.1"].tap()
-        app.buttons["article-I-II.1.1"].tap()
-        XCTAssertTrue(text(containing: "Belongs to Man").waitForExistence(timeout: 5))
-        app.swipeLeft()
-        XCTAssertTrue(text(containing: "Rational Nature").waitForExistence(timeout: 5))
-        app.swipeRight()
-        XCTAssertTrue(text(containing: "Belongs to Man").waitForExistence(timeout: 5))
-
-        app.buttons["backLink"].tap()
-        XCTAssertTrue(app.buttons["article-I-II.1.8"].waitForExistence(timeout: 5))
-        app.swipeLeft()
         XCTAssertTrue(app.buttons["article-I-II.2.1"].waitForExistence(timeout: 5))
     }
 

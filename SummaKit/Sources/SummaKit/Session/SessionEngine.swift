@@ -27,7 +27,6 @@ public enum SessionEvent: Hashable, Sendable {
     /// A missed question from an earlier session was answered again.
     case reviewAnswered(questionID: String, version: Int, chosenIndex: Int, isCorrect: Bool)
     case articleFinished(articleID: String, secondsSpent: Double)
-    case sessionDone(unlockEarned: Bool)
 }
 
 /// The rules of a daily session, with no UI and no storage.
@@ -68,58 +67,31 @@ public struct SessionEngine: Codable, Hashable, Sendable {
     // MARK: Read-only state
 
     public var goalSeconds: Double {
-        Double(minutesSet * 60)
+        return Double(minutesSet * 60)
     }
 
     public var isClockRunning: Bool {
-        step != .setup && step != .done
+        return step != .setup && step != .done
     }
 
     public var minutesFilled: Bool {
-        step != .setup && activeSeconds >= goalSeconds
-    }
-
-    /// The unlock rule: minutes filled and at least one article finished.
-    public var isUnlockEarned: Bool {
-        minutesFilled && !finishedArticleIDs.isEmpty
+        return step != .setup && activeSeconds >= goalSeconds
     }
 
     /// Whole minutes left in today's session, rounded up. Shown in the top bar.
     public var minutesLeft: Int {
-        Int((max(0, goalSeconds - activeSeconds) / 60).rounded(.up))
+        return Int((max(0, goalSeconds - activeSeconds) / 60).rounded(.up))
     }
 
     /// A session is 5 to 60 minutes, in steps of 5.
     public static func clampMinutes(_ minutes: Int) -> Int {
-        min(maximumMinutes, max(minimumMinutes, (minutes / minuteStep) * minuteStep))
+        return min(maximumMinutes, max(minimumMinutes, (minutes / minuteStep) * minuteStep))
     }
 
     /// Begin stays locked until minutes are set and an intention is typed.
     public static func canStart(minutes: Int, intention: String) -> Bool {
-        minutes >= minimumMinutes
+        return minutes >= minimumMinutes
             && !intention.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    }
-
-    /// The articles a session of this length is expected to cover. A new article
-    /// is started whenever time is left, so the last one may run over.
-    public static func plannedArticles(
-        minutes: Int,
-        section: String,
-        content: ContentStore,
-        finishedBefore: Set<String>,
-        wordsPerMinute: Double = startingWordsPerMinute
-    ) -> [Article] {
-        let budget = Double(clampMinutes(minutes))
-        var used = 0.0
-        var planned: [Article] = []
-        for article in content.lessonArticles(section: section) where !finishedBefore.contains(article.id) {
-            if !planned.isEmpty && used >= budget {
-                break
-            }
-            planned.append(article)
-            used += Double(article.wordCount) / wordsPerMinute + overheadMinutesPerArticle
-        }
-        return planned
     }
 
     // MARK: Actions
@@ -258,12 +230,11 @@ public struct SessionEngine: Codable, Hashable, Sendable {
         finishedBefore: Set<String>
     ) -> [SessionEvent] {
         finishedArticleIDs.append(articleID)
-        var events: [SessionEvent] = [
+        let events: [SessionEvent] = [
             .articleFinished(articleID: articleID, secondsSpent: activeSeconds - articleStartedAt),
         ]
         if minutesFilled {
             step = .done
-            events.append(.sessionDone(unlockEarned: isUnlockEarned))
             return events
         }
         let finished = finishedBefore.union(finishedArticleIDs)
@@ -272,7 +243,6 @@ public struct SessionEngine: Codable, Hashable, Sendable {
         } else {
             sectionFinished = true
             step = .done
-            events.append(.sessionDone(unlockEarned: isUnlockEarned))
         }
         return events
     }

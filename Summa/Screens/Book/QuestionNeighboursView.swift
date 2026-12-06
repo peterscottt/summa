@@ -16,7 +16,7 @@ struct QuestionNeighboursView: View {
                         model.bookPath = [.question(previous.id)]
                     } label: {
                         HStack(spacing: 8) {
-                            Chevron(pointsLeft: true).stroke(style: StrokeStyle(lineWidth: 1.8)).frame(width: 7, height: 12)
+                            Image(systemName: "chevron.left").resizable().scaledToFit().accessibilityHidden(true).frame(width: 7, height: 12)
                             Text("Question \(previous.number)")
                         }
                         .frame(minHeight: 44)
@@ -31,7 +31,7 @@ struct QuestionNeighboursView: View {
                     } label: {
                         HStack(spacing: 8) {
                             Text("Question \(next.number)")
-                            Chevron().stroke(style: StrokeStyle(lineWidth: 1.8)).frame(width: 7, height: 12)
+                            Image(systemName: "chevron.right").resizable().scaledToFit().accessibilityHidden(true).frame(width: 7, height: 12)
                         }
                         .frame(minHeight: 44)
                         .contentShape(Rectangle())

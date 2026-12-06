@@ -8,7 +8,8 @@ struct QuizChoicesView: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            ForEach(Array(question.options.enumerated()), id: \.offset) { optionIndex, option in
+            ForEach(0..<question.options.count, id: \.self) { optionIndex in
+                let option = question.options[optionIndex]
                 let isSelected = selected == optionIndex
                 Button {
                     selected = optionIndex

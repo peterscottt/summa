@@ -39,7 +39,7 @@ struct TodayView: View {
                     model.mapScreen = .treatise
                 } label: {
                     HStack(spacing: 7) {
-                        Chevron(pointsLeft: true).stroke(style: StrokeStyle(lineWidth: 1.8)).frame(width: 6, height: 11)
+                        Image(systemName: "chevron.left").resizable().scaledToFit().accessibilityHidden(true).frame(width: 6, height: 11)
                         Text("Map").font(Theme.serif(14, weight: .semibold))
                     }
                     .frame(height: 36)

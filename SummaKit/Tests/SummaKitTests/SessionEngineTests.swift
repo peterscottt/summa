@@ -168,40 +168,36 @@ private func finishArticle(
     let content = try makeContent()
     var engine = started(5, content)
     engine.tick(400)
-    // Minutes are used up, but the reader is still mid-article and nothing is unlocked yet.
+    // Minutes are used up, but the reader is still mid-article.
     #expect(engine.step == .terms(articleID: "A1", index: 0))
     #expect(engine.minutesLeft == 0)
     #expect(engine.minutesFilled)
-    #expect(engine.isUnlockEarned == false)
 
     let events = finishArticle(&engine, content)
-    #expect(events.suffix(2) == [
+    #expect(events.suffix(1) == [
         .articleFinished(articleID: "A1", secondsSpent: 400),
-        .sessionDone(unlockEarned: true),
     ])
     #expect(engine.step == .done)
-    #expect(engine.isUnlockEarned)
     #expect(engine.sectionFinished == false)
 }
 
-@Test func unlockIsEarnedTheMomentMinutesFillAfterOneArticle() throws {
+@Test func minutesFillWhileTheSecondArticleIsInProgress() throws {
     let content = try makeContent()
     var engine = started(10, content)
     engine.tick(200)
     finishArticle(&engine, content)
     #expect(engine.step == .handoff(nextArticleID: "A2"))
-    #expect(engine.isUnlockEarned == false)
+    #expect(engine.minutesFilled == false)
 
     _ = engine.advance(content: content, finishedBefore: [])
     engine.tick(500)
     // 700 seconds of a 600 second goal, one article done, second in progress.
-    #expect(engine.isUnlockEarned)
+    #expect(engine.minutesFilled)
     #expect(engine.step == .terms(articleID: "A2", index: 0))
 
     let events = finishArticle(&engine, content)
-    #expect(events.suffix(2) == [
+    #expect(events.suffix(1) == [
         .articleFinished(articleID: "A2", secondsSpent: 500),
-        .sessionDone(unlockEarned: true),
     ])
     #expect(engine.finishedArticleIDs == ["A1", "A2"])
 }
@@ -251,13 +247,12 @@ private func finishArticle(
     var engine = started(15, content, finishedBefore: ["A1", "A2"])
     engine.tick(120)
     let events = finishArticle(&engine, content, finishedBefore: ["A1", "A2"])
-    #expect(events.suffix(2) == [
+    #expect(events.suffix(1) == [
         .articleFinished(articleID: "A3", secondsSpent: 120),
-        .sessionDone(unlockEarned: false),
     ])
     #expect(engine.step == .done)
     #expect(engine.sectionFinished)
-    #expect(engine.isUnlockEarned == false)
+    #expect(engine.minutesFilled == false)
 }
 
 @Test func startingWithNothingLeftGoesStraightToDone() throws {
@@ -283,20 +278,6 @@ private func finishArticle(
     _ = restored.advance(content: content, finishedBefore: [])
     #expect(restored.step == .quiz(articleID: "A1", index: 1))
     #expect(restored.activeSeconds == 95.5)
-}
-
-@Test func plannedArticlesFillTheMinutes() throws {
-    let content = try makeContent()
-    func planned(_ minutes: Int, _ finished: Set<String> = []) -> [String] {
-        SessionEngine.plannedArticles(minutes: minutes, section: "s", content: content, finishedBefore: finished)
-            .map(\.id)
-    }
-    // At 200 words a minute plus 2 minutes for cards and quiz: A1 is 7 minutes, A2 is 4, A3 is 5.
-    #expect(planned(5) == ["A1"])
-    #expect(planned(10) == ["A1", "A2"])
-    #expect(planned(15) == ["A1", "A2", "A3"])
-    #expect(planned(5, ["A1"]) == ["A2", "A3"])
-    #expect(planned(5, ["A1", "A2", "A3"]).isEmpty)
 }
 
 @Test func beginStaysLockedUntilMinutesAndIntentionAreSet() throws {
@@ -367,9 +348,8 @@ private func startedWithReview(_ ids: [String], _ content: ContentStore, finishe
     engine.tick(600)
     let events = finishArticle(&engine, content)
     // The article's own time starts when the article starts, not when review started.
-    #expect(events.suffix(2) == [
+    #expect(events.suffix(1) == [
         .articleFinished(articleID: "A1", secondsSpent: 600),
-        .sessionDone(unlockEarned: true),
     ])
 }
 

@@ -7,6 +7,9 @@ options:
 packages:
   SummaKit:
     path: SummaKit
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: "13.2.0"
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -23,11 +26,18 @@ targets:
     dependencies:
       - package: SummaKit
         product: SummaKit
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseFirestore
     info:
       path: Summa/Info.plist
       properties:
         CFBundleDisplayName: Summa
-        UILaunchScreen: {}
+        # The launch screen: the rose window on the eggshell page colour, both from Assets.xcassets.
+        UILaunchScreen:
+          UIImageName: LaunchImage
+          UIColorName: LaunchBackground
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         ITSAppUsesNonExemptEncryption: false
         UIUserInterfaceStyle: Light
@@ -37,10 +47,10 @@ targets:
           - SourceSerif4-Italic-Variable.ttf
     settings:
       base:
-        # Placeholder bundle ID until Peter picks the real one (SUM-02).
+        # Peter kept this bundle ID (2026-12-02). Firebase registers the app by this exact text.
         PRODUCT_BUNDLE_IDENTIFIER: com.summaapp.ios
-        # No app icon yet; stops the asset compiler from demanding AppIcon.
-        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        # The app icon is the AppIcon set in Summa/Resources/Assets.xcassets.
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
   SummaUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -53,17 +63,32 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: com.summaapp.ios.uitests
         TEST_TARGET_NAME: Summa
+  SummaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SummaTests
+    dependencies:
+      - target: Summa
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.summaapp.ios.tests
 schemes:
   Summa:
     build:
       targets:
         Summa: all
         SummaUITests: [test]
+        SummaTests: [test]
     run:
       config: Debug
     test:
       config: Debug
+      commandLineArguments:
+        "-firebaseEmulator YES": true
       targets:
         - SummaUITests
+        - SummaTests
     archive:
       config: Release

@@ -64,7 +64,8 @@ struct ArticleTextView: View {
 
     private func joined(_ items: [AttributedString]) -> AttributedString {
         var result = AttributedString()
-        for (index, item) in items.enumerated() {
+        for index in 0..<items.count {
+            let item = items[index]
             if index > 0 { result.append(AttributedString("\n")) }
             result.append(item)
         }

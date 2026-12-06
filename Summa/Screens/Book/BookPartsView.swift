@@ -19,8 +19,11 @@ struct BookPartsView: View {
                             .font(Theme.serif(13))
                             .foregroundStyle(Theme.quiet)
                         Spacer()
-                        ChevronVertical(pointsUp: isOpen)
-                            .stroke(Theme.green, lineWidth: 1.8)
+                        Image(systemName: isOpen ? "chevron.up" : "chevron.down")
+                            .resizable()
+                            .scaledToFit()
+                            .accessibilityHidden(true)
+                            .foregroundStyle(Theme.green)
                             .frame(width: 12, height: 7)
                     }
                     .frame(height: 54)

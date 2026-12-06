@@ -10,13 +10,13 @@ struct SetupView: View {
     }
 
     @Environment(AppModel.self) private var model
-    @State private var minutes = 0
+    @State private var minutes = 0.0
     @State private var intention = ""
     @FocusState private var intentionFocused: Bool
 
     var body: some View {
         VStack(spacing: 0) {
-            LessonHeaderView(minutesLeft: nil, onClose: model.closeSession) { EmptyView() }
+            LessonHeaderView(onClose: model.closeSession) { EmptyView() }
             ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
@@ -29,7 +29,7 @@ struct SetupView: View {
                     }
                     SectionLabelView(title: "Time").padding(.top, 30)
                     HStack(alignment: .firstTextBaseline, spacing: 12) {
-                        Text("\(minutes)")
+                        Text("\(Int(minutes))")
                             .font(Theme.display(96))
                             .foregroundStyle(minutes == 0 ? Theme.quiet : Theme.text)
                             .contentTransition(.numericText())
@@ -40,6 +40,14 @@ struct SetupView: View {
                     .accessibilityHidden(true)
                     MinutesBarView(minutes: $minutes)
                         .padding(.top, 8)
+                    // A hint that shows only until the reader moves the slider.
+                    if minutes == 0 {
+                        Text("Slide to choose your minutes")
+                            .font(Theme.serif(15))
+                            .foregroundStyle(Theme.quiet)
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 10)
+                    }
                     Text("Your goal is \(model.minutesPerDay) minutes a day")
                         .font(Theme.serif(15))
                         .foregroundStyle(Theme.quiet)
@@ -84,7 +92,7 @@ struct SetupView: View {
             }
             Button {
                 intentionFocused = false
-                model.begin(minutes: minutes, intention: intention)
+                model.begin(minutes: Int(minutes),intention: intention)
             } label: {
                 ArrowLabelView(title: "Begin")
             }
@@ -100,6 +108,6 @@ struct SetupView: View {
     }
 
     private var canBegin: Bool {
-        return SessionEngine.canStart(minutes: minutes, intention: intention)
+        return SessionEngine.canStart(minutes: Int(minutes),intention: intention)
     }
 }

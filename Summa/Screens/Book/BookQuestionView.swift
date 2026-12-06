@@ -4,8 +4,6 @@ import SwiftUI
 struct BookQuestionView: View {
     @Environment(AppModel.self) private var model
     let questionID: String
-    /// True while a sideways drag is in progress, so it does not also open the row under the finger.
-    @State private var swiping = false
 
     var body: some View {
         let question = model.content.question(questionID)
@@ -37,7 +35,7 @@ struct BookQuestionView: View {
                     SectionLabelView(title: "Articles").padding(.top, 22)
                     ForEach(articles) { article in
                         Button {
-                            if !swiping { model.bookPath.append(.article(article.id)) }
+                            model.bookPath.append(.article(article.id))
                         } label: {
                             BookArticleRowView(article: article)
                         }
@@ -50,20 +48,9 @@ struct BookQuestionView: View {
                 .padding(.top, 12)
                 .padding(.bottom, 12)
             }
-            .sidewaysSwipe(
-                left: { goToNeighbour(question, forward: true) },
-                right: { goToNeighbour(question, forward: false) },
-                isSwiping: $swiping
-            )
             SummaTabBarView()
         }
         .foregroundStyle(Theme.text)
         .background(Theme.eggshell.ignoresSafeArea())
-    }
-
-    private func goToNeighbour(_ question: Question?, forward: Bool) {
-        if let target = model.neighbourQuestion(of: question, forward: forward) {
-            model.bookPath = [.question(target.id)]
-        }
     }
 }
