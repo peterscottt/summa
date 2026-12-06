@@ -18,7 +18,7 @@ public final class LocalUserStore: UserStoring {
 
     /// Where the file goes when no other place is given.
     public static var defaultFileURL: URL {
-        URL.applicationSupportDirectory.appending(path: "LocalUserStore.json")
+        return URL.applicationSupportDirectory.appending(path: "LocalUserStore.json")
     }
 
     private var saved = Saved()
@@ -57,7 +57,7 @@ public final class LocalUserStore: UserStoring {
     // MARK: Settings
 
     public func settings() async throws -> ReaderSettings {
-        saved.settings
+        return saved.settings
     }
 
     public func saveSettings(_ settings: ReaderSettings) async throws {
@@ -68,7 +68,7 @@ public final class LocalUserStore: UserStoring {
     // MARK: Sessions
 
     public func existingSession(for day: SummaDay) async throws -> SessionEntry? {
-        saved.sessions.first { $0.dayKey == day.key }
+        return saved.sessions.first { $0.dayKey == day.key }
     }
 
     public func session(for day: SummaDay) async throws -> SessionEntry {
@@ -90,7 +90,7 @@ public final class LocalUserStore: UserStoring {
     }
 
     public func doneDays() async throws -> Set<SummaDay> {
-        Set(saved.sessions.filter(\.isDone).compactMap { SummaDay(key: $0.dayKey) })
+        return Set(saved.sessions.filter(\.isDone).compactMap { SummaDay(key: $0.dayKey) })
     }
 
     // MARK: Progress
@@ -111,7 +111,7 @@ public final class LocalUserStore: UserStoring {
     }
 
     public func finishedArticleIDs() async throws -> Set<String> {
-        Set(saved.completions.map(\.articleID))
+        return Set(saved.completions.map(\.articleID))
     }
 
     // MARK: Quiz answers
@@ -136,13 +136,13 @@ public final class LocalUserStore: UserStoring {
     }
 
     public func answers() async throws -> [QuizAnswer] {
-        saved.answers.sorted { $0.answeredAt < $1.answeredAt }
+        return saved.answers.sorted { $0.answeredAt < $1.answeredAt }
     }
 
     // MARK: Bookmarks
 
     public func bookmarkIDs() async throws -> [String] {
-        saved.bookmarks.sorted { $0.createdAt > $1.createdAt }.map(\.targetID)
+        return saved.bookmarks.sorted { $0.createdAt > $1.createdAt }.map(\.targetID)
     }
 
     @discardableResult
@@ -163,7 +163,7 @@ public final class LocalUserStore: UserStoring {
     // MARK: Profile
 
     public func profile() async throws -> Profile? {
-        saved.profile
+        return saved.profile
     }
 
     public func saveProfile(_ profile: Profile) async throws {

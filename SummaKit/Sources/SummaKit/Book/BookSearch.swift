@@ -14,31 +14,57 @@ public struct BookSearchResult: Hashable, Sendable, Identifiable {
     /// The text around the match. Empty for a citation or a title match.
     public var snippet: String
 
-    public var id: String { articleID + "#" + (passageID ?? "") }
+    public var id: String { return articleID + "#" + (passageID ?? "") }
 }
 
 /// Search in the Book by word or by citation.
 public enum BookSearch {
     /// Reads citations like "I-II q.94 a.2", "I-II, Q. 1, Art. 2", "i-ii 1 2" or "III q1".
     public static func citation(_ query: String) -> Citation? {
-        let pattern = #"^\s*(I-II|II-II|III|I)[\s,.]*(?:q(?:uestion)?\.?\s*)?(\d+)(?:[\s,.]*(?:a(?:rt(?:icle)?)?\.?\s*)?(\d+))?\s*$"#
-        let regex: NSRegularExpression
-        do {
-            regex = try NSRegularExpression(pattern: pattern, options: [.caseInsensitive])
-        } catch {
-            print("😡 ERROR: The citation pattern is not a valid regular expression. \(error.localizedDescription)")
-            return nil
+        // Make every form look alike: capital letters, with a space where a word or mark was.
+        var cleaned = query.uppercased()
+        for word in ["QUESTION", "ARTICLE", "ART", ",", "."] {
+            cleaned = cleaned.replacingOccurrences(of: word, with: " ")
         }
-        guard let match = regex.firstMatch(in: query, range: NSRange(query.startIndex..., in: query)),
-              let partRange = Range(match.range(at: 1), in: query),
-              let questionRange = Range(match.range(at: 2), in: query),
-              let question = Int(query[questionRange])
-        else { return nil }
+        let pieces = cleaned.split(separator: " ")
+        guard !pieces.isEmpty else { return nil }
+
+        // The first piece must be one of the four parts.
+        let part = String(pieces[0])
+        guard ["I", "I-II", "II-II", "III"].contains(part) else { return nil }
+
+        // Next comes the question number. "Q" may stand alone before it ("Q 94") or be joined to it ("Q94").
+        var index = 1
+        if index < pieces.count && pieces[index] == "Q" {
+            index += 1
+        }
+        guard index < pieces.count, let question = number(in: String(pieces[index]), after: "Q") else { return nil }
+        index += 1
+
+        // The article number may follow, with "A" alone or joined in the same way.
         var article: Int?
-        if let articleRange = Range(match.range(at: 3), in: query) {
-            article = Int(query[articleRange])
+        if index < pieces.count {
+            if pieces[index] == "A" {
+                index += 1
+            }
+            guard index < pieces.count, let found = number(in: String(pieces[index]), after: "A") else { return nil }
+            article = found
+            index += 1
         }
-        return Citation(part: query[partRange].uppercased(), question: question, article: article)
+
+        // Anything left over means this was not a citation.
+        guard index == pieces.count else { return nil }
+        return Citation(part: part, question: question, article: article)
+    }
+
+    /// Turns "94", "Q94" or "A2" into a number. The letter in front may be left out.
+    private static func number(in piece: String, after letter: Character) -> Int? {
+        var digits = piece
+        if digits.first == letter {
+            digits.removeFirst()
+        }
+        guard let value = Int(digits), value > 0 else { return nil }
+        return value
     }
 
     public static func search(_ query: String, in content: ContentStore, limit: Int = 50) -> [BookSearchResult] {

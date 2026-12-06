@@ -9,7 +9,7 @@ import XCTest
 ///     xcrun simctl ui <id> content_size large
 @MainActor
 final class LargeTextScreenshots: XCTestCase {
-    private var app: XCUIApplication!
+    private let app = XCUIApplication()
     private var directory = ""
 
     override func setUp() async throws {
@@ -18,8 +18,11 @@ final class LargeTextScreenshots: XCTestCase {
             throw XCTSkip("Set TEST_RUNNER_SUMMA_SCREENSHOT_DIR to a folder to take screenshots.")
         }
         directory = folder.hasSuffix("/") ? folder : folder + "/"
-        app = XCUIApplication()
-        try? FileManager.default.createDirectory(atPath: directory, withIntermediateDirectories: true)
+        do {
+            try FileManager.default.createDirectory(atPath: directory, withIntermediateDirectories: true)
+        } catch {
+            print("😡 ERROR: Could not make the screenshot folder \(directory). \(error.localizedDescription)")
+        }
     }
 
     private var primary: XCUIElement { app.buttons["primaryButton"] }
@@ -27,7 +30,11 @@ final class LargeTextScreenshots: XCTestCase {
     private func shot(_ name: String) {
         usleep(700_000)
         let data = XCUIScreen.main.screenshot().pngRepresentation
-        try? data.write(to: URL(fileURLWithPath: directory + name + ".png"))
+        do {
+            try data.write(to: URL(fileURLWithPath: directory + name + ".png"))
+        } catch {
+            print("😡 ERROR: Could not save the screenshot \(name). \(error.localizedDescription)")
+        }
     }
 
     private func settle() { usleep(500_000) }
@@ -40,15 +47,11 @@ final class LargeTextScreenshots: XCTestCase {
 
         app.buttons["todayButton"].tap()
         XCTAssertTrue(primary.waitForExistence(timeout: 5))
-        let bar = app.otherElements["minutesBar"]
+        let bar = app.sliders["minutesBar"]
         XCTAssertTrue(bar.waitForExistence(timeout: 5))
         // At large sizes the bar sits under the pinned Begin button until the page is scrolled.
         if bar.frame.maxY > 600 { app.swipeUp(); usleep(800_000) }
-        let window = app.windows.firstMatch.frame
-        let target = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(
-            dx: (bar.frame.minX + bar.frame.width * 5.0 / 60) / window.width,
-            dy: (bar.frame.minY + 14) / window.height))
-        target.tap()
+        bar.adjust(toNormalizedSliderPosition: 5.0 / 60)
         usleep(500_000)
         let field = app.textFields["intentionField"]
         for _ in 0..<3 {

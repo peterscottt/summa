@@ -7,8 +7,10 @@ struct ArrowLabelView: View {
     var body: some View {
         HStack(spacing: 10) {
             Text(title)
-            ArrowShape()
-                .stroke(style: StrokeStyle(lineWidth: 1.8))
+            Image(systemName: "arrow.right")
+                .resizable()
+                .scaledToFit()
+                .accessibilityHidden(true)
                 .frame(width: 18, height: 14)
         }
     }

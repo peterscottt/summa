@@ -12,11 +12,19 @@ struct SettingsRowView: View {
             Spacer()
             Text(value).font(Theme.serif(15)).foregroundStyle(Theme.quiet)
             if chevron {
-                Chevron().stroke(Theme.green, style: StrokeStyle(lineWidth: 1.8)).frame(width: 6, height: 11)
+                Image(systemName: "chevron.right").resizable().scaledToFit().accessibilityHidden(true).foregroundStyle(Theme.green).frame(width: 6, height: 11)
             }
         }
         .frame(minHeight: 50)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
+}
+
+#Preview {
+    VStack(spacing: 0) {
+        SettingsRowView(title: "Text size", value: "Medium", chevron: true)
+        SettingsRowView(title: "Version", value: "1.0", chevron: false)
+    }
+    .padding()
 }

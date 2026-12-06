@@ -34,7 +34,10 @@ targets:
       path: Summa/Info.plist
       properties:
         CFBundleDisplayName: Summa
-        UILaunchScreen: {}
+        # The launch screen: the rose window on the eggshell page colour, both from Assets.xcassets.
+        UILaunchScreen:
+          UIImageName: LaunchImage
+          UIColorName: LaunchBackground
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         ITSAppUsesNonExemptEncryption: false
         UIUserInterfaceStyle: Light
@@ -46,8 +49,8 @@ targets:
       base:
         # Peter kept this bundle ID (2026-12-02). Firebase registers the app by this exact text.
         PRODUCT_BUNDLE_IDENTIFIER: com.summaapp.ios
-        # No app icon yet; stops the asset compiler from demanding AppIcon.
-        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        # The app icon is the AppIcon set in Summa/Resources/Assets.xcassets.
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
   SummaUITests:
     type: bundle.ui-testing
     platform: iOS

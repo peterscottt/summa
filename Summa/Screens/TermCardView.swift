@@ -22,7 +22,7 @@ struct TermCardView: View {
                 }
                 .accessibilityHidden(true)
             }
-            Text(term.english.prefix(1).uppercased() + term.english.dropFirst())
+            Text(term.english.capitalizedFirst)
                 .font(Theme.display(40))
                 .minimumScaleFactor(0.7)
                 .lineLimit(2)

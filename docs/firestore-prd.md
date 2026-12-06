@@ -70,7 +70,7 @@ Every path starts with the signed-in reader's id, so one rule protects all of it
 
 | Path | Document id | Holds |
 |---|---|---|
-| `users/{uid}` | the reader's uid | settings: `defaultMinutes`, `startDate`, `textSizeStep`, `reminderOn`, `reminderMinuteOfDay`, `lockOn`, `measuredWordsPerMinute` |
+| `users/{uid}` | the reader's uid | settings: `defaultMinutes`, `startDate`, `textSizeStep`, `reminderOn`, `reminderMinuteOfDay` |
 | `users/{uid}/sessions/{dayKey}` | the Summa day key | `minutesSet`, `intention`, `startedAt`, `activeSeconds`, `isDone`, `engineState` |
 | `users/{uid}/completions/{auto}` | made by Firestore | `articleID`, `sessionDayKey`, `finishedAt`, `secondsSpent` |
 | `users/{uid}/answers/{auto}` | made by Firestore | `questionID`, `questionVersion`, `chosenIndex`, `isCorrect`, `answeredAt`, `isReview` |

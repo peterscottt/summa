@@ -8,7 +8,7 @@ struct BackLinkView: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 8) {
-                Chevron(pointsLeft: true).stroke(style: StrokeStyle(lineWidth: 1.8)).frame(width: 7, height: 12)
+                Image(systemName: "chevron.left").resizable().scaledToFit().accessibilityHidden(true).frame(width: 7, height: 12)
                 Text(title).font(Theme.serif(15, weight: .semibold))
             }
             .foregroundStyle(Theme.green)

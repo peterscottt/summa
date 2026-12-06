@@ -15,7 +15,8 @@ struct ParagraphsView: View {
             of: passage, leadIn: leadIn, occurrences: occurrences[passage.id] ?? [],
             raisedInitial: raisedInitial, size: size
         )
-        ForEach(Array(items.enumerated()), id: \.offset) { _, paragraph in
+        ForEach(0..<items.count, id: \.self) { index in
+            let paragraph = items[index]
             Text(paragraph)
                 .font(Theme.serif(size))
                 .lineSpacing(size * 0.28)

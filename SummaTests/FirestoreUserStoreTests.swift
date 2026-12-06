@@ -20,16 +20,13 @@ struct FirestoreUserStoreTests {
         var first = try await store.settings()
         #expect(first == ReaderSettings())
         #expect(first.defaultMinutes == 15)
-        #expect(first.measuredWordsPerMinute == nil)
         first.defaultMinutes = 20
         first.startDate = Date(timeIntervalSince1970: 86_400)
-        first.measuredWordsPerMinute = 212.5
         #expect(try await store.settings().defaultMinutes == 15)
         try await store.saveSettings(first)
         let back = try await store.settings()
         #expect(back.defaultMinutes == 20)
         #expect(back.startDate == Date(timeIntervalSince1970: 86_400))
-        #expect(back.measuredWordsPerMinute == 212.5)
         #expect(back == first)
     }
 
@@ -104,9 +101,9 @@ struct FirestoreUserStoreTests {
         #expect(try await store.toggleBookmark("I-II.1", at: Date(timeIntervalSince1970: 1)) == true)
         #expect(try await store.toggleBookmark("I-II.1.2", at: Date(timeIntervalSince1970: 2)) == true)
         #expect(try await store.bookmarkIDs() == ["I-II.1.2", "I-II.1"])
-        #expect(try await store.isBookmarked("I-II.1"))
+        #expect(try await store.bookmarkIDs().contains("I-II.1"))
         #expect(try await store.toggleBookmark("I-II.1", at: Date(timeIntervalSince1970: 3)) == false)
-        #expect(try await store.isBookmarked("I-II.1") == false)
+        #expect(try await store.bookmarkIDs().contains("I-II.1") == false)
         #expect(try await store.bookmarkIDs() == ["I-II.1.2"])
         try await store.eraseAll()
         #expect(try await store.bookmarkIDs().isEmpty)

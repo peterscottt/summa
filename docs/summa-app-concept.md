@@ -245,7 +245,7 @@ Why it helps the reading:
 - Is Book view free for everyone, or part of the subscription?
 - Who draws the concept tree and decides which concepts build on which?
 - Does the next-step button in a lesson stay locked until the reader scrolls to the end? The screens are drawn that way.
-- Do term cards advance by button, by swipe, or both?
+- Do term cards advance by button, by swipe, or both? Answer (2026-12-04): by button.
 - What does the prayer before study look like, and is it the full prayer or a short form?
 
 ## Screens not designed yet

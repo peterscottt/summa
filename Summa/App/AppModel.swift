@@ -29,7 +29,6 @@ final class AppModel {
     /// Every article finished as a lesson, on any day.
     private(set) var finished: Set<String> = []
     private(set) var streak = Streak.evaluate(doneDays: [], today: SummaDay(year: 2000, month: 1, day: 1))
-    private(set) var lastError: String?
     /// Set when `load()` could not read the saved data. The app then shows a retry screen instead of an empty account, so nothing saved is overwritten by mistake.
     private(set) var loadError: String?
 
@@ -192,7 +191,13 @@ final class AppModel {
 
     /// Article numbers in a question that are finished as lessons.
     func finishedNumbers(in question: Question) -> Set<Int> {
-        return Set(content.bundle.articles.filter { $0.questionID == question.id && finished.contains($0.id) }.map(\.number))
+        var numbers: Set<Int> = []
+        for article in content.bundle.articles {
+            if article.questionID == question.id && finished.contains(article.id) {
+                numbers.insert(article.number)
+            }
+        }
+        return numbers
     }
 
     func status(of question: Question) -> ReadStatus {
@@ -234,8 +239,9 @@ final class AppModel {
     func finishEstimate(minutesPerDay: Int) -> String {
         let left = treatiseArticles.filter { !finished.contains($0.id) }
         guard !left.isEmpty else { return "Read" }
-        let minutes = left.reduce(0.0) {
-            $0 + Double($1.wordCount) / SessionEngine.startingWordsPerMinute + SessionEngine.overheadMinutesPerArticle
+        var minutes = 0.0
+        for article in left {
+            minutes += Double(article.wordCount) / SessionEngine.startingWordsPerMinute + SessionEngine.overheadMinutesPerArticle
         }
         let days = Int((minutes / Double(max(5, minutesPerDay))).rounded(.up))
         return days == 1 ? "About 1 day" : "About \(days) days"
@@ -311,7 +317,6 @@ final class AppModel {
                 try await store.saveProfile(copy)
             } catch {
                 print("😡 ERROR: Could not save the profile. \(error.localizedDescription)")
-                lastError = "\(error)"
             }
         }
     }
@@ -330,7 +335,6 @@ final class AppModel {
                 try await store.saveSettings(copy)
             } catch {
                 print("😡 ERROR: Could not save the settings. \(error.localizedDescription)")
-                lastError = "\(error)"
             }
         }
     }
@@ -369,7 +373,6 @@ final class AppModel {
                 try await store.toggleBookmark(id, at: moment)
             } catch {
                 print("😡 ERROR: Could not change the bookmark on \(id). \(error.localizedDescription)")
-                lastError = "\(error)"
             }
         }
     }
@@ -492,8 +495,6 @@ final class AppModel {
                 )
             case let .articleFinished(articleID, secondsSpent):
                 saveCompletion(articleID: articleID, secondsSpent: secondsSpent)
-            case .sessionDone:
-                break
             }
         }
         persist()
@@ -517,7 +518,6 @@ final class AppModel {
                 )
             } catch {
                 print("😡 ERROR: Could not save the answer to \(questionID). \(error.localizedDescription)")
-                lastError = "\(error)"
             }
         }
     }
@@ -534,7 +534,6 @@ final class AppModel {
                 )
             } catch {
                 print("😡 ERROR: Could not save that \(articleID) was finished. \(error.localizedDescription)")
-                lastError = "\(error)"
             }
         }
     }
@@ -555,7 +554,6 @@ final class AppModel {
             record.engineState = try JSONEncoder().encode(engine)
         } catch {
             print("😡 ERROR: Could not save today's session. \(error.localizedDescription)")
-            lastError = "\(error)"
             return
         }
         session = record
@@ -568,7 +566,6 @@ final class AppModel {
                 try await store.saveSession(copy)
             } catch {
                 print("😡 ERROR: Could not save today's session. \(error.localizedDescription)")
-                lastError = "\(error)"
             }
         }
     }
@@ -600,7 +597,6 @@ final class AppModel {
             }
         } catch {
             print("😡 ERROR: Could not load saved data for \(day.key). \(error.localizedDescription)")
-            lastError = "\(error)"
             loadError = error.localizedDescription
         }
         refreshStreak()
@@ -623,6 +619,17 @@ extension SessionStep {
             return articleID
         case let .handoff(nextArticleID):
             return nextArticleID
+        }
+    }
+}
+
+/// Sample data for previews: the bundled lessons, no sign-in, nothing saved.
+extension AppModel {
+    static var preview: AppModel {
+        do {
+            return try AppModel.live(store: LocalUserStore(inMemory: true))
+        } catch {
+            fatalError("😡 ERROR: Could not make the preview AppModel. \(error.localizedDescription)")
         }
     }
 }

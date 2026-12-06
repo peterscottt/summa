@@ -2,6 +2,16 @@ import Foundation
 import Testing
 @testable import SummaKit
 
+/// Deletes a test's temporary file, if the test made one.
+private func removeFile(at url: URL) {
+    guard FileManager.default.fileExists(atPath: url.path) else { return }
+    do {
+        try FileManager.default.removeItem(at: url)
+    } catch {
+        print("😡 ERROR: Could not delete the test file \(url.path). \(error.localizedDescription)")
+    }
+}
+
 @MainActor
 @Suite struct LocalUserStoreTests {
     private func tempURL() -> URL {
@@ -13,7 +23,6 @@ import Testing
         let store = LocalUserStore(inMemory: true)
         var first = try await store.settings()
         #expect(first.defaultMinutes == 15)
-        #expect(first.measuredWordsPerMinute == nil)
         first.defaultMinutes = 20
         #expect(try await store.settings().defaultMinutes == 15)
         try await store.saveSettings(first)
@@ -117,9 +126,9 @@ import Testing
         #expect(try await store.toggleBookmark("I-II.1", at: Date(timeIntervalSince1970: 1)) == true)
         #expect(try await store.toggleBookmark("I-II.1.2", at: Date(timeIntervalSince1970: 2)) == true)
         #expect(try await store.bookmarkIDs() == ["I-II.1.2", "I-II.1"])
-        #expect(try await store.isBookmarked("I-II.1"))
+        #expect(try await store.bookmarkIDs().contains("I-II.1"))
         #expect(try await store.toggleBookmark("I-II.1", at: Date(timeIntervalSince1970: 3)) == false)
-        #expect(try await store.isBookmarked("I-II.1") == false)
+        #expect(try await store.bookmarkIDs().contains("I-II.1") == false)
         #expect(try await store.bookmarkIDs() == ["I-II.1.2"])
         try await store.eraseAll()
         #expect(try await store.bookmarkIDs().isEmpty)
@@ -146,7 +155,7 @@ import Testing
 
     @Test func everythingIsReadBackFromTheFile() async throws {
         let url = tempURL()
-        defer { try? FileManager.default.removeItem(at: url) }
+        defer { removeFile(at: url) }
         let day = SummaDay(year: 2026, month: 11, day: 24)
 
         let a = LocalUserStore(fileURL: url)
@@ -182,7 +191,7 @@ import Testing
 
     @Test func inMemoryWritesNoFile() async throws {
         let url = tempURL()
-        defer { try? FileManager.default.removeItem(at: url) }
+        defer { removeFile(at: url) }
         let store = LocalUserStore(inMemory: true, fileURL: url)
         var settings = ReaderSettings()
         settings.defaultMinutes = 20
@@ -192,7 +201,7 @@ import Testing
 
     @Test func eraseAllEmptiesTheFileToo() async throws {
         let url = tempURL()
-        defer { try? FileManager.default.removeItem(at: url) }
+        defer { removeFile(at: url) }
         let a = LocalUserStore(fileURL: url)
         try await a.toggleBookmark("I-II.1", at: Date(timeIntervalSince1970: 1))
         try await a.eraseAll()
@@ -202,7 +211,7 @@ import Testing
 
     @Test func unreadableFileStartsEmpty() async throws {
         let url = tempURL()
-        defer { try? FileManager.default.removeItem(at: url) }
+        defer { removeFile(at: url) }
         try Data("not json".utf8).write(to: url)
         let a = LocalUserStore(fileURL: url)
         #expect(try await a.settings() == ReaderSettings())

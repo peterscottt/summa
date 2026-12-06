@@ -25,7 +25,8 @@ struct TreatiseWindowView: View {
             var panes = context
             panes.clip(to: arch)
             var lines = Path()
-            for (index, status) in statuses.enumerated() {
+            for index in 0..<statuses.count {
+                let status = statuses[index]
                 // Panes fill from the bottom row up, left to right.
                 let row = rows - 1 - index / columns
                 let column = index % columns

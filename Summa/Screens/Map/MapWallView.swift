@@ -19,7 +19,7 @@ struct MapWallView: View {
                 Button {
                     model.showingSettings = true
                 } label: {
-                    PersonIcon().stroke(Theme.green, lineWidth: 1.5)
+                    Image(systemName: "person.circle").resizable().scaledToFit().foregroundStyle(Theme.green)
                         .frame(width: 26, height: 26)
                         .frame(width: 44, height: 44)
                         .contentShape(Rectangle())

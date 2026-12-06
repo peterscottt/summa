@@ -4,7 +4,7 @@ import XCTest
 /// These tests talk to the Firebase Local Emulator on this Mac, never the real project.
 @MainActor
 final class AccountFlowTests: XCTestCase {
-    private var app: XCUIApplication!
+    private let app = XCUIApplication()
 
     /// Only ever sent to the emulator on this Mac.
     private let password = "emulator-only-pass"
@@ -19,7 +19,6 @@ final class AccountFlowTests: XCTestCase {
             print("😡 ERROR: Could not reach the emulator. \(error)")
             throw XCTSkip("The Firebase Local Emulator is not running. Start it with: firebase emulators:start --only auth,firestore --project demo-summa")
         }
-        app = XCUIApplication()
     }
 
     private func launch(reset: Bool) {

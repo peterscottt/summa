@@ -55,23 +55,19 @@ struct SettingsView: View {
                     .accessibilityIdentifier("settingsPace")
 
                     SectionLabelView(title: "Reminder").padding(.top, 16)
-                    Button {
-                        setReminder(on: !reminderOn)
-                    } label: {
-                        HStack {
-                            Text("Daily reminder").font(Theme.serif(17))
-                            Spacer()
-                            SquareSwitchView(isOn: reminderOn)
-                        }
+                    Toggle("Daily reminder", isOn: $reminderOn)
+                        .font(Theme.serif(17))
+                        .tint(Theme.green)
                         .frame(minHeight: 50)
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("Daily reminder")
-                    .accessibilityValue(reminderOn ? "On" : "Off")
-                    .accessibilityAddTraits(.isButton)
-                    .accessibilityIdentifier("settingsReminder")
+                        .accessibilityIdentifier("settingsReminder")
+                        // Runs when the switch is flipped. It is skipped when the switch already
+                        // matches what is saved, which is the case when the screen first loads the
+                        // saved value and when setReminder turns the switch back off itself.
+                        .onChange(of: reminderOn) {
+                            if reminderOn != model.reminderOn {
+                                setReminder(on: reminderOn)
+                            }
+                        }
                     if reminderOn {
                         SettingsDividerView()
                         DatePicker(selection: $reminderTime, displayedComponents: .hourAndMinute) {
@@ -127,7 +123,7 @@ struct SettingsView: View {
         .foregroundStyle(Theme.text)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.eggshell.ignoresSafeArea())
-        .fullScreenCover(isPresented: $editingPace) {
+        .sheet(isPresented: $editingPace) {
             PaceView(
                 title: "How long each day?",
                 buttonTitle: "Save",
@@ -139,7 +135,7 @@ struct SettingsView: View {
                 }
             )
         }
-        .fullScreenCover(isPresented: $editingProfile) {
+        .sheet(isPresented: $editingProfile) {
             NavigationStack {
                 ProfileView(profile: model.profile ?? Profile())
             }
@@ -164,9 +160,12 @@ struct SettingsView: View {
     private func setReminder(on: Bool) {
         Task {
             let result = await Reminder.set(on: on, at: reminderTime)
-            reminderOn = on && result
+            let isOn = on && result
             reminderNote = (on && !result) ? "Notifications are turned off for Summa in the Settings app." : nil
-            model.saveReminder(on: reminderOn, time: reminderTime)
+            model.saveReminder(on: isOn, time: reminderTime)
+            if reminderOn != isOn {
+                reminderOn = isOn
+            }
         }
     }
 
@@ -210,4 +209,9 @@ struct SettingsView: View {
             isDeleting = false
         }
     }
+}
+
+#Preview {
+    SettingsView()
+        .environment(AppModel.preview)
 }

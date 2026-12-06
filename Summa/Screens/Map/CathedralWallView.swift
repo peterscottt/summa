@@ -58,7 +58,8 @@ struct CathedralWallView: View {
             star.closeSubpath()
             context.stroke(star, with: ink, lineWidth: 1.25)
 
-            for (rowIndex, row) in rows.enumerated() {
+            for rowIndex in 0..<rows.count {
+                let row = rows[rowIndex]
                 let label = Text(row.label)
                     .font(Theme.serif(11, weight: .semibold))
                     .tracking(1.5)

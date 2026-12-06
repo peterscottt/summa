@@ -23,7 +23,8 @@ enum LessonText {
         var result: [AttributedString] = []
         // Pointer offsets count Unicode scalars in the paragraphs joined by "\n".
         var paragraphStart = 0
-        for (index, paragraph) in passage.paragraphs.enumerated() {
+        for index in 0..<passage.paragraphs.count {
+            let paragraph = passage.paragraphs[index]
             let scalars = Array(paragraph.unicodeScalars)
             let local = occurrences.compactMap { occurrence -> (range: Range<Int>, termID: String)? in
                 let start = occurrence.pointer.start - paragraphStart
@@ -84,7 +85,8 @@ enum LessonText {
             run = String.UnicodeScalarView()
         }
 
-        for (index, scalar) in scalars.enumerated() {
+        for index in 0..<scalars.count {
+            let scalar = scalars[index]
             if scalar == "_" {
                 flush()
                 italic.toggle()

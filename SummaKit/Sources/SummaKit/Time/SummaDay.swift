@@ -41,10 +41,10 @@ public struct SummaDay: Hashable, Codable, Sendable, Comparable, CustomStringCon
         )
     }
 
-    public var description: String { key }
+    public var description: String { return key }
 
     public static func < (lhs: SummaDay, rhs: SummaDay) -> Bool {
-        (lhs.year, lhs.month, lhs.day) < (rhs.year, rhs.month, rhs.day)
+        return (lhs.year, lhs.month, lhs.day) < (rhs.year, rhs.month, rhs.day)
     }
 
     /// The moment this day ends and the next begins: 3 AM on the following calendar day.
