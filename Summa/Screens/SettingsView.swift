@@ -1,18 +1,23 @@
+import FirebaseAuth
 import SummaKit
 import SwiftUI
-import UserNotifications
 
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @State private var editingPace = false
+    @State private var editingProfile = false
     @State private var reminderOn = false
     @State private var reminderTime = Date()
     @State private var reminderNote: String?
+    @State private var confirmingDelete = false
+    @State private var deleteFailed = false
+    @State private var deleteMessage = ""
+    @State private var isDeleting = false
 
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                BackLink(title: "Map") { model.showingSettings = false }
+                BackLinkView(title: "Map") { model.showingSettings = false }
                 Spacer()
             }
             .padding(.horizontal, 12)
@@ -23,39 +28,48 @@ struct SettingsView: View {
                         .font(Theme.display(40))
                         .accessibilityAddTraits(.isHeader)
 
-                    SectionLabel(title: "Reading").padding(.top, 22)
+                    SectionLabelView(title: "Profile").padding(.top, 22)
+                    Button {
+                        editingProfile = true
+                    } label: {
+                        SettingsRowView(title: "Display name", value: model.profile?.displayName ?? "Not set", chevron: true)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("settingsProfile")
+
+                    SectionLabelView(title: "Reading").padding(.top, 16)
                     Button {
                         model.cycleTextSize()
                     } label: {
-                        row("Text size", value: model.textSizeName, chevron: true)
+                        SettingsRowView(title: "Text size", value: model.textSizeName, chevron: true)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("settingsTextSize")
-                    divider
+                    SettingsDividerView()
                     Button {
                         editingPace = true
                     } label: {
-                        row("Minutes a day", value: "\(model.minutesPerDay)", chevron: true)
+                        SettingsRowView(title: "Minutes a day", value: "\(model.minutesPerDay)", chevron: true)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("settingsPace")
 
-                    SectionLabel(title: "Reminder").padding(.top, 16)
-                    HStack {
-                        Text("Daily reminder").font(Theme.serif(17))
-                        Spacer()
-                        SquareSwitch(isOn: reminderOn)
-                    }
-                    .frame(minHeight: 50)
-                    .contentShape(Rectangle())
-                    .onTapGesture { setReminder(on: !reminderOn) }
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("Daily reminder")
-                    .accessibilityValue(reminderOn ? "On" : "Off")
-                    .accessibilityAddTraits(.isButton)
-                    .accessibilityIdentifier("settingsReminder")
+                    SectionLabelView(title: "Reminder").padding(.top, 16)
+                    Toggle("Daily reminder", isOn: $reminderOn)
+                        .font(Theme.serif(17))
+                        .tint(Theme.green)
+                        .frame(minHeight: 50)
+                        .accessibilityIdentifier("settingsReminder")
+                        // Runs when the switch is flipped. It is skipped when the switch already
+                        // matches what is saved, which is the case when the screen first loads the
+                        // saved value and when setReminder turns the switch back off itself.
+                        .onChange(of: reminderOn) {
+                            if reminderOn != model.reminderOn {
+                                setReminder(on: reminderOn)
+                            }
+                        }
                     if reminderOn {
-                        divider
+                        SettingsDividerView()
                         DatePicker(selection: $reminderTime, displayedComponents: .hourAndMinute) {
                             Text("Time").font(Theme.serif(17))
                         }
@@ -70,13 +84,36 @@ struct SettingsView: View {
                             .padding(.top, 6)
                     }
 
-                    SectionLabel(title: "App lock").padding(.top, 16)
-                    row("Locked apps", value: "Not available yet", chevron: false)
+                    SectionLabelView(title: "App lock").padding(.top, 16)
+                    SettingsRowView(title: "Locked apps", value: "Not available yet", chevron: false)
 
-                    SectionLabel(title: "About").padding(.top, 16)
-                    row("Translation", value: "English Dominican Province", chevron: false)
-                    divider
-                    row("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "", chevron: false)
+                    SectionLabelView(title: "About").padding(.top, 16)
+                    SettingsRowView(title: "Translation", value: "English Dominican Province", chevron: false)
+                    SettingsDividerView()
+                    SettingsRowView(title: "Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "", chevron: false)
+
+                    if !LaunchArgument.usesLocalStore {
+                        SectionLabelView(title: "Account").padding(.top, 16)
+                        SettingsRowView(title: "Signed in as", value: Auth.auth().currentUser?.email ?? "", chevron: false)
+                        SettingsDividerView()
+                        Button {
+                            signOut()
+                        } label: {
+                            SettingsRowView(title: "Sign Out", value: "", chevron: false)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(isDeleting)
+                        .accessibilityIdentifier("settingsSignOut")
+                        SettingsDividerView()
+                        Button {
+                            confirmingDelete = true
+                        } label: {
+                            SettingsRowView(title: "Delete Account", value: "", chevron: false)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(isDeleting)
+                        .accessibilityIdentifier("settingsDeleteAccount")
+                    }
                 }
                 .padding(.horizontal, Theme.pagePadding)
                 .padding(.top, 8)
@@ -86,7 +123,7 @@ struct SettingsView: View {
         .foregroundStyle(Theme.text)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.eggshell.ignoresSafeArea())
-        .fullScreenCover(isPresented: $editingPace) {
+        .sheet(isPresented: $editingPace) {
             PaceView(
                 title: "How long each day?",
                 buttonTitle: "Save",
@@ -98,81 +135,83 @@ struct SettingsView: View {
                 }
             )
         }
+        .sheet(isPresented: $editingProfile) {
+            NavigationStack {
+                ProfileView(profile: model.profile ?? Profile())
+            }
+        }
         .onAppear {
             reminderOn = model.reminderOn
             reminderTime = model.reminderTime
         }
-    }
-
-    private var divider: some View {
-        Theme.hairline.frame(height: 1)
-    }
-
-    private func row(_ title: String, value: String, chevron: Bool) -> some View {
-        HStack(spacing: 12) {
-            Text(title).font(Theme.serif(17))
-            Spacer()
-            Text(value).font(Theme.serif(15)).foregroundStyle(Theme.quiet)
-            if chevron {
-                Chevron().stroke(Theme.green, style: StrokeStyle(lineWidth: 1.8)).frame(width: 6, height: 11)
-            }
+        .alert("Delete your account?", isPresented: $confirmingDelete) {
+            Button("Delete", role: .destructive) { deleteAccount() }
+            Button("Cancel", role: .cancel) { }
+        } message: {
+            Text("This erases your reading, your bookmarks and your profile. It cannot be undone.")
         }
-        .frame(minHeight: 50)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
+        .alert("Could not delete the account", isPresented: $deleteFailed) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(deleteMessage)
+        }
     }
 
     private func setReminder(on: Bool) {
         Task {
             let result = await Reminder.set(on: on, at: reminderTime)
-            reminderOn = on && result
+            let isOn = on && result
             reminderNote = (on && !result) ? "Notifications are turned off for Summa in the Settings app." : nil
-            model.saveReminder(on: reminderOn, time: reminderTime)
+            model.saveReminder(on: isOn, time: reminderTime)
+            if reminderOn != isOn {
+                reminderOn = isOn
+            }
         }
     }
-}
 
-/// The square on-off switch from the designs.
-struct SquareSwitch: View {
-    let isOn: Bool
-
-    var body: some View {
-        ZStack(alignment: isOn ? .trailing : .leading) {
-            Rectangle().fill(isOn ? Theme.green : Color.clear)
-            Rectangle().strokeBorder(Theme.green, lineWidth: 1.5)
-            Rectangle()
-                .fill(isOn ? Theme.eggshell : Theme.green)
-                .frame(width: 20, height: 20)
-                .padding(4)
-        }
-        .frame(width: 50, height: 28)
-        .animation(.easeOut(duration: 0.12), value: isOn)
-    }
-}
-
-/// The daily reminder: one local notification that repeats at the chosen time.
-enum Reminder {
-    static let identifier = "daily-reminder"
-
-    /// Turns the reminder on or off. Returns false when it was asked to turn on
-    /// but the reader has not allowed notifications.
-    static func set(on: Bool, at time: Date) async -> Bool {
-        let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: [identifier])
-        guard on else { return true }
-        let allowed = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
-        guard allowed else { return false }
-        let content = UNMutableNotificationContent()
-        content.title = "Summa"
-        content.body = "Today's reading is waiting."
-        content.sound = .default
-        let parts = Calendar.current.dateComponents([.hour, .minute], from: time)
-        let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: true)
+    private func signOut() {
         do {
-            try await center.add(UNNotificationRequest(identifier: identifier, content: content, trigger: trigger))
-            return true
+            model.showingSettings = false
+            try Auth.auth().signOut()
         } catch {
-            return false
+            print("😡 ERROR: Could not sign out. \(error.localizedDescription)")
         }
     }
+
+    /// Erases the reader's saved data, then the account itself.
+    /// ContentView shows the sign-in screen by itself once the account is gone.
+    private func deleteAccount() {
+        isDeleting = true
+        Task {
+            // Ask Firebase who is signed in from inside the task, so nothing
+            // has to be handed across into it.
+            guard let user = Auth.auth().currentUser else {
+                print("😡 ERROR: Tried to delete an account with nobody signed in.")
+                isDeleting = false
+                return
+            }
+            do {
+                // The data goes first: once the account is gone, the rules
+                // would no longer let this phone delete it.
+                try await model.eraseAllSavedData()
+                try await user.delete()
+                model.showingSettings = false
+            } catch {
+                print("😡 ERROR: Could not delete the account. \(error.localizedDescription)")
+                let code = (error as NSError).code
+                if code == AuthErrorCode.requiresRecentLogin.rawValue {
+                    deleteMessage = "Your reading was erased, but for safety Firebase needs a fresh sign-in before it deletes the account itself. Sign out, sign in again, then tap Delete Account once more."
+                } else {
+                    deleteMessage = error.localizedDescription
+                }
+                deleteFailed = true
+            }
+            isDeleting = false
+        }
+    }
+}
+
+#Preview {
+    SettingsView()
+        .environment(AppModel.preview)
 }

@@ -20,12 +20,12 @@ enum Theme {
 
     /// Gloock, for titles, big numbers and buttons.
     static func display(_ size: CGFloat) -> Font {
-        .custom("Gloock", size: size)
+        return .custom("Gloock", size: size)
     }
 
     /// Source Serif 4, for reading text and labels.
     static func serif(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
-        .custom("Source Serif 4", size: size).weight(weight)
+        return .custom("Source Serif 4", size: size).weight(weight)
     }
 
     /// Small uppercase label style: 12pt semibold with wide tracking.
@@ -50,7 +50,7 @@ extension Color {
 extension View {
     /// The small green uppercase label used all over the app.
     func summaLabel(color: Color = Theme.green, tracking: CGFloat = Theme.labelTracking) -> some View {
-        font(Theme.labelFont)
+        return font(Theme.labelFont)
             .tracking(tracking)
             .textCase(.uppercase)
             .foregroundStyle(color)

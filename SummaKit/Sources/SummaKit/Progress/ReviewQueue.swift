@@ -44,10 +44,18 @@ public enum ReviewQueue {
             state.latestWrong = !answer.isCorrect
             states[answer.questionID] = state
         }
-        return states
-            .filter { $0.value.latestWrong && $0.value.reviewsSinceLesson < maxReviewAttempts }
-            .sorted { ($0.value.missedAt, $0.key) < ($1.value.missedAt, $1.key) }
-            .prefix(limit)
-            .map(\.key)
+        // Oldest miss first; questions missed at the same moment go in id order.
+        let ordered = states.sorted { ($0.value.missedAt, $0.key) < ($1.value.missedAt, $1.key) }
+        // Keep the ones still owed a review, and stop once there are enough.
+        var questionIDs: [String] = []
+        for entry in ordered {
+            if questionIDs.count >= limit {
+                break
+            }
+            if entry.value.latestWrong && entry.value.reviewsSinceLesson < maxReviewAttempts {
+                questionIDs.append(entry.key)
+            }
+        }
+        return questionIDs
     }
 }

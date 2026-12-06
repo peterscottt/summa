@@ -1,23 +1,33 @@
 # Summa App
 
-Offline-first iPhone app that serves the Summa Theologiae as daily lessons with a Screen Time lock. The v1 plan is `docs/summa-app-build-plan.md`. Where it disagrees with `docs/summa-app-concept.md`, the concept doc wins.
+iPhone app that serves the Summa Theologiae as daily lessons with a Screen Time lock. A reader signs in once; after that it works with no connection. The v1 plan is `docs/summa-app-build-plan.md`. Where it disagrees with `docs/summa-app-concept.md`, the concept doc wins.
 
 ## Layout
 - `project.yml`: XcodeGen. Run `xcodegen generate` after changing it. `Summa.xcodeproj` is not committed.
-- `Summa/`: SwiftUI app target (screens, navigation, theme).
-- `SummaKit/`: Swift package for logic (content models, session engine, clock, day boundary). Test with `cd SummaKit && swift test`.
+- `Summa/`: SwiftUI app target, one View per file, each named for its view (see `AGENTS.md`).
+  - `Summa/ContentView.swift`: the front door. It shows the sign-in screen or the app, and makes the `AppModel` for the signed-in reader.
+  - `Summa/App/`: `AppModel`, the shared model every screen reads; `FirestoreUserStore`, the reader's saved data in Cloud Firestore; `AppModel+BookNavigation.swift`; small non-view types (`AppTab`, `ReadStatus`, `MapScreen`, `Reminder`, `AppStrings`).
+  - `Summa/Screens/`: the screens. Folders `Session/`, `Book/`, `Map/` and `Mastery/` hold the views for those parts.
+  - `Summa/Theme/`: colors and type (`Theme.swift`), shared views such as `MainButtonStyle` and `SummaTabBarView`, and every small drawn outline in `Shapes.swift`.
+- `SummaKit/`: Swift package for logic (content models, session engine, clock, day boundary). It has no Firebase. `Store/` holds the saved records, `UserStoring` (the functions any store must have) and `LocalUserStore` (the stand-in store the tests use). Test with `cd SummaKit && swift test`.
 - `SummaUITests/`: end-to-end tests that drive the real UI. Run with `xcodebuild test -project Summa.xcodeproj -scheme Summa -destination 'platform=iOS Simulator,id=<simulator id>' -derivedDataPath build`. Pick the simulator by id; picking by name has failed on this Mac.
+- `SummaTests/`: unit tests that run `FirestoreUserStore` and the Security Rules against the Firebase Local Emulator. They run with the same `xcodebuild test` command and skip themselves when the emulator is not running. `SummaUITests/AccountFlowTests` does the same for sign-in.
+- `firebase.json`, `firestore.rules`: the emulator's settings and the Security Rules. Peter publishes the rules in the Firebase console himself; the file is the copy the tests use.
 - `Content/`: `lessons/*.json` are hand-written and reviewed; `content.json` is built from them by `scripts/build_content.py` and bundled into the app. Fonts live in `Summa/Resources/Fonts`.
 - `docs/decisions-log.md`: every choice Claude made without asking. Add to it whenever you decide something unattended.
 - `scripts/`: text pipeline scripts. Raw downloads go in `scripts/raw/` and are never edited by hand.
 
 ## Rules
-- iOS 18 and up. No server, no sign-in.
+- iOS 18 and up. Firebase is the only server: email and password sign-in, and Cloud Firestore for everything a reader saves (`docs/firestore-prd.md`). No other server.
+- `Summa/GoogleService-Info.plist` is not in Git. A fresh clone does not build until Peter's copy is put in `Summa/`. Never print, paste or commit it.
+- Tests never touch the real Firebase project. UI tests pass `-localStore YES`; account and store tests use the emulator. Start it from the repo folder with `PATH=/opt/homebrew/opt/openjdk@21/bin:$HOME/.npm-global/bin:$PATH firebase emulators:start --only auth,firestore --project demo-summa`.
+- Never loosen the Security Rules, and never publish them for Peter.
 - One commit per ticket, ticket ID first: `SUM-07: ...`.
 - A Summa day rolls over at 3 AM local, not midnight.
 - Session clock counts everything inside the session (term cards and quizzes included) and pauses in the background. Smallest session is 5 minutes.
 - A quote from the Summa is never stored as copied text. Store a pointer (passage, start, end).
 - Screen Time lock code can only be tested on a real iPhone, not the simulator.
-- The app takes testing launch arguments: `-resetStore YES`, `-inMemoryStore YES`, `-clockSpeed N`, `-summaNow yyyy-MM-ddTHH:mm:ss`.
+- The app takes testing launch arguments (debug builds): `-localStore YES` (no sign-in, no Firebase, saves to a file), `-firebaseEmulator YES` (Firebase calls go to the Local Emulator), `-resetStore YES` (deletes the local file; with the emulator, signs out), `-inMemoryStore YES`, `-skipSignup YES`, `-clockSpeed N`, `-summaNow yyyy-MM-ddTHH:mm:ss`.
 - Colors, type and shared controls come from `Summa/Theme`. Follow `docs/summa-app-visual-direction.md`; the drawn screens are in `docs/screens/unpacked`.
 - No AI features inside the app. AI only drafts content that people then check.
+- Swift code in `Summa/` follows `AGENTS.md`. The approved exceptions are in `docs/agents-exceptions.md`.

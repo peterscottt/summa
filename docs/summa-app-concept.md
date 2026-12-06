@@ -42,7 +42,7 @@ The mission is to read the whole Summa. Reading the original text is the main fo
 | What counts | Only lessons count toward the streak, the map, mastery, and the app unlock. Book view reading does not. |
 | First screen each day | Today's question screen, with Begin one tap away. The Map is one tap back. |
 | Map detail | The smallest piece on the whole-Summa Map is a treatise, about 33 in all |
-| Signup | Three steps: choose a path, set a pace, choose apps to lock |
+| Signup | Create an account, choose a display name, then three steps: choose a path, set a pace, choose apps to lock |
 | Map to lesson | Tapping a window on the Map opens that treatise. It lists its questions, and tapping one opens the question screen. |
 | Treatise window | On the treatise screen the window has one pane per question, and each pane colors in when its question is done. |
 | Locked app screen | Shown by Apple when a locked app is opened. It says "Locked until you read" with today's article. "Read now" sends a notification that opens the app. |
@@ -54,6 +54,8 @@ The mission is to read the whole Summa. Reading the original text is the main fo
 - **Mastery:** the skill tree of concepts the user has learned.
 
 ## Signup
+
+Before the three steps, the reader creates an account with an email and a password, or signs in to one they already have. A new reader then types a display name. The account is what lets their reading follow them to another phone (decided 2026-11-30, `docs/firestore-prd.md`).
 
 1. **Choose your path:** the whole Summa or the 30-day tour. The user can switch later.
 2. **Set your pace:** drag one bar to pick minutes a day, from 5 to 60. The finish date updates as the bar moves.
@@ -243,7 +245,7 @@ Why it helps the reading:
 - Is Book view free for everyone, or part of the subscription?
 - Who draws the concept tree and decides which concepts build on which?
 - Does the next-step button in a lesson stay locked until the reader scrolls to the end? The screens are drawn that way.
-- Do term cards advance by button, by swipe, or both?
+- Do term cards advance by button, by swipe, or both? Answer (2026-12-04): by button.
 - What does the prayer before study look like, and is it the full prayer or a short form?
 
 ## Screens not designed yet

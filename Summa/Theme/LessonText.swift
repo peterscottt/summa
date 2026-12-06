@@ -8,7 +8,7 @@ enum LessonText {
     static let termScheme = "summa-term"
 
     static func termURL(_ id: String) -> URL? {
-        URL(string: "\(termScheme)://\(id)")
+        return URL(string: "\(termScheme)://\(id)")
     }
 
     /// One attributed string per paragraph of the passage.
@@ -23,12 +23,16 @@ enum LessonText {
         var result: [AttributedString] = []
         // Pointer offsets count Unicode scalars in the paragraphs joined by "\n".
         var paragraphStart = 0
-        for (index, paragraph) in passage.paragraphs.enumerated() {
+        for index in 0..<passage.paragraphs.count {
+            let paragraph = passage.paragraphs[index]
             let scalars = Array(paragraph.unicodeScalars)
             let local = occurrences.compactMap { occurrence -> (range: Range<Int>, termID: String)? in
                 let start = occurrence.pointer.start - paragraphStart
                 let end = occurrence.pointer.end - paragraphStart
-                guard start >= 0, end <= scalars.count, start < end else { return nil }
+                guard start >= 0, end <= scalars.count, start < end else {
+                    print("😡 ERROR: Term \(occurrence.termID) has a range \(start)..<\(end) outside its paragraph of \(scalars.count) characters.")
+                    return nil
+                }
                 return (start..<end, occurrence.termID)
             }
             var text = AttributedString()
@@ -49,7 +53,7 @@ enum LessonText {
 
     /// Plain quoted text with source italics applied and underscores removed.
     static func quote(_ raw: String) -> AttributedString {
-        styled(Array(raw.unicodeScalars), terms: [], raisedInitial: false, font: nil, initialSize: 44)
+        return styled(Array(raw.unicodeScalars), terms: [], raisedInitial: false, font: nil, initialSize: 44)
     }
 
     private static func styled(
@@ -81,7 +85,8 @@ enum LessonText {
             run = String.UnicodeScalarView()
         }
 
-        for (index, scalar) in scalars.enumerated() {
+        for index in 0..<scalars.count {
+            let scalar = scalars[index]
             if scalar == "_" {
                 flush()
                 italic.toggle()
@@ -114,10 +119,10 @@ extension Passage {
     /// How a passage is named beside a quote: "Objection 1", "Answer", and so on.
     var displayName: String {
         switch kind {
-        case .objection: "Objection \(number ?? 0)"
-        case .onTheContrary: "On the contrary"
-        case .answer: "Answer"
-        case .reply: "Reply to Objection \(number ?? 0)"
+        case .objection: return "Objection \(number ?? 0)"
+        case .onTheContrary: return "On the contrary"
+        case .answer: return "Answer"
+        case .reply: return "Reply to Objection \(number ?? 0)"
         }
     }
 }

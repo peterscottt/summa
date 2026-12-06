@@ -3,17 +3,16 @@ import XCTest
 /// The Mastery tab: the skill tree fills in only by finishing lessons.
 @MainActor
 final class MasteryTests: XCTestCase {
-    private var app: XCUIApplication!
+    private let app = XCUIApplication()
 
     override func setUp() async throws {
         continueAfterFailure = false
-        app = XCUIApplication()
     }
 
     private var primary: XCUIElement { app.buttons["primaryButton"] }
 
     func testConceptsAreLockedUntilTheirArticleIsRead() {
-        app.launchArguments = ["-resetStore", "YES", "-skipSignup", "YES", "-clockSpeed", "200"]
+        app.launchArguments = ["-resetStore", "YES", "-skipSignup", "YES", "-clockSpeed", "200", "-localStore", "YES"]
         app.launch()
         XCTAssertTrue(app.buttons["tab-mastery"].waitForExistence(timeout: 10))
         app.buttons["tab-mastery"].tap()
@@ -38,7 +37,7 @@ final class MasteryTests: XCTestCase {
         app.buttons["tab-map"].tap()
         app.buttons["todayButton"].tap()
         XCTAssertTrue(primary.waitForExistence(timeout: 5))
-        app.otherElements["minutesBar"].coordinate(withNormalizedOffset: CGVector(dx: 5.0 / 60, dy: 0.25)).tap()
+        app.sliders["minutesBar"].adjust(toNormalizedSliderPosition: 5.0 / 60)
         let field = app.textFields["intentionField"]
         for _ in 0..<3 {
             field.tap()

@@ -1,26 +1,20 @@
 import Foundation
-import SwiftData
 
-// Saved user data. Every property has a default and nothing is marked unique,
-// so iCloud sync (CloudKit) can be switched on later without a migration.
+// The reader's saved data as plain Codable structs. Any store that follows
+// `UserStoring` reads and writes these. Every property has a starting value.
 
-@Model
-public final class SettingsRecord {
+public struct ReaderSettings: Codable, Equatable, Sendable {
     public var defaultMinutes: Int = 15
     public var startDate: Date?
     public var textSizeStep: Int = 0
     public var reminderOn: Bool = false
     /// Minutes after midnight. 480 is 8:00 AM.
     public var reminderMinuteOfDay: Int = 480
-    public var lockOn: Bool = false
-    /// The reader's own measured pace. Nil until enough sessions exist.
-    public var measuredWordsPerMinute: Double?
 
     public init() {}
 }
 
-@Model
-public final class SessionRecord {
+public struct SessionEntry: Codable, Equatable, Sendable {
     /// `SummaDay.key` of the day this session belongs to. One session per day.
     public var dayKey: String = ""
     public var minutesSet: Int = 0
@@ -35,8 +29,7 @@ public final class SessionRecord {
 }
 
 /// One per finished article. The source of truth for progress.
-@Model
-public final class LessonCompletionRecord {
+public struct LessonCompletion: Codable, Equatable, Sendable {
     public var articleID: String = ""
     public var sessionDayKey: String = ""
     public var finishedAt: Date = Date.distantPast
@@ -45,8 +38,7 @@ public final class LessonCompletionRecord {
     public init() {}
 }
 
-@Model
-public final class QuizAnswerRecord {
+public struct QuizAnswer: Codable, Equatable, Sendable {
     public var questionID: String = ""
     public var questionVersion: Int = 1
     public var chosenIndex: Int = 0
@@ -58,10 +50,26 @@ public final class QuizAnswerRecord {
 }
 
 /// A saved place in the Book: a question ("I-II.1") or an article ("I-II.1.2").
-@Model
-public final class BookmarkRecord {
+public struct Bookmark: Codable, Equatable, Sendable {
     public var targetID: String = ""
     public var createdAt: Date = Date.distantPast
+
+    public init() {}
+}
+
+/// What other readers may one day see about this reader. Never holds the email
+/// address, the session intention, quiz answers or bookmarks.
+/// Any property added later must be optional, so saved profiles keep matching.
+public struct Profile: Codable, Equatable, Sendable {
+    /// 1 to 30 characters. Two readers may share a name.
+    public var displayName: String = ""
+    public var joinedAt: Date = Date.distantPast
+    /// The reader's choice to share the two counts below. Starts off.
+    public var showsProgress: Bool = false
+    /// Saved as 0 while `showsProgress` is false.
+    public var streakCount: Int = 0
+    /// Saved as 0 while `showsProgress` is false.
+    public var articlesFinished: Int = 0
 
     public init() {}
 }

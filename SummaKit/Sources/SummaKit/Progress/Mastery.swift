@@ -9,7 +9,7 @@ public enum MasteryLevel: Int, Comparable, Hashable, Sendable {
     case mastered
 
     public static func < (lhs: MasteryLevel, rhs: MasteryLevel) -> Bool {
-        lhs.rawValue < rhs.rawValue
+        return lhs.rawValue < rhs.rawValue
     }
 }
 

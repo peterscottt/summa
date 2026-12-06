@@ -4,34 +4,21 @@ import SwiftUI
 /// The reading page for one step of an article: objections, answer, or replies.
 /// The next-step button stays locked until the reader has scrolled to the end.
 struct ReadingView: View {
-    typealias Part = ArticleText.Part
+    typealias Part = ArticleTextView.Part
 
     @Environment(AppModel.self) private var model
     let articleID: String
     let part: Part
 
-    @State private var position = ScrollPosition(edge: .top)
     @State private var metrics = ScrollMetrics()
     @State private var reachedEnd = false
-
-    private var hasReplies: Bool {
-        model.content.passages(forArticle: articleID).contains { $0.kind == .reply }
-    }
-
-    private var nextTitle: String {
-        switch part {
-        case .objections: "Answer"
-        case .answer: hasReplies ? "Replies" : "Quiz"
-        case .replies: "Quiz"
-        }
-    }
 
     var body: some View {
         let article = model.content.article(articleID)
         let stepCount = hasReplies ? 3 : 2
         VStack(spacing: 0) {
-            LessonHeader(minutesLeft: model.engine.minutesLeft, onClose: model.closeSession) {
-                StepDiamonds(
+            LessonHeaderView(onClose: model.closeSession) {
+                StepDiamondsView(
                     count: stepCount, current: part.rawValue, connected: true,
                     label: "Step \(part.rawValue + 1) of \(stepCount): \(part.title)"
                 )
@@ -39,21 +26,20 @@ struct ReadingView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     if let article {
-                        LocationLine(parts: model.location(of: article))
+                        LocationLineView(parts: model.location(of: article))
                         Text(article.title)
                             .font(Theme.display(32))
                             .padding(.top, 6)
                             .accessibilityAddTraits(.isHeader)
                     }
-                    SectionLabel(title: part.title).padding(.top, 18)
-                    ArticleText(articleID: articleID, part: part, size: model.readingSize)
+                    SectionLabelView(title: part.title).padding(.top, 18)
+                    ArticleTextView(articleID: articleID, part: part, size: model.readingSize)
                         .padding(.top, 14)
                 }
                 .padding(.horizontal, Theme.pagePadding)
                 .padding(.top, 8)
                 .padding(.bottom, 28)
             }
-            .scrollPosition($position)
             .onScrollGeometryChange(for: ScrollMetrics.self) { geometry in
                 ScrollMetrics(
                     offset: geometry.contentOffset.y + geometry.contentInsets.top,
@@ -66,20 +52,20 @@ struct ReadingView: View {
                     reachedEnd = true
                 }
             }
-            PinnedBottom(progress: reachedEnd ? 1 : metrics.progress, progressLabel: "\(part.title) read") {
+            PinnedBottomView(progress: reachedEnd ? 1 : metrics.progress, progressLabel: "\(part.title) read") {
                 VStack(spacing: 2) {
                     if reachedEnd {
                         Button {
                             model.advance()
                         } label: {
-                            ArrowLabel(title: nextTitle)
+                            ArrowLabelView(title: nextTitle)
                         }
                         .buttonStyle(MainButtonStyle())
-                        .accessibilityIdentifier("primaryButton")
+                        .accessibilityIdentifier(AccessibilityID.primaryButton.rawValue)
                     } else {
                         // Reserves the button's space so the text does not jump.
                         Button {} label: {
-                            ArrowLabel(title: nextTitle)
+                            ArrowLabelView(title: nextTitle)
                         }
                         .buttonStyle(MainButtonStyle())
                         .hidden()
@@ -91,18 +77,16 @@ struct ReadingView: View {
         .foregroundStyle(Theme.text)
         .animation(.easeOut(duration: 0.2), value: reachedEnd)
     }
-}
 
-/// How far a scroll view has been scrolled.
-struct ScrollMetrics: Equatable {
-    var offset: CGFloat = 0
-    var viewport: CGFloat = 0
-    var content: CGFloat = 0
+    private var hasReplies: Bool {
+        return model.content.passages(forArticle: articleID).contains { $0.kind == .reply }
+    }
 
-    /// 0 to 1. Content that fits without scrolling counts as fully read.
-    var progress: Double {
-        guard content > 0, viewport > 0 else { return 0 }
-        if content <= viewport + 1 { return 1 }
-        return Double(min(1, max(0, (offset + viewport) / content)))
+    private var nextTitle: String {
+        switch part {
+        case .objections: return "Answer"
+        case .answer: return hasReplies ? "Replies" : "Quiz"
+        case .replies: return "Quiz"
+        }
     }
 }
