@@ -1,6 +1,5 @@
 import FirebaseFirestore
 import Foundation
-import SummaKit
 
 /// The real store: the reader's saved data in Cloud Firestore, under their own id.
 /// It has the same functions as `LocalUserStore`, so `AppModel` cannot tell them apart.
@@ -12,7 +11,6 @@ import SummaKit
 ///   users/{uid}/answers/{auto}       one per quiz answer
 ///   users/{uid}/bookmarks/{targetID} one per bookmark
 ///   profiles/{uid}                   the public profile
-@MainActor
 final class FirestoreUserStore: UserStoring {
     /// The reader's Firebase Auth id. Every path below starts from it.
     private let uid: String

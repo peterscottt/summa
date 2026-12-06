@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// The paragraphs of one passage, with its key terms marked.

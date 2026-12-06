@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// Turns a passage of the Summa into styled text: key terms become tappable,

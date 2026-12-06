@@ -2,17 +2,18 @@ name: Summa
 options:
   bundleIdPrefix: com.summaapp
   deploymentTarget:
-    iOS: "18.0"
+    iOS: "26.0"
   createIntermediateGroups: true
 packages:
-  SummaKit:
-    path: SummaKit
   Firebase:
     url: https://github.com/firebase/firebase-ios-sdk
     from: "13.2.0"
 settings:
   base:
-    SWIFT_VERSION: "6.0"
+    SWIFT_VERSION: "5.0"
+    # The class setup: code runs on the main actor unless it says otherwise.
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
     CODE_SIGN_STYLE: Automatic
     TARGETED_DEVICE_FAMILY: "1"
 targets:
@@ -24,8 +25,6 @@ targets:
       - path: Content/content.json
         buildPhase: resources
     dependencies:
-      - package: SummaKit
-        product: SummaKit
       - package: Firebase
         product: FirebaseAuth
       - package: Firebase

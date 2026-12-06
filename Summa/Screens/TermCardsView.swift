@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// The key term cards shown before reading. Next term by button.
@@ -11,9 +10,10 @@ struct TermCardsView: View {
         let terms = model.content.keyTerms(forArticle: articleID)
         let article = model.content.article(articleID)
         VStack(spacing: 0) {
-            LessonHeaderView(onClose: model.closeSession) {
-                StepDiamondsView(count: terms.count, current: index, label: "Term \(index + 1) of \(terms.count)")
-            }
+            LessonHeaderView(
+                onClose: model.closeSession, stepCount: terms.count, currentStep: index,
+                stepLabel: "Term \(index + 1) of \(terms.count)"
+            )
             VStack(alignment: .leading, spacing: 0) {
                 if let article {
                     LocationLineView(parts: model.location(of: article))
@@ -38,17 +38,21 @@ struct TermCardsView: View {
                     ))
             }
             Spacer(minLength: 0)
-            PinnedBottomView(
-                progress: Double(index + 1) / Double(max(1, terms.count)),
-                progressLabel: "Terms seen"
-            ) {
+            VStack(spacing: 0) {
+                ProgressLineView(
+                    value: Double(index + 1) / Double(max(1, terms.count)),
+                    label: "Terms seen"
+                )
                 Button(action: next) {
                     ArrowLabelView(title: index + 1 < terms.count ? "Next term" : "Start reading")
                 }
                 .buttonStyle(MainButtonStyle())
                 .accessibilityIdentifier(AccessibilityID.primaryButton.rawValue)
                 .padding(.top, 18)
+                .padding(.horizontal, Theme.pagePadding)
+                .padding(.bottom, 14)
             }
+            .background(Theme.eggshell)
         }
         .foregroundStyle(Theme.text)
     }

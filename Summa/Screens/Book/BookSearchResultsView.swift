@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// What the search found: a count, then one row per article.

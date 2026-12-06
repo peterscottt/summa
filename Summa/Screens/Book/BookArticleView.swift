@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// The whole article on one scrolling page. No steps, no quiz, no tab bar.
@@ -52,7 +51,11 @@ struct BookArticleView: View {
                                 .padding(.top, 14)
                         }
                     }
-                    ArticleNeighboursView(article: article)
+                    NeighboursView(
+                        previous: model.neighbourRoute(of: article, forward: false),
+                        next: model.neighbourRoute(of: article, forward: true)
+                    )
+                    .padding(.top, 26)
                 }
                 .padding(.horizontal, Theme.pagePadding)
                 .padding(.top, 8)

@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// Minutes and intention. Both start blank every day, and Begin stays locked
@@ -16,7 +15,7 @@ struct SetupView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            LessonHeaderView(onClose: model.closeSession) { EmptyView() }
+            LessonHeaderView(onClose: model.closeSession)
             ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {

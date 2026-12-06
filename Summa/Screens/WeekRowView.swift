@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// Seven diamonds for the last week, ending with today.

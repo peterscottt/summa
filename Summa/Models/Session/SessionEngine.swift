@@ -1,0 +1,249 @@
+import Foundation
+
+/// Where the reader is in today's session.
+enum SessionStep: Codable, Hashable {
+    /// Choosing minutes and writing an intention. The clock has not started.
+    case setup
+    /// A question missed last time, asked before the first article.
+    case review(index: Int)
+    /// Feedback for a review question.
+    case reviewFeedback(index: Int, chosen: Int)
+    case terms(articleID: String, index: Int)
+    case objections(articleID: String)
+    case answer(articleID: String)
+    case replies(articleID: String)
+    /// Waiting for the reader to pick an option.
+    case quiz(articleID: String, index: Int)
+    /// Showing right or wrong, the source line and the why sentence.
+    case feedback(articleID: String, index: Int, chosen: Int)
+    /// Between two articles, when there is still time left.
+    case handoff(nextArticleID: String)
+    case done
+}
+
+/// Things the engine reports so the app can save them.
+enum SessionEvent: Hashable {
+    case answered(questionID: String, version: Int, chosenIndex: Int, isCorrect: Bool)
+    /// A missed question from an earlier session was answered again.
+    case reviewAnswered(questionID: String, version: Int, chosenIndex: Int, isCorrect: Bool)
+    case articleFinished(articleID: String, secondsSpent: Double)
+}
+
+/// The rules of a daily session, with no UI and no storage.
+///
+/// - The reader reads as many articles as it takes to fill their minutes.
+/// - An article is never cut off: the clock is only checked after a quiz.
+/// - A wrong answer never stops an article from counting.
+/// - The clock counts everything inside the session. The app pauses it in the
+///   background simply by not calling `tick`.
+///
+/// The engine is `Codable` so it can be saved after every step and restored
+/// when the app is reopened.
+struct SessionEngine: Codable, Hashable {
+    static let minimumMinutes = 5
+    static let maximumMinutes = 60
+    static let minuteStep = 5
+    /// Rough time for an article's term cards and quiz, added when planning.
+    static let overheadMinutesPerArticle = 2.0
+    static let startingWordsPerMinute = 200.0
+
+    let section: String
+    private(set) var step: SessionStep = .setup
+    private(set) var minutesSet: Int = 0
+    private(set) var intention: String = ""
+    private(set) var activeSeconds: Double = 0
+    /// Articles finished in this session, in order.
+    private(set) var finishedArticleIDs: [String] = []
+    /// True when the session ended because the section has no lesson left.
+    private(set) var sectionFinished: Bool = false
+    /// Missed questions asked at the start of this session, in order.
+    private(set) var reviewQuestionIDs: [String] = []
+    private var articleStartedAt: Double = 0
+
+    init(section: String) {
+        self.section = section
+    }
+
+    // MARK: Read-only state
+
+    var goalSeconds: Double {
+        return Double(minutesSet * 60)
+    }
+
+    var isClockRunning: Bool {
+        return step != .setup && step != .done
+    }
+
+    var minutesFilled: Bool {
+        return step != .setup && activeSeconds >= goalSeconds
+    }
+
+    /// Whole minutes left in today's session, rounded up. Shown in the top bar.
+    var minutesLeft: Int {
+        return Int((max(0, goalSeconds - activeSeconds) / 60).rounded(.up))
+    }
+
+    /// A session is 5 to 60 minutes, in steps of 5.
+    static func clampMinutes(_ minutes: Int) -> Int {
+        return min(maximumMinutes, max(minimumMinutes, (minutes / minuteStep) * minuteStep))
+    }
+
+    /// Begin stays locked until minutes are set and an intention is typed.
+    static func canStart(minutes: Int, intention: String) -> Bool {
+        return minutes >= minimumMinutes
+            && !intention.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    // MARK: Actions
+
+    /// Leave setup and begin the first unread article. Does nothing after setup,
+    /// or while minutes or the intention are still missing.
+    mutating func start(
+        minutes: Int,
+        intention: String,
+        content: ContentStore,
+        finishedBefore: Set<String>,
+        reviewQuestionIDs: [String] = []
+    ) {
+        guard step == .setup, Self.canStart(minutes: minutes, intention: intention) else { return }
+        minutesSet = Self.clampMinutes(minutes)
+        self.intention = intention
+        guard content.nextArticle(section: section, finished: finishedBefore) != nil else {
+            sectionFinished = true
+            step = .done
+            return
+        }
+        // Review never blocks the day's reading: questions that no longer exist are dropped.
+        self.reviewQuestionIDs = reviewQuestionIDs.filter { content.quizQuestion($0) != nil }
+        if self.reviewQuestionIDs.isEmpty {
+            beginFirstArticle(content: content, finishedBefore: finishedBefore)
+        } else {
+            step = .review(index: 0)
+        }
+    }
+
+    /// Add active time. Ignored in setup and after the session is done.
+    mutating func tick(_ seconds: Double) {
+        guard seconds > 0, isClockRunning else { return }
+        activeSeconds += seconds
+    }
+
+    /// Move to the next step. Does nothing in setup (use `start`), on a quiz
+    /// question (use `answer`), or when done.
+    mutating func advance(content: ContentStore, finishedBefore: Set<String>) -> [SessionEvent] {
+        switch step {
+        case .setup, .quiz, .review, .done:
+            return []
+        case let .reviewFeedback(index, _):
+            if index + 1 < reviewQuestionIDs.count {
+                step = .review(index: index + 1)
+            } else {
+                beginFirstArticle(content: content, finishedBefore: finishedBefore)
+            }
+            return []
+        case let .terms(articleID, index):
+            let count = content.keyTerms(forArticle: articleID).count
+            step = index + 1 < count
+                ? .terms(articleID: articleID, index: index + 1)
+                : .objections(articleID: articleID)
+            return []
+        case let .objections(articleID):
+            step = .answer(articleID: articleID)
+            return []
+        case let .answer(articleID):
+            let hasReplies = content.passages(forArticle: articleID).contains { $0.kind == .reply }
+            step = hasReplies
+                ? .replies(articleID: articleID)
+                : .quiz(articleID: articleID, index: 0)
+            return []
+        case let .replies(articleID):
+            step = .quiz(articleID: articleID, index: 0)
+            return []
+        case let .feedback(articleID, index, _):
+            if index + 1 < content.quiz(forArticle: articleID).count {
+                step = .quiz(articleID: articleID, index: index + 1)
+                return []
+            }
+            return finish(articleID, content: content, finishedBefore: finishedBefore)
+        case let .handoff(nextArticleID):
+            begin(nextArticleID, content: content)
+            return []
+        }
+    }
+
+    /// Answer the current quiz question. Does nothing outside a quiz question
+    /// or for an option that does not exist.
+    mutating func answer(_ chosenIndex: Int, content: ContentStore) -> [SessionEvent] {
+        if case let .review(index) = step {
+            guard reviewQuestionIDs.indices.contains(index),
+                  let question = content.quizQuestion(reviewQuestionIDs[index]),
+                  question.options.indices.contains(chosenIndex)
+            else { return [] }
+            step = .reviewFeedback(index: index, chosen: chosenIndex)
+            return [
+                .reviewAnswered(
+                    questionID: question.id,
+                    version: question.version,
+                    chosenIndex: chosenIndex,
+                    isCorrect: chosenIndex == question.correctIndex
+                ),
+            ]
+        }
+        guard case let .quiz(articleID, index) = step else { return [] }
+        let questions = content.quiz(forArticle: articleID)
+        guard questions.indices.contains(index),
+              questions[index].options.indices.contains(chosenIndex)
+        else { return [] }
+        let question = questions[index]
+        step = .feedback(articleID: articleID, index: index, chosen: chosenIndex)
+        return [
+            .answered(
+                questionID: question.id,
+                version: question.version,
+                chosenIndex: chosenIndex,
+                isCorrect: chosenIndex == question.correctIndex
+            ),
+        ]
+    }
+
+    // MARK: Helpers
+
+    private mutating func beginFirstArticle(content: ContentStore, finishedBefore: Set<String>) {
+        if let first = content.nextArticle(section: section, finished: finishedBefore) {
+            begin(first.id, content: content)
+        } else {
+            sectionFinished = true
+            step = .done
+        }
+    }
+
+    private mutating func begin(_ articleID: String, content: ContentStore) {
+        articleStartedAt = activeSeconds
+        step = content.keyTerms(forArticle: articleID).isEmpty
+            ? .objections(articleID: articleID)
+            : .terms(articleID: articleID, index: 0)
+    }
+
+    private mutating func finish(
+        _ articleID: String,
+        content: ContentStore,
+        finishedBefore: Set<String>
+    ) -> [SessionEvent] {
+        finishedArticleIDs.append(articleID)
+        let events: [SessionEvent] = [
+            .articleFinished(articleID: articleID, secondsSpent: activeSeconds - articleStartedAt),
+        ]
+        if minutesFilled {
+            step = .done
+            return events
+        }
+        let finished = finishedBefore.union(finishedArticleIDs)
+        if let next = content.nextArticle(section: section, finished: finished) {
+            step = .handoff(nextArticleID: next.id)
+        } else {
+            sectionFinished = true
+            step = .done
+        }
+        return events
+    }
+}

@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// One quiz question. Before an answer is checked it shows three choices.
@@ -18,7 +17,7 @@ struct QuizView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            LessonHeaderView(onClose: model.closeSession) { EmptyView() }
+            LessonHeaderView(onClose: model.closeSession)
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     if chosen == nil, let article = model.content.article(question.articleID) {
@@ -42,10 +41,11 @@ struct QuizView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 24)
             }
-            PinnedBottomView(
-                progress: (Double(index) + (chosen == nil ? 0.1 : 1)) / Double(max(1, count)),
-                progressLabel: isReview ? "Review progress" : "Quiz progress"
-            ) {
+            VStack(spacing: 0) {
+                ProgressLineView(
+                    value: (Double(index) + (chosen == nil ? 0.1 : 1)) / Double(max(1, count)),
+                    label: isReview ? "Review progress" : "Quiz progress"
+                )
                 Group {
                     if chosen == nil {
                         Button("Check") {
@@ -63,7 +63,10 @@ struct QuizView: View {
                 .buttonStyle(MainButtonStyle())
                 .accessibilityIdentifier(AccessibilityID.primaryButton.rawValue)
                 .padding(.top, 18)
+                .padding(.horizontal, Theme.pagePadding)
+                .padding(.bottom, 14)
             }
+            .background(Theme.eggshell)
         }
         .foregroundStyle(Theme.text)
     }

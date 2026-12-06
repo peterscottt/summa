@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// The first screen each day: the question, its rose window, and Begin.

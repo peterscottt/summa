@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// The reading page for one step of an article: objections, answer, or replies.
@@ -17,12 +16,10 @@ struct ReadingView: View {
         let article = model.content.article(articleID)
         let stepCount = hasReplies ? 3 : 2
         VStack(spacing: 0) {
-            LessonHeaderView(onClose: model.closeSession) {
-                StepDiamondsView(
-                    count: stepCount, current: part.rawValue, connected: true,
-                    label: "Step \(part.rawValue + 1) of \(stepCount): \(part.title)"
-                )
-            }
+            LessonHeaderView(
+                onClose: model.closeSession, stepCount: stepCount, currentStep: part.rawValue, connected: true,
+                stepLabel: "Step \(part.rawValue + 1) of \(stepCount): \(part.title)"
+            )
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     if let article {
@@ -52,7 +49,8 @@ struct ReadingView: View {
                     reachedEnd = true
                 }
             }
-            PinnedBottomView(progress: reachedEnd ? 1 : metrics.progress, progressLabel: "\(part.title) read") {
+            VStack(spacing: 0) {
+                ProgressLineView(value: reachedEnd ? 1 : metrics.progress, label: "\(part.title) read")
                 VStack(spacing: 2) {
                     if reachedEnd {
                         Button {
@@ -72,7 +70,10 @@ struct ReadingView: View {
                     }
                 }
                 .padding(.top, 4)
+                .padding(.horizontal, Theme.pagePadding)
+                .padding(.bottom, 14)
             }
+            .background(Theme.eggshell)
         }
         .foregroundStyle(Theme.text)
         .animation(.easeOut(duration: 0.2), value: reachedEnd)

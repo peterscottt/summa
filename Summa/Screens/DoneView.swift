@@ -1,4 +1,3 @@
-import SummaKit
 import SwiftUI
 
 /// Done for today: the streak window and the last seven days.

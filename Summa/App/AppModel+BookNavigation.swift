@@ -1,5 +1,4 @@
 import Foundation
-import SummaKit
 
 /// Moving between questions and articles in the Book tab. The Book's
 /// next and previous links use these.
@@ -8,6 +7,12 @@ extension AppModel {
         guard let question else { return nil }
         let all = content.questions(inPart: question.partID)
         return forward ? all.first { $0.number > question.number } : all.last { $0.number < question.number }
+    }
+
+    /// The question before or after this one, as a place the Book can go to.
+    func neighbourTarget(of question: Question?, forward: Bool) -> BookTarget? {
+        guard let neighbour = neighbourQuestion(of: question, forward: forward) else { return nil }
+        return BookTarget(route: .question(neighbour.id), label: "Question \(neighbour.number)")
     }
 
     /// The article before or after this one in its question. After the last

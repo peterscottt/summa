@@ -9,16 +9,16 @@ iPhone app that serves the Summa Theologiae as daily lessons with a Screen Time 
   - `Summa/App/`: `AppModel`, the shared model every screen reads; `FirestoreUserStore`, the reader's saved data in Cloud Firestore; `AppModel+BookNavigation.swift`; small non-view types (`AppTab`, `ReadStatus`, `MapScreen`, `Reminder`, `AppStrings`).
   - `Summa/Screens/`: the screens. Folders `Session/`, `Book/`, `Map/` and `Mastery/` hold the views for those parts.
   - `Summa/Theme/`: colors and type (`Theme.swift`), shared views such as `MainButtonStyle` and `SummaTabBarView`, and every small drawn outline in `Shapes.swift`.
-- `SummaKit/`: Swift package for logic (content models, session engine, clock, day boundary). It has no Firebase. `Store/` holds the saved records, `UserStoring` (the functions any store must have) and `LocalUserStore` (the stand-in store the tests use). Test with `cd SummaKit && swift test`.
+- `Summa/Models/`: the logic, with no views and no Firebase (content models, session engine, clock, day boundary). `Store/` holds the saved records, `UserStoring` (the functions any store must have) and `LocalUserStore` (the stand-in store the tests use). Its tests are in `SummaTests/`.
 - `SummaUITests/`: end-to-end tests that drive the real UI. Run with `xcodebuild test -project Summa.xcodeproj -scheme Summa -destination 'platform=iOS Simulator,id=<simulator id>' -derivedDataPath build`. Pick the simulator by id; picking by name has failed on this Mac.
-- `SummaTests/`: unit tests that run `FirestoreUserStore` and the Security Rules against the Firebase Local Emulator. They run with the same `xcodebuild test` command and skip themselves when the emulator is not running. `SummaUITests/AccountFlowTests` does the same for sign-in.
+- `SummaTests/`: unit tests. The logic tests check `Summa/Models`. The emulator tests run `FirestoreUserStore` and the Security Rules against the Firebase Local Emulator and skip themselves when it is not running; `SummaUITests/AccountFlowTests` does the same for sign-in. To run only the unit tests, add `-only-testing:SummaTests` to the `xcodebuild test` command.
 - `firebase.json`, `firestore.rules`: the emulator's settings and the Security Rules. Peter publishes the rules in the Firebase console himself; the file is the copy the tests use.
 - `Content/`: `lessons/*.json` are hand-written and reviewed; `content.json` is built from them by `scripts/build_content.py` and bundled into the app. Fonts live in `Summa/Resources/Fonts`.
 - `docs/decisions-log.md`: every choice Claude made without asking. Add to it whenever you decide something unattended.
 - `scripts/`: text pipeline scripts. Raw downloads go in `scripts/raw/` and are never edited by hand.
 
 ## Rules
-- iOS 18 and up. Firebase is the only server: email and password sign-in, and Cloud Firestore for everything a reader saves (`docs/firestore-prd.md`). No other server.
+- iOS 26 and up (raised from 18 on 2026-12-04 so the course's iOS 26 controls can be used). Firebase is the only server: email and password sign-in, and Cloud Firestore for everything a reader saves (`docs/firestore-prd.md`). No other server.
 - `Summa/GoogleService-Info.plist` is not in Git. A fresh clone does not build until Peter's copy is put in `Summa/`. Never print, paste or commit it.
 - Tests never touch the real Firebase project. UI tests pass `-localStore YES`; account and store tests use the emulator. Start it from the repo folder with `PATH=/opt/homebrew/opt/openjdk@21/bin:$HOME/.npm-global/bin:$PATH firebase emulators:start --only auth,firestore --project demo-summa`.
 - Never loosen the Security Rules, and never publish them for Peter.
