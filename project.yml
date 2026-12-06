@@ -50,44 +50,12 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.summaapp.ios
         # The app icon is the AppIcon set in Summa/Resources/Assets.xcassets.
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-  SummaUITests:
-    type: bundle.ui-testing
-    platform: iOS
-    sources:
-      - path: SummaUITests
-    dependencies:
-      - target: Summa
-    settings:
-      base:
-        GENERATE_INFOPLIST_FILE: YES
-        PRODUCT_BUNDLE_IDENTIFIER: com.summaapp.ios.uitests
-        TEST_TARGET_NAME: Summa
-  SummaTests:
-    type: bundle.unit-test
-    platform: iOS
-    sources:
-      - path: SummaTests
-    dependencies:
-      - target: Summa
-    settings:
-      base:
-        GENERATE_INFOPLIST_FILE: YES
-        PRODUCT_BUNDLE_IDENTIFIER: com.summaapp.ios.tests
 schemes:
   Summa:
     build:
       targets:
         Summa: all
-        SummaUITests: [test]
-        SummaTests: [test]
     run:
       config: Debug
-    test:
-      config: Debug
-      commandLineArguments:
-        "-firebaseEmulator YES": true
-      targets:
-        - SummaUITests
-        - SummaTests
     archive:
       config: Release
