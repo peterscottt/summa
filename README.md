@@ -13,15 +13,9 @@ The project file is built from `project.yml` by XcodeGen. After a file is added,
 
 ## Run the tests
 
-There are three sets of tests: logic tests, emulator tests and UI tests. All of them run in the Simulator. Find a simulator id with `xcrun simctl list devices available`, then:
+The tests are not in this repo, so that it holds only the app. They live in a folder beside this one, `~/summa-tests`, which builds the app from this folder and runs the logic tests, the emulator tests and the UI tests against it. That folder's `README.md` has the commands.
 
-    xcodebuild test -project Summa.xcodeproj -scheme Summa -destination 'platform=iOS Simulator,id=<simulator id>' -derivedDataPath build
-
-To run only the logic and emulator tests, which takes about a minute, add `-only-testing:SummaTests` to that command.
-
-Pick the simulator by id, not by name. Run only one `xcodebuild` at a time, and keep the Mac plugged in so it does not sleep during a run.
-
-**The Firebase Local Emulator.** The sign-in tests and the Firestore tests skip themselves unless the emulator is running. Start it from the repo folder first:
+Run them before merging a change to the app. The sign-in and Firestore tests need the Firebase Local Emulator, started from this folder:
 
     PATH=/opt/homebrew/opt/openjdk@21/bin:$HOME/.npm-global/bin:$PATH firebase emulators:start --only auth,firestore --project demo-summa
 
@@ -31,8 +25,6 @@ Tests never touch the real Firebase project.
 
 - `Summa/`: the SwiftUI app. One View per file.
 - `Summa/Models/`: the logic (lessons, the session clock, the day boundary). It has no views and no Firebase.
-- `SummaUITests/`: the UI tests.
-- `SummaTests/`: the logic tests and the emulator tests.
 - `Content/`: the lesson text the app ships with.
 - `docs/`: plans, the decisions log, and `agents-exceptions.md`, which lists every technique in the app that was not taught in class.
 - `AGENTS.md`: the course's code rules that the app target follows.
