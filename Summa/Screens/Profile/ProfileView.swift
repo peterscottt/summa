@@ -29,6 +29,11 @@ struct ProfileView: View {
                         }
                     }
                 SettingsDividerView()
+                // How much of the allowed name length is used so far.
+                Text("\(profile.displayName.count) of \(AppModel.displayNameLimit)")
+                    .font(Theme.serif(13))
+                    .foregroundStyle(Theme.quiet)
+                    .padding(.top, 6)
                 // A profile that has not been saved yet has no join date, so it says Today.
                 SettingsRowView(
                     title: "Joined",

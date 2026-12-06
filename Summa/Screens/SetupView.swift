@@ -40,6 +40,14 @@ struct SetupView: View {
                     .accessibilityHidden(true)
                     MinutesBarView(minutes: $minutes)
                         .padding(.top, 8)
+                    // A hint that shows only until the reader moves the slider.
+                    if minutes == 0 {
+                        Text("Slide to choose your minutes")
+                            .font(Theme.serif(15))
+                            .foregroundStyle(Theme.quiet)
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 10)
+                    }
                     Text("Your goal is \(model.minutesPerDay) minutes a day")
                         .font(Theme.serif(15))
                         .foregroundStyle(Theme.quiet)

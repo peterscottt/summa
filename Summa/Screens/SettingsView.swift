@@ -210,3 +210,8 @@ struct SettingsView: View {
         }
     }
 }
+
+#Preview {
+    SettingsView()
+        .environment(AppModel.preview)
+}

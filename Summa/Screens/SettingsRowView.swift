@@ -20,3 +20,11 @@ struct SettingsRowView: View {
         .accessibilityElement(children: .combine)
     }
 }
+
+#Preview {
+    VStack(spacing: 0) {
+        SettingsRowView(title: "Text size", value: "Medium", chevron: true)
+        SettingsRowView(title: "Version", value: "1.0", chevron: false)
+    }
+    .padding()
+}

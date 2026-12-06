@@ -19,3 +19,7 @@ struct LocationLineView: View {
         .accessibilityLabel(parts.joined(separator: ", "))
     }
 }
+
+#Preview {
+    LocationLineView(parts: ["Part I-II", "Question 1", "Article 2"])
+}
