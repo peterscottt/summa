@@ -1,24 +1,16 @@
 import SwiftUI
 
-/// The bookmark ribbon. Filled when the place is bookmarked.
+/// The bookmark button in the bar at the top of a Book page. Filled when the place is bookmarked.
 struct BookmarkButtonView: View {
     let isOn: Bool
     let label: String
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
-            Image(systemName: isOn ? "bookmark.fill" : "bookmark")
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(Theme.green)
-                .frame(width: 13, height: 18)
-                .frame(width: 44, height: 44)
-                .contentShape(Rectangle())
+        // The title says what a tap will do, so VoiceOver can tell the two states apart.
+        Button(isOn ? "Remove bookmark" : label, systemImage: isOn ? "bookmark.fill" : "bookmark") {
+            action()
         }
-        .buttonStyle(.plain)
         .accessibilityIdentifier("bookmarkButton")
-        .accessibilityLabel(label)
-        .accessibilityValue(isOn ? "On" : "Off")
     }
 }

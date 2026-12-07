@@ -9,15 +9,11 @@ struct BookTabView: View {
         @Bindable var model = model
         NavigationStack(path: $model.bookPath) {
             BookContentsView()
-                .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(for: BookRoute.self) { route in
-                    Group {
-                        switch route {
-                        case let .question(id): BookQuestionView(questionID: id)
-                        case let .article(id): BookArticleView(articleID: id)
-                        }
+                    switch route {
+                    case let .question(id): BookQuestionView(questionID: id)
+                    case let .article(id): BookArticleView(articleID: id)
                     }
-                    .toolbar(.hidden, for: .navigationBar)
                 }
         }
         .tint(Theme.text)

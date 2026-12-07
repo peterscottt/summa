@@ -10,31 +10,6 @@ struct BookArticleView: View {
         let article = model.content.article(articleID)
         let hasReplies = model.content.passages(forArticle: articleID).contains { $0.kind == .reply }
         VStack(spacing: 0) {
-            HStack(spacing: 0) {
-                BackLinkView(title: backTitle(article)) {
-                    if !model.bookPath.isEmpty { model.bookPath.removeLast() }
-                }
-                Spacer()
-                Button {
-                    model.cycleTextSize()
-                } label: {
-                    Text("Aa")
-                        .font(Theme.display(20))
-                        .dynamicTypeSize(...DynamicTypeSize.large)
-                        .foregroundStyle(Theme.green)
-                        .frame(width: 44, height: 44)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("textSize")
-                .accessibilityLabel("Text size")
-                .accessibilityValue("\(Int(model.readingSize)) points")
-                BookmarkButtonView(isOn: model.bookmarks.contains(articleID), label: "Bookmark this article") {
-                    model.toggleBookmark(articleID)
-                }
-            }
-            .padding(.horizontal, 12)
-            .padding(.top, 6)
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     if let article {
@@ -67,6 +42,21 @@ struct BookArticleView: View {
         .background(Theme.eggshell.ignoresSafeArea())
         .tint(Theme.text)
         .toolbarVisibility(.hidden, for: .tabBar)
+        .navigationTitle(barTitle)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Text size, \(Int(model.readingSize)) points", systemImage: "textformat.size") {
+                    model.cycleTextSize()
+                }
+                .accessibilityIdentifier("textSize")
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                BookmarkButtonView(isOn: model.bookmarks.contains(articleID), label: "Bookmark this article") {
+                    model.toggleBookmark(articleID)
+                }
+            }
+        }
         .opensTermCards(model: model)
         .sheet(item: $model.openTerm) { term in
             TermCardView(term: term, quote: nil)
@@ -76,12 +66,11 @@ struct BookArticleView: View {
         }
     }
 
-    private func backTitle(_ article: Article?) -> String {
-        guard let article else { return "Back" }
-        guard let question = model.question(of: article) else {
-            print("😡 ERROR: Article \(article.id) has no question.")
-            return "Back"
+    /// The short title in the bar at the top, such as "Article 3".
+    private var barTitle: String {
+        guard let article = model.content.article(articleID) else {
+            return ""
         }
-        return "Question \(question.number)"
+        return "Article \(article.number)"
     }
 }

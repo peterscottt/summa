@@ -57,7 +57,6 @@
 		54A8C0FEDF4CE3EA374F3750 /* StepDiamondsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABF592152DCFEDBF451E1824 /* StepDiamondsView.swift */; };
 		54ABF0A670A2BE6365F37E85 /* ReviewQuestionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1748CAF229F1AD3B26686BE /* ReviewQuestionView.swift */; };
 		555ECFB346240823F9F9B924 /* BookTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0979F8DC3D8FC41AC179B763 /* BookTabView.swift */; };
-		569FDD13DE3943B6EE68498C /* BookSearchFieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBB34C68B033048F8BCFA84A /* BookSearchFieldView.swift */; };
 		59A82075D32E90F1932B1B90 /* TodayContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2D253C51898CC9C4BE1259C /* TodayContentView.swift */; };
 		6053B50AF23DA8403A0A855F /* Streak.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDB18D137A073C5ADBEF4827 /* Streak.swift */; };
 		61E3E71CDFB90D0210FD1E8A /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 668B54E7747AAD039F7DF2E0 /* FirebaseFirestore */; };
@@ -206,7 +205,6 @@
 		C8248A3B7969B9230EA03BD3 /* BookArticleRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookArticleRowView.swift; sourceTree = "<group>"; };
 		C9F1FED68968F2EDC8539BCA /* SummaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaApp.swift; sourceTree = "<group>"; };
 		CB900729DE269EC7C9169D86 /* TreatiseWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreatiseWindowView.swift; sourceTree = "<group>"; };
-		CBB34C68B033048F8BCFA84A /* BookSearchFieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookSearchFieldView.swift; sourceTree = "<group>"; };
 		CBC6E51A8298A04F822013A0 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
 		CEAD7D940AD40B0D75933F66 /* TermCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermCardView.swift; sourceTree = "<group>"; };
 		D11C0ECA85F3BC9F614759A4 /* LessonHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonHeaderView.swift; sourceTree = "<group>"; };
@@ -505,7 +503,6 @@
 				30F817FAFB9DF119630F358A /* BookQuestionRowView.swift */,
 				79FE6E0748EE3D4CB782C303 /* BookQuestionView.swift */,
 				C6441B7C8306D744A380DB71 /* BookRoute.swift */,
-				CBB34C68B033048F8BCFA84A /* BookSearchFieldView.swift */,
 				70F2480E50568B2AF98D393A /* BookSearchResultsView.swift */,
 				0979F8DC3D8FC41AC179B763 /* BookTabView.swift */,
 				7435301CC3EEE5B285D6822E /* BookTarget.swift */,
@@ -621,7 +618,6 @@
 				52A2BD162D31606DD15885E6 /* BookQuestionView.swift in Sources */,
 				AF9E2D29AD4DE11A618387CB /* BookRoute.swift in Sources */,
 				FCC1D8074F36D70FD166F7A4 /* BookSearch.swift in Sources */,
-				569FDD13DE3943B6EE68498C /* BookSearchFieldView.swift in Sources */,
 				6DD8ECA978DB20BA93D52387 /* BookSearchResultsView.swift in Sources */,
 				555ECFB346240823F9F9B924 /* BookTabView.swift in Sources */,
 				1115D43CE999357FA91734D2 /* BookTarget.swift in Sources */,
