@@ -279,3 +279,6 @@ Peter asked whether the tests could live outside the repo, to make it as simple 
 - `~/summa` was on `agents-conformance`, 84 commits behind `main`, with nothing uncommitted. It was switched to `main`, because `~/summa-tests` builds whatever is checked out there.
 - The tests' history stays in this repo's past commits; the new repo starts fresh.
 - Cost, accepted: an app change no longer shows a broken test unless someone runs the outside suite. Open branches that edit test files (`claude/keep-reading`, `class-techniques-2`) must move those edits to `~/summa-tests` when they are rebased.
+- Checked, 2026-12-06 18:44 to 19:05, iPhone 18 Pro simulator on iOS 27, no other `xcodebuild` seen by the watcher: the project in `~/summa-tests` (at `b50613e`), pointed at this branch at `8e4bd4a`, built the app and ran everything: 98 unit tests passed in 3 suites, UI suite 28 run with 0 failures and 0 restarts, 16 screenshots taken. Generating that project changed no file in the app's folder. The screenshots were not compared with an earlier set, because the earlier sets went with the removed `fold-summakit` worktree and no app code changed in this work.
+- `CLAUDE.md` had one more line naming `SummaTests/`; it now says `~/summa-tests/SummaTests/`.
+
