@@ -1,6 +1,6 @@
 # Approved exceptions to AGENTS.md
 
-Peter approved these exceptions on 2026-11-30. The full plan is in `docs/agents-conformance-prd.md`.
+Peter approved these exceptions on 2026-11-30. The full plan is in `docs/agents-conformance-prd.md`. Last brought up to date on 2026-12-07 (CLS-27), after the tabs, glass buttons and bookmarks list landed.
 
 | Rule in AGENTS.md | What Summa does | Why it stays |
 |---|---|---|
@@ -25,7 +25,7 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 
 ## Things Summa uses that are not on the learned list
 
-- `Shape` and `Path`: these draw the diamonds, the tab bar icons and the stepped frame from lines and curves. The small icons (chevrons, check, cross, arrow, bookmark, search, person) are SF Symbols.
+- `Shape` and `Path`: these draw the diamonds and the stepped frame from lines and curves. (The tab bar icons are SF Symbols now, since CLS-20.) The small icons (chevrons, check, cross, arrow, bookmark, search, person) are SF Symbols.
 - `AttributedString`: this is text that can carry colors and links for parts of a sentence.
 - `UserNotifications`: this asks permission for, and schedules, the daily reminder.
 - `Set`: a collection that holds each value only once, used where order does not matter.
@@ -74,3 +74,9 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 - Delete Account (`user.delete()` and `AuthErrorCode.requiresRecentLogin`): this erases the reader's data and then the Firebase account, and handles the error Firebase gives when the sign-in is too old.
 - Security Rules past the base rule (`hasOnly`, `.size()`): a reader can only touch documents under their own id, and a profile can only hold five named fields.
 - `Slider(value:in:step:)`: the `step:` label is not on the learned list; it makes the minutes slider move 5 minutes at a time.
+- `.buttonSizing(.flexible)`: this lets a glass button stretch to the full width of the screen instead of hugging its title. It is on the 15 main buttons.
+- `.controlSize(.large)`: this makes a built-in control taller. It is on the same 15 main buttons.
+- `List` row modifiers (`.listRowInsets`, `.listRowSeparator(.hidden)`, `.listRowBackground`) and `.scrollContentBackground(.hidden)`: these take away the List's own padding, divider lines and grey background, so the bookmark rows look like the rest of the Book page. They are only in `BookmarksView`.
+- `@ScaledMetric`: a number that grows when the reader picks a larger text size. `BookmarksView` uses it for the height of one bookmark row.
+- `.scrollDisabled(true)`: this stops the bookmarks List from scrolling by itself, because the Book page around it already scrolls.
+- `.environment(\.defaultMinListRowHeight, …)`: this tells a List the smallest height a row may have. Together with `@ScaledMetric` and `.frame(height:)` it gives the bookmarks List a height, because a List inside a ScrollView has none of its own.
