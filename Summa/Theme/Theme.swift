@@ -13,10 +13,6 @@ enum Theme {
     static let track = Color(hex: 0xD9D2BA)
     /// Border of quiz options that were neither picked nor right.
     static let faint = Color(hex: 0xA3978B)
-    /// The dark edge under the green main button.
-    static let greenEdge = Color(hex: 0x0F2A20)
-    /// The darker edge under the eggshell main button on green screens.
-    static let eggshellEdge = Color(hex: 0xB3AA8E)
 
     /// Gloock, for titles, big numbers and buttons.
     static func display(_ size: CGFloat) -> Font {
@@ -32,8 +28,6 @@ enum Theme {
     static let labelFont = serif(12, weight: .semibold)
     static let labelTracking: CGFloat = 1.9
 
-    static let readingFont = serif(18)
-    static let readingLineSpacing: CGFloat = 5
     static let pagePadding: CGFloat = 24
 }
 

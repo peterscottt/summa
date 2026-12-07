@@ -386,13 +386,6 @@ class AppModel {
         saveSettings()
     }
 
-    func setTextSizeStep(_ step: Int) {
-        settings.textSizeStep = min(3, max(-1, step))
-        textSizeStep = settings.textSizeStep
-        readingSize = Self.size(forStep: settings.textSizeStep)
-        saveSettings()
-    }
-
     private static func size(forStep step: Int) -> CGFloat {
         return readingSizes[min(readingSizes.count - 1, max(0, step + 1))]
     }
