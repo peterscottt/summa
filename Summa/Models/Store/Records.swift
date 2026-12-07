@@ -13,7 +13,7 @@ struct ReaderSettings: Codable, Equatable {
 }
 
 struct SessionEntry: Codable, Equatable {
-    /// `SummaDay.key` of the day this session belongs to. One session per day.
+    /// The day key (such as "2026-11-24") of the day this session belongs to. One session per day.
     var dayKey: String = ""
     var minutesSet: Int = 0
     var intention: String = ""

@@ -66,14 +66,14 @@ class LocalUserStore: UserStoring {
 
     // MARK: Sessions
 
-    func existingSession(for day: SummaDay) async throws -> SessionEntry? {
-        return saved.sessions.first { $0.dayKey == day.key }
+    func existingSession(for dayKey: String) async throws -> SessionEntry? {
+        return saved.sessions.first { $0.dayKey == dayKey }
     }
 
-    func session(for day: SummaDay) async throws -> SessionEntry {
-        if let existing = try await existingSession(for: day) { return existing }
+    func session(for dayKey: String) async throws -> SessionEntry {
+        if let existing = try await existingSession(for: dayKey) { return existing }
         var made = SessionEntry()
-        made.dayKey = day.key
+        made.dayKey = dayKey
         saved.sessions.append(made)
         try write()
         return made
@@ -88,21 +88,21 @@ class LocalUserStore: UserStoring {
         try write()
     }
 
-    func doneDays() async throws -> Set<SummaDay> {
-        return Set(saved.sessions.filter(\.isDone).compactMap { SummaDay(key: $0.dayKey) })
+    func doneDays() async throws -> Set<String> {
+        return Set(saved.sessions.filter(\.isDone).map(\.dayKey))
     }
 
     // MARK: Progress
 
     func recordCompletion(
         articleID: String,
-        day: SummaDay,
+        dayKey: String,
         finishedAt: Date,
         secondsSpent: Double
     ) async throws {
         var completion = LessonCompletion()
         completion.articleID = articleID
-        completion.sessionDayKey = day.key
+        completion.sessionDayKey = dayKey
         completion.finishedAt = finishedAt
         completion.secondsSpent = secondsSpent
         saved.completions.append(completion)

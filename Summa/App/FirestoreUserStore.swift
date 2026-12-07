@@ -89,20 +89,20 @@ class FirestoreUserStore: UserStoring {
 
     // MARK: Sessions
 
-    func existingSession(for day: SummaDay) async throws -> SessionEntry? {
-        let snapshot = try await sessions.document(day.key).getDocument()
+    func existingSession(for dayKey: String) async throws -> SessionEntry? {
+        let snapshot = try await sessions.document(dayKey).getDocument()
         guard snapshot.exists else {
             return nil
         }
         return try snapshot.data(as: SessionEntry.self)
     }
 
-    func session(for day: SummaDay) async throws -> SessionEntry {
-        if let existing = try await existingSession(for: day) {
+    func session(for dayKey: String) async throws -> SessionEntry {
+        if let existing = try await existingSession(for: dayKey) {
             return existing
         }
         var made = SessionEntry()
-        made.dayKey = day.key
+        made.dayKey = dayKey
         try await saveSession(made)
         return made
     }
@@ -112,16 +112,14 @@ class FirestoreUserStore: UserStoring {
         try await sessions.document(session.dayKey).setData(data)
     }
 
-    func doneDays() async throws -> Set<SummaDay> {
+    func doneDays() async throws -> Set<String> {
         // `whereField` asks Firestore for only the documents whose isDone field is true,
         // so the big saved sessions of unfinished days are not downloaded.
         let snapshot = try await sessions.whereField("isDone", isEqualTo: true).getDocuments()
-        var days: Set<SummaDay> = []
+        var days: Set<String> = []
         for document in snapshot.documents {
             let entry = try document.data(as: SessionEntry.self)
-            if let day = SummaDay(key: entry.dayKey) {
-                days.insert(day)
-            }
+            days.insert(entry.dayKey)
         }
         return days
     }
@@ -130,13 +128,13 @@ class FirestoreUserStore: UserStoring {
 
     func recordCompletion(
         articleID: String,
-        day: SummaDay,
+        dayKey: String,
         finishedAt: Date,
         secondsSpent: Double
     ) async throws {
         var completion = LessonCompletion()
         completion.articleID = articleID
-        completion.sessionDayKey = day.key
+        completion.sessionDayKey = dayKey
         completion.finishedAt = finishedAt
         completion.secondsSpent = secondsSpent
         // A new document with an id Firestore makes up.
