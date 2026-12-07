@@ -19,14 +19,14 @@ class AppModel {
     /// Every quiz answer, for the review queue.
     private var answers: [AnswerSummary] = []
     /// Days whose session was finished, for the streak.
-    private var doneDays: Set<SummaDay> = []
+    private var doneDays: Set<String> = []
 
     private(set) var engine: SessionEngine
-    /// The Summa day the current engine belongs to.
-    private(set) var day: SummaDay
+    /// The day key of the Summa day the current engine belongs to, such as "2026-11-24".
+    private(set) var day: String
     /// Every article finished as a lesson, on any day.
     private(set) var finished: Set<String> = []
-    private(set) var streak = Streak.evaluate(doneDays: [], today: SummaDay(year: 2000, month: 1, day: 1))
+    private(set) var streak = Streak.evaluate(doneDays: [], today: "2000-01-01")
     /// Set when `load()` could not read the saved data. The app then shows a retry screen instead of an empty account, so nothing saved is overwritten by mistake.
     private(set) var loadError: String?
 
@@ -74,7 +74,7 @@ class AppModel {
         self.store = store
         self.now = now
         self.clockSpeed = clockSpeed
-        let today = SummaDay(containing: now())
+        let today = dayKey(for: now())
         day = today
         engine = SessionEngine(section: Self.section)
     }
@@ -462,7 +462,7 @@ class AppModel {
     /// and no session is in progress. A session in progress keeps its own day.
     func resume() {
         isInFront = true
-        let today = SummaDay(containing: now())
+        let today = dayKey(for: now())
         if today != day && !isMidSession {
             showingSession = false
             startDay(today)
@@ -470,7 +470,7 @@ class AppModel {
     }
 
     /// A new Summa day began while the app was open. Nothing is read from the store: the finished articles, bookmarks and settings in memory are still right, and a day that has only just begun has no saved session yet.
-    private func startDay(_ today: SummaDay) {
+    private func startDay(_ today: String) {
         day = today
         engine = SessionEngine(section: Self.section)
         session = nil
@@ -538,7 +538,7 @@ class AppModel {
         Task {
             do {
                 try await store.recordCompletion(
-                    articleID: articleID, day: today, finishedAt: moment, secondsSpent: secondsSpent
+                    articleID: articleID, dayKey: today, finishedAt: moment, secondsSpent: secondsSpent
                 )
             } catch {
                 print("😡 ERROR: Could not save that \(articleID) was finished. \(error.localizedDescription)")
@@ -550,7 +550,7 @@ class AppModel {
         unsavedSeconds = 0
         guard engine.step != .setup else { return }
         var record = session ?? SessionEntry()
-        record.dayKey = day.key
+        record.dayKey = day
         record.minutesSet = engine.minutesSet
         record.intention = engine.intention
         record.activeSeconds = engine.activeSeconds
@@ -582,7 +582,7 @@ class AppModel {
     /// Reads everything from the store once. After this the app only reads its own properties.
     func load() async {
         loadError = nil
-        day = SummaDay(containing: now())
+        day = dayKey(for: now())
         engine = SessionEngine(section: Self.section)
         do {
             settings = try await store.settings()
@@ -605,7 +605,7 @@ class AppModel {
                 engine = try JSONDecoder().decode(SessionEngine.self, from: data)
             }
         } catch {
-            print("😡 ERROR: Could not load saved data for \(day.key). \(error.localizedDescription)")
+            print("😡 ERROR: Could not load saved data for \(day). \(error.localizedDescription)")
             loadError = error.localizedDescription
         }
         refreshStreak()

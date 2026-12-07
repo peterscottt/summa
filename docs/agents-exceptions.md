@@ -64,9 +64,9 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 - `Dictionary(grouping:by:)` and the other dictionary tools: they sort items into buckets by a key and give back an empty array when a key is missing.
 - Tuples: a few values bundled without making a struct. They are used only inside `LessonText.swift` and in sorting.
 - Custom errors and `throw`: if the content file has a broken quote or quiz, the app refuses to start rather than show it.
-- `Comparable`, `Equatable` and `Hashable`: these let a Summa day be compared with `<` and let a value go in a `Set`.
-- Extensions on Apple types, `init?`, `typealias` and a `func` inside a `func`: small Swift tools that add a property to `String`, let an init fail, give a type a second name, and hide a helper inside one function.
-- `Calendar` and `DateComponents`: this is the date math behind the 3 AM day rule and the weekly streak freeze.
+- `Comparable`, `Equatable` and `Hashable`: these let a mastery level be compared with `<` and let a value go in a `Set`.
+- Extensions on Apple types, `typealias` and a `func` inside a `func`: small Swift tools that add a property to `String`, give a type a second name, and hide a helper inside one function.
+- `Calendar`, `DateComponents`, `Date.ISO8601FormatStyle` and `Date(_:strategy:)`: this is the date math behind the 3 AM day rule, the weekly streak freeze and the reminder time. The last two write a day as a key such as `2026-11-24` and read it back.
 - `Bundle`, `Data(contentsOf:)` and `FileManager`: these find and read `content.json` inside the app and write the test store to a file.
 - Unicode scalars and `String.Index`: a quote is stored as a passage plus a start and end number, so the code cuts the real text at those numbers.
 - `split(separator:)` and `replacingOccurrences(of:with:)`: these cut a typed citation like "I-II q.94 a.2" into pieces so the part, question and article can be read.

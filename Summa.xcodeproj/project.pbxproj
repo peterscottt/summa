@@ -17,6 +17,7 @@
 		0848E30CE277E58E0F8D1C07 /* AnswerRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A009106E173E9FCB6B1ECD6B /* AnswerRowView.swift */; };
 		087FF58E6C0C5FCD26405B28 /* WeekRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12A4681F9AB6A86BCF6418B3 /* WeekRowView.swift */; };
 		0C363B629E70AFAB026EB0B0 /* LocationLineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFDC62DA2B14F275B78B93AE /* LocationLineView.swift */; };
+		10DA5AE57D8759187539A8E0 /* DayKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C1BBE18B36D1BE277EE737E /* DayKey.swift */; };
 		1115D43CE999357FA91734D2 /* BookTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7435301CC3EEE5B285D6822E /* BookTarget.swift */; };
 		13CE9FA2375FDDF5BA9857A3 /* TreatiseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89F8CA121371CA3559ACEBBD /* TreatiseView.swift */; };
 		161B5CCAE051F2C6ABDD6AC4 /* QuizFeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2D49EA4959BC8D17D88963 /* QuizFeedbackView.swift */; };
@@ -96,7 +97,6 @@
 		C7AB016D765E8CC5B4CDACCD /* MasteryNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01C26EC9EC473934DD008F7A /* MasteryNames.swift */; };
 		C7E9A4FC51E3BDBB6923D222 /* MasteryLegendItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EE3C880B9341E23CBAFA77B /* MasteryLegendItemView.swift */; };
 		C9A7CE83B662D233185856F2 /* AppTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A5D7A1A2B0A184CD653F5C8 /* AppTab.swift */; };
-		CC5EAE03AB33C87C8A836022 /* SummaDay+Math.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8584DE26C6CE83747A704D1 /* SummaDay+Math.swift */; };
 		CD7315D04F2DB2B1B22D7C84 /* DoneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30B43137D5579F31926EB302 /* DoneView.swift */; };
 		CEAC63CDDBADE8EE82AB23FE /* AppModel+BookNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E05D95364E38034524EA523B /* AppModel+BookNavigation.swift */; };
 		D0E6BEF6A0BE62C29A6E08DF /* StreakWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BF2EE6DE37A9AB603B1900B /* StreakWindowView.swift */; };
@@ -106,7 +106,6 @@
 		E1E51B35CA2E881989123EE3 /* ConceptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B6A8198694B38543A0ACDAF /* ConceptView.swift */; };
 		E5DD8F021B459EDEA86926EF /* MapScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B68950610AD722CB8393F20C /* MapScreen.swift */; };
 		E8F8CF01E7B15131531E818D /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0906944EB7FBDA43F5A4CC1B /* QuizView.swift */; };
-		F06A4BBBECA40270503F38E2 /* SummaDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBCE7C4C73DEBD92BE2CD86B /* SummaDay.swift */; };
 		F6112C9AD0673BD8A06BD9EB /* FirestoreUserStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D7C12BFF9E4B279DF2A6131 /* FirestoreUserStore.swift */; };
 		F65CD3FDA038C793C6912B6C /* PaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 205481DFD8B3540EF2A91265 /* PaceView.swift */; };
 		F732BCF700B158D35C57B29D /* Reminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD99C24E06272DE525CB15C1 /* Reminder.swift */; };
@@ -177,6 +176,7 @@
 		8C7EF547DD37E37F61EDC234 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		8EE3C880B9341E23CBAFA77B /* MasteryLegendItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasteryLegendItemView.swift; sourceTree = "<group>"; };
 		9BF2EE6DE37A9AB603B1900B /* StreakWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakWindowView.swift; sourceTree = "<group>"; };
+		9C1BBE18B36D1BE277EE737E /* DayKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayKey.swift; sourceTree = "<group>"; };
 		9DB4621DCDF251F9B4864E61 /* LessonText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonText.swift; sourceTree = "<group>"; };
 		9DF733B0846DF87E7F3A0609 /* Summa.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Summa.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9F0654454AD219C3CCF3C709 /* ConceptLineageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConceptLineageView.swift; sourceTree = "<group>"; };
@@ -224,8 +224,6 @@
 		EFDC62DA2B14F275B78B93AE /* LocationLineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationLineView.swift; sourceTree = "<group>"; };
 		F1D239D1BD65857066192ECE /* BookArticleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookArticleView.swift; sourceTree = "<group>"; };
 		F2B4E5D94CAA4E8E6CF26C94 /* ContentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentStore.swift; sourceTree = "<group>"; };
-		F8584DE26C6CE83747A704D1 /* SummaDay+Math.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SummaDay+Math.swift"; sourceTree = "<group>"; };
-		FBCE7C4C73DEBD92BE2CD86B /* SummaDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaDay.swift; sourceTree = "<group>"; };
 		FD2DF4D04369FF1829065CD9 /* LocalUserStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalUserStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -285,8 +283,7 @@
 		476FB81264E1D3ED63DED4AC /* Time */ = {
 			isa = PBXGroup;
 			children = (
-				FBCE7C4C73DEBD92BE2CD86B /* SummaDay.swift */,
-				F8584DE26C6CE83747A704D1 /* SummaDay+Math.swift */,
+				9C1BBE18B36D1BE277EE737E /* DayKey.swift */,
 			);
 			path = Time;
 			sourceTree = "<group>";
@@ -639,6 +636,7 @@
 				4A79395F97AC15581EA4BADC /* ContentModels.swift in Sources */,
 				49FF51B10C62F70C3AEE454B /* ContentStore.swift in Sources */,
 				1F23DE7548A134DEEB33C3C0 /* ContentView.swift in Sources */,
+				10DA5AE57D8759187539A8E0 /* DayKey.swift in Sources */,
 				3F80EE96E7541A5F362AF0D0 /* DisplayNameView.swift in Sources */,
 				CD7315D04F2DB2B1B22D7C84 /* DoneView.swift in Sources */,
 				F6112C9AD0673BD8A06BD9EB /* FirestoreUserStore.swift in Sources */,
@@ -691,8 +689,6 @@
 				6053B50AF23DA8403A0A855F /* Streak.swift in Sources */,
 				D0E6BEF6A0BE62C29A6E08DF /* StreakWindowView.swift in Sources */,
 				692D7BA247E154FE7B1A0341 /* SummaApp.swift in Sources */,
-				CC5EAE03AB33C87C8A836022 /* SummaDay+Math.swift in Sources */,
-				F06A4BBBECA40270503F38E2 /* SummaDay.swift in Sources */,
 				03F166AEBBE06FE602287223 /* TermCardAreaView.swift in Sources */,
 				0482C42422132088EC0980F4 /* TermCardView.swift in Sources */,
 				2AA25B8E0E8FAC1C0C587D89 /* TermCardsView.swift in Sources */,
