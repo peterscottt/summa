@@ -44,8 +44,12 @@ Rules for every ticket (the same as `docs/class-techniques-prd.md`):
 
 **CLS-30 Delete code nothing uses**
 - Step 1, no changes: list every view, function, property and `Theme` value in `Summa/` that nothing else refers to.
-- Known so far: `Theme.greenEdge` and `Theme.eggshellEdge` belonged to the old 3D button, deleted in CLS-22. A search on 2026-12-07 found no use of either.
-- Fable has not run the rest of this audit. The number of lines it would remove is unknown.
+- Step 1 result (2026-12-07): a script listed every declared name in `Summa/` that appears nowhere else in `Summa/`. It found five that are truly unused, about 16 lines with their comments:
+  - `Theme.greenEdge` and `Theme.eggshellEdge` (`Theme.swift`): edges of the old 3D button, deleted in CLS-22.
+  - `Theme.readingFont` and `Theme.readingLineSpacing` (`Theme.swift`): the views write `Theme.serif(18)` and `.lineSpacing(5)` themselves.
+  - `AppModel.setTextSizeStep(_:)` (`AppModel.swift`): both callers use `cycleTextSize()`.
+- Not unused, though the script flagged them: the content models' `Codable` properties and cases (filled from `content.json`), `SummaDay.description` and `Diamond.inset` (called by Swift itself), and `SummaApp`.
+- Limit: the script matches names as whole words. A name that is unused but shares its spelling with something else would be missed. No whole view file is unused.
 - Step 2: Peter sees the list and says "go". Deletions only; nothing is rewritten.
 - Check: the build after each deletion, the full suite once at the end.
 
