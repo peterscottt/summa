@@ -1,4 +1,4 @@
-# Summa AI_Reflection.md
+# Peter Scott, Summa AI_Reflection.md
 
 
 ## Prompts
