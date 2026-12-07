@@ -36,7 +36,12 @@ struct DoneView: View {
             Button("Continue") {
                 model.closeSession()
             }
-            .buttonStyle(MainButtonStyle(kind: .eggshell))
+            .buttonStyle(.glassProminent)
+            .buttonSizing(.flexible)
+            .controlSize(.large)
+            .font(Theme.display(22))
+            .tint(Theme.eggshell)
+            .foregroundStyle(Theme.green)
             .accessibilityIdentifier(AccessibilityID.primaryButton.rawValue)
             .padding(.horizontal, Theme.pagePadding)
             .padding(.bottom, 14)

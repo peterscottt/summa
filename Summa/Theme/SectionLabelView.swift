@@ -20,3 +20,11 @@ struct SectionLabelView: View {
         .accessibilityElement(children: .combine)
     }
 }
+
+#Preview {
+    VStack(spacing: 20) {
+        SectionLabelView(title: "Today")
+        SectionLabelView(title: "Bookmarks", trailing: "3 saved")
+    }
+    .padding()
+}

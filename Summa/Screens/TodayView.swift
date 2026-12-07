@@ -18,7 +18,7 @@ struct TodayView: View {
             let left = (full.width - frameWidth) / 2
             let top = left
             let contentTop = max(46, proxy.safeAreaInsets.top - top + 34)
-            let barHeight = 60 + proxy.safeAreaInsets.bottom
+            let barHeight = proxy.safeAreaInsets.bottom
             let frameHeight = ((full.height - top - barHeight - 10) / tile).rounded(.down) * tile
             ZStack(alignment: .topLeading) {
                 Theme.green
@@ -49,9 +49,6 @@ struct TodayView: View {
                 .accessibilityIdentifier("todayBack")
                 .accessibilityLabel("Back to the treatise")
                 .offset(x: left + tile + 2, y: top + 1 + (contentTop - 46))
-                SummaTabBarView(dark: true)
-                    .frame(width: full.width, height: 60)
-                    .offset(y: full.height - barHeight)
             }
             .frame(width: full.width, height: full.height, alignment: .topLeading)
             .ignoresSafeArea()

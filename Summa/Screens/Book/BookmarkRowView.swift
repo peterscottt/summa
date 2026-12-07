@@ -16,3 +16,11 @@ struct BookmarkRowView: View {
         .contentShape(Rectangle())
     }
 }
+
+#Preview {
+    VStack(spacing: 0) {
+        BookmarkRowView(place: "Part I, Question 2, Article 3", title: "Whether God exists?")
+        BookmarkRowView(place: "Part I-II, Question 1, Article 1", title: "Whether it belongs to man to act for an end?")
+    }
+    .padding()
+}

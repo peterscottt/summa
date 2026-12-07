@@ -11,7 +11,7 @@ import Foundation
 ///   users/{uid}/answers/{auto}       one per quiz answer
 ///   users/{uid}/bookmarks/{targetID} one per bookmark
 ///   profiles/{uid}                   the public profile
-final class FirestoreUserStore: UserStoring {
+class FirestoreUserStore: UserStoring {
     /// The reader's Firebase Auth id. Every path below starts from it.
     private let uid: String
 

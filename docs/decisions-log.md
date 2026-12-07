@@ -291,6 +291,28 @@ Peter said to remove them. Branch `init-cleanup`, cut from `main` at `f267816`.
 - Checked, 2026-12-06: the app builds, and the 98 unit tests in `~/summa-tests`, pointed at this branch at `ee0972c`, pass in 3 suites. The UI suite was not run, because the change only touches how seven data types are created.
 
 
+## 2026-12-06: Real tabs (CLS-20)
+
+Peter asked for `TabView { Tab("Title", systemImage:) { } }` in place of `SummaTabBarView`, redone against `main` rather than rebasing the stalled `class-techniques-2` worktree. Branch `cls-20-tabview`. Peter chose the Mastery symbol.
+
+- Symbols: `map`, `book`, `diamond` (Peter's choice).
+- `Tab(_:systemImage:value:)` and `TabView(selection: $model.tab)`, not the plain form, because the Treatise and Concept screens switch tabs from code by setting `model.tab = .book`.
+- `TodayView`: `barHeight` is now just the bottom safe area. The system tab bar sits outside the view and is counted in that safe area, so the old 60 points would have left a gap.
+- `BookArticleView` hides the tab bar with `.toolbarVisibility(.hidden, for: .tabBar)`, because the article page had no tab bar before and a UI test checks that.
+- `SummaTabBarView.swift` and the `TabIcon` shape (used only by it) are deleted. Today's dark version of the bar is gone with it; the system bar has one look.
+- UI tests in `~/summa-tests` find tabs by their visible names (`app.tabBars.buttons["Book"]`) instead of the old `tab-book` identifiers.
+
+
+## 2026-12-07: Glass buttons (CLS-22)
+
+Peter said "go" to the plan. This reverses "design wins for buttons" from 2026-11-30.
+
+- The 14 main buttons use `.buttonStyle(.glassProminent)` with `.tint(Theme.green)`. On the dark green screens (Today, Welcome, Done) the tint is `Theme.eggshell` and the label is `Theme.green`.
+- Each of the 14 also has `.buttonSizing(.flexible)` (full width), `.controlSize(.large)` (taller) and `.font(Theme.display(22))`, plus `.foregroundStyle` for the label. Without them the glass button was a small capsule in the system font, and the label on green was dark on dark. `.buttonSizing` and `.controlSize` are not on the learned list.
+- `MainButtonStyle.swift` and `MainButtonFaceView.swift` are deleted. One revert of the CLS-22 commit brings the square 3D button back.
+- The 25 `.buttonStyle(.plain)` buttons stay: they are rows and tiles with their own label views.
+
+
 ## 2026-12-06: KL-01, keep reading after today's session is done
 
 During the hand test on 2026-12-04 Peter finished a session, saw "Come back tomorrow." and said a reader should be able to keep learning. This replaces decision 13 above. It was first built on branch `claude/keep-reading` (pull request 4), before the package was folded into the app. That branch fell 70 commits behind `main`, so the change was written again by hand on branch `keep-reading-2`, cut from `main` at `cc9263f`.
@@ -314,3 +336,14 @@ Choices Fable made without asking:
 - The one failure was `LargeTextScreenshots.testCaptureScreens`, and it was the test, not the app: its screenshot of the setup screen shows the minutes bar at 0. The drag to "5 out of 60" had left the bar where it was, so Begin stayed locked and the lesson never started. This is very likely what also failed `testANewDayStartsAtThreeInTheMorning` on 12-04 (Begin was disabled after the intention was typed). Fixed in `~/summa-tests` (`621e1c8`): a helper, `adjustMinutesBar`, drags again one step further when the bar's value did not change. Fable made that edit directly, not through an executor.
 - Rerun with the fix, 20:05 to 20:17, after waiting for another session's build in `~/summa` to end: the screenshot, session-flow and mastery tests, 10 run, 0 failures, 0 restarts, 16 screenshots. 15 match the set taken earlier the same evening pixel for pixel outside the status bar; `02-setup.png` differs only in the blinking text cursor.
 
+
+
+## 2026-12-07: Main merged into the tabs branch; UI test fixes (CLS-26)
+
+Peter said "go" to the plan. Branch `cls-20-tabview`.
+
+- `origin/main` (keep reading, pull request 11) is merged in (`c9715bb`). The one conflict was in this file; both sides' entries are kept.
+- The merge brought in the Keep reading button, which still used `MainButtonStyle`, deleted by CLS-22. The build failed with "cannot find 'MainButtonStyle' in scope". The button now has the same six glass-style lines as Begin (`6be8a95`).
+- CLS-26 (`656d8b6`): `BookmarksView` gives its List a height, because a List inside a ScrollView has none of its own, and the bookmark rows did not show. It uses `@ScaledMetric`, `.scrollDisabled(true)` and `.environment(\.defaultMinListRowHeight, …)`, which are not on the learned list. `MasteryTreeView` no longer hides its legend from VoiceOver, which the accessibility audit flagged.
+- `SessionFlowTests.testReaderIsHandedToTheNextArticleWhenTimeIsLeft` had failed once with "Timed out while synthesizing event". Run alone at `06e5211` it passed, and it passed again in the full run. No cause was found and nothing was changed for it; treat it as a one-off unless it comes back.
+- Full run, 2026-12-07 09:37 to 09:59, from `~/summa-tests` on its branch `cls-20-tabview` (`0474dd9`) pointed at this branch at `6be8a95`, iPhone 18 Pro simulator, emulator running, no other `xcodebuild`: UI suite 29 run, 28 passed, 1 skipped, 0 failed; 103 unit tests passed in 3 suites.

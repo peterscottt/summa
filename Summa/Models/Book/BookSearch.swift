@@ -81,7 +81,7 @@ enum BookSearch {
         var results: [BookSearchResult] = []
         let options: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive]
         for article in content.bundle.articles {
-            if article.title.range(of: trimmed, options: options) != nil {
+            if article.title.localizedStandardContains(trimmed) {
                 results.append(BookSearchResult(articleID: article.id, passageID: nil, snippet: ""))
                 if results.count >= limit { return results }
             }

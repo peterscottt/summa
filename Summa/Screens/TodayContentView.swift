@@ -53,14 +53,24 @@ struct TodayContentView: View {
                                 model.keepReading()
                             }
                         }
-                        .buttonStyle(MainButtonStyle(kind: .eggshell))
+                        .buttonStyle(.glassProminent)
+                        .buttonSizing(.flexible)
+                        .controlSize(.large)
+                        .font(Theme.display(22))
+                        .tint(Theme.eggshell)
+                        .foregroundStyle(Theme.green)
                         .accessibilityIdentifier("todayButton")
                         .padding(.top, 10)
                     } else {
                         Button(model.isMidSession ? "Continue" : "Begin") {
                             model.showingSession = true
                         }
-                        .buttonStyle(MainButtonStyle(kind: .eggshell))
+                        .buttonStyle(.glassProminent)
+                        .buttonSizing(.flexible)
+                        .controlSize(.large)
+                        .font(Theme.display(22))
+                        .tint(Theme.eggshell)
+                        .foregroundStyle(Theme.green)
                         .accessibilityIdentifier("todayButton")
                         .padding(.top, 10)
                     }

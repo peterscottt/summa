@@ -37,7 +37,12 @@ struct DisplayNameView: View {
                 Button("Continue") {
                     model.saveProfile(displayName: name, showsProgress: false)
                 }
-                .buttonStyle(MainButtonStyle())
+                .buttonStyle(.glassProminent)
+                .buttonSizing(.flexible)
+                .controlSize(.large)
+                .font(Theme.display(22))
+                .tint(Theme.green)
+                .foregroundStyle(Theme.eggshell)
                 .disabled(AppModel.cleanDisplayName(name).isEmpty)
                 .accessibilityIdentifier("nameContinue")
                 .padding(.top, 28)

@@ -13,3 +13,12 @@ struct MasteryLegendItemView: View {
         .dynamicTypeSize(...DynamicTypeSize.large)
     }
 }
+
+#Preview {
+    HStack(spacing: 16) {
+        MasteryLegendItemView(title: "Met", level: .met)
+        MasteryLegendItemView(title: "Learning", level: .learning)
+        MasteryLegendItemView(title: "Mastered", level: .mastered)
+    }
+    .padding()
+}

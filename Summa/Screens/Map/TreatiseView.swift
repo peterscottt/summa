@@ -56,7 +56,6 @@ struct TreatiseView: View {
                 .padding(.horizontal, Theme.pagePadding)
                 .padding(.bottom, 16)
             }
-            SummaTabBarView()
         }
         .foregroundStyle(Theme.text)
         .background(Theme.eggshell.ignoresSafeArea())

@@ -1,5 +1,7 @@
 # Summa App
 
+@AGENTS.md
+
 iPhone app that serves the Summa Theologiae as daily lessons with a Screen Time lock. A reader signs in once; after that it works with no connection. The v1 plan is `docs/summa-app-build-plan.md`. Where it disagrees with `docs/summa-app-concept.md`, the concept doc wins.
 
 ## Layout
@@ -8,7 +10,7 @@ iPhone app that serves the Summa Theologiae as daily lessons with a Screen Time 
   - `Summa/ContentView.swift`: the front door. It shows the sign-in screen or the app, and makes the `AppModel` for the signed-in reader.
   - `Summa/App/`: `AppModel`, the shared model every screen reads; `FirestoreUserStore`, the reader's saved data in Cloud Firestore; `AppModel+BookNavigation.swift`; small non-view types (`AppTab`, `ReadStatus`, `MapScreen`, `Reminder`, `AppStrings`).
   - `Summa/Screens/`: the screens. Folders `Session/`, `Book/`, `Map/` and `Mastery/` hold the views for those parts.
-  - `Summa/Theme/`: colors and type (`Theme.swift`), shared views such as `MainButtonStyle` and `SummaTabBarView`, and every small drawn outline in `Shapes.swift`.
+  - `Summa/Theme/`: colors and type (`Theme.swift`), shared views such as `ArrowLabelView` and `SectionLabelView`, and every small drawn outline in `Shapes.swift`.
 - `Summa/Models/`: the logic, with no views and no Firebase (content models, session engine, clock, day boundary). `Store/` holds the saved records, `UserStoring` (the functions any store must have) and `LocalUserStore` (the stand-in store the tests use). Its tests are in `~/summa-tests/SummaTests/`.
 - Tests are not in this repo. They live in `~/summa-tests` (beside this folder), whose `project.yml` includes this repo's `project.yml` and adds the `SummaTests` (unit, Swift Testing) and `SummaUITests` (XCTest) targets. Run them before merging any app change: `cd ~/summa-tests && xcodegen generate && xcodebuild test -project SummaWithTests.xcodeproj -scheme Summa -destination 'platform=iOS Simulator,id=<simulator id>' -derivedDataPath build`. Pick the simulator by id; picking by name has failed on this Mac. Add `-only-testing:SummaTests` for the unit tests alone. If an app change needs a test change, commit the test change in `~/summa-tests`.
 - `firebase.json`, `firestore.rules`: the emulator's settings and the Security Rules. Peter publishes the rules in the Firebase console himself; the file is the copy the tests use.

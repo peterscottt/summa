@@ -4,7 +4,7 @@ import Foundation
 /// memory and, unless `inMemory` is true, also saves it as one JSON file so the
 /// data is still there after the app is quit and opened again.
 /// Used by unit tests, UI tests and previews. Real accounts use the Firestore store.
-final class LocalUserStore: UserStoring {
+class LocalUserStore: UserStoring {
     /// Everything the store holds, in the shape written to the file.
     private struct Saved: Codable {
         var settings = ReaderSettings()

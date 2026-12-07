@@ -71,13 +71,13 @@ struct ProfileView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel", role: .cancel) {
+                Button(role: .cancel) {
                     dismiss()
                 }
                 .accessibilityIdentifier("profileCancel")
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button("Save") {
+                Button(role: .confirm) {
                     saveData()
                 }
                 .disabled(AppModel.cleanDisplayName(profile.displayName).isEmpty)

@@ -4,7 +4,7 @@ import Observation
 /// Glue between the session engine, the bundled content and the saved data.
 /// Every change is made here in memory first, so the screen updates at once, and is then saved to the store in the background.
 @Observable
-final class AppModel {
+class AppModel {
     static let section = "happiness"
 
     let content: ContentStore

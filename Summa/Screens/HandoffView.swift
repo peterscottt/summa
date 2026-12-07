@@ -42,7 +42,12 @@ struct HandoffView: View {
             } label: {
                 ArrowLabelView(title: "Next article")
             }
-            .buttonStyle(MainButtonStyle())
+            .buttonStyle(.glassProminent)
+            .buttonSizing(.flexible)
+            .controlSize(.large)
+            .font(Theme.display(22))
+            .tint(Theme.green)
+            .foregroundStyle(Theme.eggshell)
             .accessibilityIdentifier(AccessibilityID.primaryButton.rawValue)
             .padding(.horizontal, Theme.pagePadding)
             .padding(.bottom, 14)

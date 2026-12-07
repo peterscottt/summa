@@ -95,7 +95,12 @@ struct SetupView: View {
             } label: {
                 ArrowLabelView(title: "Begin")
             }
-            .buttonStyle(MainButtonStyle())
+            .buttonStyle(.glassProminent)
+            .buttonSizing(.flexible)
+            .controlSize(.large)
+            .font(Theme.display(22))
+            .tint(Theme.green)
+            .foregroundStyle(Theme.eggshell)
             .disabled(!canBegin)
             .accessibilityIdentifier(AccessibilityID.primaryButton.rawValue)
             .padding(.top, 12)
