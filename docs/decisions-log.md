@@ -364,3 +364,16 @@ Peter said "go" to the plan. Branch `ay-01-daykey` in both repos, built in the w
 - Tests: `SummaDayTests.swift` became `DayKeyTests.swift` (8 tests, with a month-boundary case and a leap-day case added). The two day-math tests moved there from `ProgressTests.swift`.
 - `docs/agents-exceptions.md`: the `Comparable` line now names the mastery level, `init?` is removed (nothing uses it now), and the `Calendar` line names the two new date tools. The tuples line stays, because sorting still uses tuples.
 - Full run, 2026-12-07 12:06 to 12:29, from `~/summa-ay01/summa-tests` pointed at this branch, iPhone 18 Pro simulator, emulator running, no other `xcodebuild`, on battery: 103 unit tests passed in 3 suites; UI suite 29 run, 28 passed, 1 skipped, 0 failed. The skipped one is the screenshot test, which was then run alone on a freshly booted simulator and passed with 16 screenshots. The screenshots were not compared with the 2026-12-06 set, because that set is from before the TabView change.
+
+
+## 2026-12-07: Toward a 9 (CLS-27, CLS-30, CLS-18)
+
+Peter asked how the app scores against the course standards (Fable's answer: about 7.5 of 10; there is no rubric in the course folder) and for a PRD to raise it. He then cut the PRD to code changes only: `docs/nine-out-of-ten-prd.md`. Branch `cls-27-exceptions-and-prd`.
+
+- CLS-27: `docs/agents-exceptions.md` gained the glass-button sizing, the bookmarks list modifiers and a section of small one-word techniques.
+- CLS-30: five things nothing used are deleted (`Theme.greenEdge`, `Theme.eggshellEdge`, `Theme.readingFont`, `Theme.readingLineSpacing`, `AppModel.setTextSizeStep`). The app and both test targets build.
+- CLS-18, the Settings half: Settings is a `.sheet(isPresented:)` on `MapWallView`, inside a `NavigationStack`, closed by a toolbar `Button(role: .cancel)`. Sign Out and Delete Account call `dismiss()`. No UI test needed changing: none of them left Settings by its back link.
+- CLS-18, the Map half, is not done, and Peter agreed. The Map tab opens on Today with the treatise and the wall one tap back each. A `NavigationStack` that starts three screens deep must be driven from code with a path, which is the untaught form. `model.mapScreen` stays.
+- `origin/main` was merged in partway (AY-01, pull request 13, String day keys), because the tests repo's `main` had moved to match it and no longer built against the old app code.
+- Tests, 2026-12-07 about 12:40 to 12:55, `~/summa-tests` at `0198907`, emulator running: `AppShellTests`, `ProfileTests`, `AccessibilityAuditTests` and `AccountFlowTests`, 14 run, 0 failed. The full suite was not run.
+- Two `ProfileTests` were far slower than in the morning (250 and 119 seconds, against 35 and 20). One was run alone twice more: 520 seconds, then 75. The time went to XCUITest's own waits ("Setting up automation session", "Wait for app to idle"), in a different place each run, in a test that never opens Settings. The Mac's 15-minute load average was 14 at the time, with other sessions building and a second simulator booted. Read as a busy Mac, not as the app; not proven.
