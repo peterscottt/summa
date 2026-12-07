@@ -43,7 +43,7 @@ After trying the app (2026-11-24):
 | 10 | The prayer checkbox is hidden. | Deferred in the build plan. |
 | 11 | Closing a lesson with the X pauses the session clock. Today then shows "Continue". | "The clock counts time spent inside the session." |
 | 12 | A session that is in progress when 3 AM passes keeps belonging to the day it started. A new day only starts once that session is done or was never begun. | An article is never cut off, so a session should not be either. |
-| 13 | After today's session is done, Today names the next article and says "Come back tomorrow." There is no "Read ahead" button. | One session per day keeps the streak, the clock and the lock simple. The drawn "Read ahead" needs a rule for extra sessions. |
+| 13 | After today's session is done, Today names the next article and says "Come back tomorrow." There is no "Read ahead" button. | One session per day keeps the streak, the clock and the lock simple. The drawn "Read ahead" needs a rule for extra sessions. Changed on 2026-12-04, see KL-01 at the end. |
 | 14 | Between articles there is a plain hand-off screen: articles read so far, the next article, minutes left, "Next article". | Needed by decision 2 (several articles per session). No design exists. |
 | 15 | The answer step opens with a raised green first letter on the first line, not a boxed drop cap. | SwiftUI text cannot wrap lines around a drop cap (build plan design flag). |
 | 16 | Citations stay inline. "On the contrary" has no separate source caption. | Build plan design flag. |
@@ -289,4 +289,28 @@ Peter said to remove them. Branch `init-cleanup`, cut from `main` at `f267816`.
 - INIT-01: seven inits are gone, 19 lines: the six empty `init() {}` in `Records.swift` and the one in `AnswerSummary` that only copied its four arguments. The package needed them written out to be `public`; inside the app Swift provides the same ones.
 - An earlier note (FOLD-03) made this sound bigger than it was. `Summa/Models` had 12 inits in all. The five that stay do real work or cannot be automatic: `ContentStore` (checks the content), `LocalUserStore` (opens the file), the two in `SummaDay` (the second one would switch off the automatic one), and `SessionEngine` (it has a private property, which would make the automatic init private).
 - Checked, 2026-12-06: the app builds, and the 98 unit tests in `~/summa-tests`, pointed at this branch at `ee0972c`, pass in 3 suites. The UI suite was not run, because the change only touches how seven data types are created.
+
+
+## 2026-12-06: KL-01, keep reading after today's session is done
+
+During the hand test on 2026-12-04 Peter finished a session, saw "Come back tomorrow." and said a reader should be able to keep learning. This replaces decision 13 above. It was first built on branch `claude/keep-reading` (pull request 4), before the package was folded into the app. That branch fell 70 commits behind `main`, so the change was written again by hand on branch `keep-reading-2`, cut from `main` at `cc9263f`.
+
+Peter chose these four (asked before any code was written, on 2026-12-04):
+1. Keep reading offers the next article as a full lesson, not review.
+2. It goes straight in, one article per tap, with no minutes or intention to set.
+3. An extra article moves the map, mastery and the finish date, and its time is added to today's total. The streak stays one per day.
+4. The button says "Keep reading". The label above it stays "Done today · Next".
+
+Choices Fable made without asking:
+- The extra reading is saved inside today's one session record, not a new record. The Firestore layout and rules are untouched.
+- Once a day is done it stays done. If the reader leaves an extra article halfway, the streak and the saved `isDone` keep the day, and the Today button says "Continue". If they come back after 3 AM, the half-read article is simply the new day's article.
+- Missed quiz questions are not asked again before an extra article. They still wait for the start of the next day's session.
+- The session engine remembers extra reading in a new optional value, so a session saved before this change still opens. This is the rule `AGENTS.md` gives for adding a property when saved documents already exist.
+- When the last article of the treatise is read as an extra, the Done screen says the treatise is finished and Today has no Keep reading button.
+- Left out, compared with the first build: `AppModel.minutesLeft` and its three call sites, because the lesson header no longer shows minutes (TRIM-01); and the `sessionDone` event, which TRIM-06 removed.
+- `isDayDone` writes `return`, which the first build left out.
+- Tests: five engine tests and one UI test are in `~/summa-tests` on its branch `keep-reading` (`56f6107`), and two older UI checks now expect the Keep reading button. That branch is merged to its `main` only when this one is merged here, because the changed tests fail against the app before this change.
+- Full run, 2026-12-06 19:29 to 20:03, from `~/summa-tests` pointed at this branch at `6635b3f`, iPhone 18 Pro simulator on iOS 27, no other `xcodebuild` seen: 103 unit tests passed in 3 suites; UI suite 29 run, 28 passed, 1 failed. The new test `testReaderCanKeepReadingAfterTheSessionIsDone` passed.
+- The one failure was `LargeTextScreenshots.testCaptureScreens`, and it was the test, not the app: its screenshot of the setup screen shows the minutes bar at 0. The drag to "5 out of 60" had left the bar where it was, so Begin stayed locked and the lesson never started. This is very likely what also failed `testANewDayStartsAtThreeInTheMorning` on 12-04 (Begin was disabled after the intention was typed). Fixed in `~/summa-tests` (`621e1c8`): a helper, `adjustMinutesBar`, drags again one step further when the bar's value did not change. Fable made that edit directly, not through an executor.
+- Rerun with the fix, 20:05 to 20:17, after waiting for another session's build in `~/summa` to end: the screenshot, session-flow and mastery tests, 10 run, 0 failures, 0 restarts, 16 screenshots. 15 match the set taken earlier the same evening pixel for pixel outside the status bar; `02-setup.png` differs only in the blinking text cursor.
 

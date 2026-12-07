@@ -153,8 +153,9 @@ final class AppModel {
         return engine.step != .setup && engine.step != .done
     }
 
+    /// Today's session has been finished. Stays true while the reader is in an extra article.
     var isDoneToday: Bool {
-        return engine.step == .done
+        return engine.isDayDone
     }
 
     /// The article the reader is in, or would start next.
@@ -410,6 +411,15 @@ final class AppModel {
         }
     }
 
+    /// After today's session is done: opens the next article as an extra lesson.
+    func keepReading() {
+        change { engine in
+            engine.keepReading(content: content, finishedBefore: finished)
+            return []
+        }
+        showingSession = true
+    }
+
     func advance() {
         change { engine in
             engine.advance(content: content, finishedBefore: finished)
@@ -544,7 +554,8 @@ final class AppModel {
         record.minutesSet = engine.minutesSet
         record.intention = engine.intention
         record.activeSeconds = engine.activeSeconds
-        record.isDone = engine.step == .done
+        // Once the day is done it stays done, even halfway through an extra article.
+        record.isDone = engine.isDayDone
         if record.startedAt == nil {
             record.startedAt = now()
         }
