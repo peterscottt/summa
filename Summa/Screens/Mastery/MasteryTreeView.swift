@@ -62,7 +62,6 @@ struct MasteryTreeView: View {
                 MasteryLegendItemView(title: "Locked", level: .locked)
             }
             .font(Theme.serif(12))
-            .accessibilityHidden(true)
             .padding(.horizontal, Theme.pagePadding)
             if let picked, let term = model.content.term(picked.id) {
                 Button {

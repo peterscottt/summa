@@ -3,6 +3,8 @@ import SwiftUI
 /// The reader's bookmarks, newest first. Nothing at all when there are none.
 struct BookmarksView: View {
     @Environment(AppModel.self) private var model
+    /// The height of one bookmark row. @ScaledMetric makes it grow with the reader's text size.
+    @ScaledMetric private var rowHeight: CGFloat = 88
 
     var body: some View {
         let ids = model.bookmarks
@@ -41,6 +43,11 @@ struct BookmarksView: View {
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
+            .scrollDisabled(true)
+            .lineLimit(2)
+            .environment(\.defaultMinListRowHeight, rowHeight)
+            // A List inside a ScrollView has no height of its own, so it is given one here.
+            .frame(height: CGFloat(ids.count) * rowHeight)
         }
     }
 }
