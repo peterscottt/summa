@@ -10,8 +10,6 @@ struct ReaderSettings: Codable, Equatable {
     var reminderOn: Bool = false
     /// Minutes after midnight. 480 is 8:00 AM.
     var reminderMinuteOfDay: Int = 480
-
-    init() {}
 }
 
 struct SessionEntry: Codable, Equatable {
@@ -24,8 +22,6 @@ struct SessionEntry: Codable, Equatable {
     var isDone: Bool = false
     /// The encoded session engine, saved after every step so a closed app resumes in place.
     var engineState: Data?
-
-    init() {}
 }
 
 /// One per finished article. The source of truth for progress.
@@ -34,8 +30,6 @@ struct LessonCompletion: Codable, Equatable {
     var sessionDayKey: String = ""
     var finishedAt: Date = Date.distantPast
     var secondsSpent: Double = 0
-
-    init() {}
 }
 
 struct QuizAnswer: Codable, Equatable {
@@ -45,16 +39,12 @@ struct QuizAnswer: Codable, Equatable {
     var isCorrect: Bool = false
     var answeredAt: Date = Date.distantPast
     var isReview: Bool = false
-
-    init() {}
 }
 
 /// A saved place in the Book: a question ("I-II.1") or an article ("I-II.1.2").
 struct Bookmark: Codable, Equatable {
     var targetID: String = ""
     var createdAt: Date = Date.distantPast
-
-    init() {}
 }
 
 /// What other readers may one day see about this reader. Never holds the email
@@ -70,6 +60,4 @@ struct Profile: Codable, Equatable {
     var streakCount: Int = 0
     /// Saved as 0 while `showsProgress` is false.
     var articlesFinished: Int = 0
-
-    init() {}
 }
