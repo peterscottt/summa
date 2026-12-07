@@ -51,7 +51,6 @@ struct BookQuestionView: View {
                 .padding(.top, 12)
                 .padding(.bottom, 12)
             }
-            SummaTabBarView()
         }
         .foregroundStyle(Theme.text)
         .background(Theme.eggshell.ignoresSafeArea())

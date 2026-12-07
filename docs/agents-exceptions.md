@@ -5,9 +5,8 @@ Peter approved these exceptions on 2026-11-30. The full plan is in `docs/agents-
 | Rule in AGENTS.md | What Summa does | Why it stays |
 |---|---|---|
 | Buttons use `.buttonStyle(.glassProminent)` | `MainButtonStyle` and plain custom labels (34 uses) | Visual direction doc; glass needs iOS 26 and Summa targets iOS 18. |
-| Tabs are `TabView { Tab(…) }` | Hand-built `SummaTabBar` | Visual direction doc. |
 | Text styles, not fixed sizes | `Theme.display(_:)` and `Theme.serif(_:)` with sizes | Visual direction doc. `Font.custom(_:size:)` already scales with the user's text size; STD-29 confirms it with the large-text screenshots. |
-| Each screen creates its own ViewModel; no sharing; no `@Bindable` | One `AppModel` in `.environment`, `@Bindable var model = model` in 3 places | The session, clock and store are shared by every tab. |
+| Each screen creates its own ViewModel; no sharing; no `@Bindable` | One `AppModel` in `.environment`, `@Bindable var model = model` in 4 places | The session, clock and store are shared by every tab. |
 | `NavigationLink { } label: { }` only | `NavigationStack(path:)` + `.navigationDestination(for: BookRoute.self)` | The Book tab drives its path from code (`model.bookPath`, the next and previous links), which `NavigationLink { } label: { }` cannot do. |
 | No computed `some View` helpers | Two `extension View` modifier functions (`summaLabel`, `opensTermCards`) | They modify a view they are called on. They are not pieces of a long body. |
 | Learned-list only | `Shape` and `Path` drawing, `ButtonStyle`, `AttributedString`, `UserNotifications`, `Set`, `UserDefaults` for launch arguments | Peter's decision 2 in the PRD. Each one is explained below. |
@@ -53,6 +52,8 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 - `.id(...)`: a name for a view, so when the name changes SwiftUI builds a fresh view and its `@State` starts over.
 - `.transition` and `.zIndex`: a screen slides in when a flag turns true, and `.zIndex` decides which screen is on top.
 - `.toolbar(.hidden, for: .navigationBar)`: this hides Apple's navigation bar, so the app can draw its own back link.
+- `TabView(selection:)` with `Tab(_:systemImage:value:)`: each tab has a value, so code can switch tabs by changing `model.tab` (the Treatise and Concept screens jump to the Book tab).
+- `.toolbarVisibility(.hidden, for: .tabBar)`: this hides the tab bar on the Book article page, which reads full screen.
 - `Canvas` and `GraphicsContext`: a view that gives you a blank sheet to draw on, so the rose window is drawn from the data instead of a picture.
 - Geometry math (`CGPoint`, `CGRect`, `sin`, `cos`, `.pi`, `CGAffineTransform`): this finds the spots on the screen where the drawings and the skill tree place things.
 - `GeometryReader`: this tells a view how much room it was given, for the places that need a real width in points.

@@ -290,3 +290,14 @@ Peter said to remove them. Branch `init-cleanup`, cut from `main` at `f267816`.
 - An earlier note (FOLD-03) made this sound bigger than it was. `Summa/Models` had 12 inits in all. The five that stay do real work or cannot be automatic: `ContentStore` (checks the content), `LocalUserStore` (opens the file), the two in `SummaDay` (the second one would switch off the automatic one), and `SessionEngine` (it has a private property, which would make the automatic init private).
 - Checked, 2026-12-06: the app builds, and the 98 unit tests in `~/summa-tests`, pointed at this branch at `ee0972c`, pass in 3 suites. The UI suite was not run, because the change only touches how seven data types are created.
 
+
+## 2026-12-06: Real tabs (CLS-20)
+
+Peter asked for `TabView { Tab("Title", systemImage:) { } }` in place of `SummaTabBarView`, redone against `main` rather than rebasing the stalled `class-techniques-2` worktree. Branch `cls-20-tabview`. Peter chose the Mastery symbol.
+
+- Symbols: `map`, `book`, `diamond` (Peter's choice).
+- `Tab(_:systemImage:value:)` and `TabView(selection: $model.tab)`, not the plain form, because the Treatise and Concept screens switch tabs from code by setting `model.tab = .book`.
+- `TodayView`: `barHeight` is now just the bottom safe area. The system tab bar sits outside the view and is counted in that safe area, so the old 60 points would have left a gap.
+- `BookArticleView` hides the tab bar with `.toolbarVisibility(.hidden, for: .tabBar)`, because the article page had no tab bar before and a UI test checks that.
+- `SummaTabBarView.swift` and the `TabIcon` shape (used only by it) are deleted. Today's dark version of the bar is gone with it; the system bar has one look.
+- UI tests in `~/summa-tests` find tabs by their visible names (`app.tabBars.buttons["Book"]`) instead of the old `tab-book` identifiers.

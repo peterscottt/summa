@@ -72,7 +72,6 @@ struct ConceptView: View {
                 .padding(.horizontal, Theme.pagePadding)
                 .padding(.bottom, 24)
             }
-            SummaTabBarView()
         }
         .foregroundStyle(Theme.text)
         .background(Theme.eggshell.ignoresSafeArea())

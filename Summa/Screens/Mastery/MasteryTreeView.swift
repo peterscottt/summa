@@ -93,7 +93,6 @@ struct MasteryTreeView: View {
                 .padding(.bottom, 10)
             }
             Spacer(minLength: 0)
-            SummaTabBarView()
         }
         .foregroundStyle(Theme.text)
         .background(Theme.eggshell.ignoresSafeArea())

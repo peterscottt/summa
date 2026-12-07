@@ -66,6 +66,7 @@ struct BookArticleView: View {
         .foregroundStyle(Theme.text)
         .background(Theme.eggshell.ignoresSafeArea())
         .tint(Theme.text)
+        .toolbarVisibility(.hidden, for: .tabBar)
         .opensTermCards(model: model)
         .sheet(item: $model.openTerm) { term in
             TermCardView(term: term, quote: nil)

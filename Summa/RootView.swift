@@ -6,17 +6,20 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
+        @Bindable var model = model
         ZStack {
-            Group {
-                switch model.tab {
-                case .map:
+            TabView(selection: $model.tab) {
+                Tab("Map", systemImage: "map", value: AppTab.map) {
                     switch model.mapScreen {
                     case .wall: MapWallView()
                     case .treatise: TreatiseView()
                     case .today: TodayView()
                     }
-                case .book: BookTabView()
-                case .mastery:
+                }
+                Tab("Book", systemImage: "book", value: AppTab.book) {
+                    BookTabView()
+                }
+                Tab("Mastery", systemImage: "diamond", value: AppTab.mastery) {
                     if let id = model.masteryConceptID, let concept = model.content.concept(id) {
                         ConceptView(concept: concept)
                             .id(id)

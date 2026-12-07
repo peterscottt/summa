@@ -88,7 +88,6 @@ struct MapWallView: View {
             .padding(.top, 8)
             .padding(.bottom, 10)
             Spacer(minLength: 0)
-            SummaTabBarView()
         }
         .foregroundStyle(Theme.text)
         .background(Theme.eggshell.ignoresSafeArea())
