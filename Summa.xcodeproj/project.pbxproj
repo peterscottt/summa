@@ -122,6 +122,7 @@
 		059A4F5C7E2371447BCD518C /* ArrowLabelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArrowLabelView.swift; sourceTree = "<group>"; };
 		0906944EB7FBDA43F5A4CC1B /* QuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizView.swift; sourceTree = "<group>"; };
 		0979F8DC3D8FC41AC179B763 /* BookTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookTabView.swift; sourceTree = "<group>"; };
+		0BE40A330BC038A533D9D573 /* AI_Reflection.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = AI_Reflection.md; sourceTree = "<group>"; };
 		0C719402E0EF61DFCC2B87FC /* SectionLabelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionLabelView.swift; sourceTree = "<group>"; };
 		0DE058836516D5F81446E657 /* SourceSerif4-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "SourceSerif4-OFL.txt"; sourceTree = "<group>"; };
 		110B8F95EE5925CDC24FE587 /* ReviewQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewQueue.swift; sourceTree = "<group>"; };
@@ -264,6 +265,7 @@
 			isa = PBXGroup;
 			children = (
 				639706876679C75226AF2217 /* AGENTS.md */,
+				0BE40A330BC038A533D9D573 /* AI_Reflection.md */,
 				C11ACD2AFD5F75EBA138D9C3 /* Content */,
 				D02FD02C94F3C94F27E80086 /* Summa */,
 				DB97EED60A7F52960DCF0BE9 /* Products */,
