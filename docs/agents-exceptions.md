@@ -50,7 +50,7 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 - `.sheet(item:)` with `.presentationDetents`: a sheet that opens when a value stops being `nil`, so tapping a term opens its half-height card without a separate Bool.
 - `.id(...)`: a name for a view, so when the name changes SwiftUI builds a fresh view and its `@State` starts over.
 - `.transition` and `.zIndex`: a screen slides in when a flag turns true, and `.zIndex` decides which screen is on top.
-- `.toolbar(.hidden, for: .navigationBar)`: this hides Apple's navigation bar, so the app can draw its own back link.
+- `.navigationBarTitleDisplayMode(.inline)`: this makes a screen's title small and centered in the bar, not large. The Book's question and article pages use it so the title does not push the text down.
 - `TabView(selection:)` with `Tab(_:systemImage:value:)`: each tab has a value, so code can switch tabs by changing `model.tab` (the Treatise and Concept screens jump to the Book tab).
 - `.toolbarVisibility(.hidden, for: .tabBar)`: this hides the tab bar on the Book article page, which reads full screen.
 - `Canvas` and `GraphicsContext`: a view that gives you a blank sheet to draw on, so the rose window is drawn from the data instead of a picture.
@@ -70,7 +70,6 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 - `Bundle`, `Data(contentsOf:)` and `FileManager`: these find and read `content.json` inside the app and write the test store to a file.
 - Unicode scalars and `String.Index`: a quote is stored as a passage plus a start and end number, so the code cuts the real text at those numbers.
 - `split(separator:)` and `replacingOccurrences(of:with:)`: these cut a typed citation like "I-II q.94 a.2" into pieces so the part, question and article can be read.
-- The custom search box (`BookSearchFieldView`): a `TextField` with a drawn magnifying glass and a clear button.
 - Delete Account (`user.delete()` and `AuthErrorCode.requiresRecentLogin`): this erases the reader's data and then the Firebase account, and handles the error Firebase gives when the sign-in is too old.
 - Security Rules past the base rule (`hasOnly`, `.size()`): a reader can only touch documents under their own id, and a profile can only hold five named fields.
 - `Slider(value:in:step:)`: the `step:` label is not on the learned list; it makes the minutes slider move 5 minutes at a time.

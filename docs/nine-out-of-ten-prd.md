@@ -4,7 +4,7 @@ Written 2026-12-07, from `main` at `d347507` (after pull request 12). Line count
 
 Standard: `AGENTS.md` (BZAN2165, "Updated: Week 14") and `docs/class-techniques-prd.md`.
 
-**Status (2026-12-07, afternoon):** CLS-27, CLS-30 and the Settings half of CLS-18 are built. The Map half of CLS-18 is struck out (the Map tab opens three screens deep, which needs the untaught path form). CLS-21 is built but parked unfinished on branch `cls-21-book-bar-wip`. CLS-31 and CLS-33 are not started. Details are in `docs/decisions-log.md` under 2026-12-07.
+**Status (2026-12-07, evening):** CLS-27, CLS-30, the Settings half of CLS-18 and CLS-21 are built. The Map half of CLS-18 is struck out (the Map tab opens three screens deep, which needs the untaught path form). CLS-31 and CLS-33 are not started. Details are in `docs/decisions-log.md` under 2026-12-07.
 
 ## 1. Scope
 
