@@ -336,3 +336,14 @@ Choices Fable made without asking:
 - The one failure was `LargeTextScreenshots.testCaptureScreens`, and it was the test, not the app: its screenshot of the setup screen shows the minutes bar at 0. The drag to "5 out of 60" had left the bar where it was, so Begin stayed locked and the lesson never started. This is very likely what also failed `testANewDayStartsAtThreeInTheMorning` on 12-04 (Begin was disabled after the intention was typed). Fixed in `~/summa-tests` (`621e1c8`): a helper, `adjustMinutesBar`, drags again one step further when the bar's value did not change. Fable made that edit directly, not through an executor.
 - Rerun with the fix, 20:05 to 20:17, after waiting for another session's build in `~/summa` to end: the screenshot, session-flow and mastery tests, 10 run, 0 failures, 0 restarts, 16 screenshots. 15 match the set taken earlier the same evening pixel for pixel outside the status bar; `02-setup.png` differs only in the blinking text cursor.
 
+
+
+## 2026-12-07: Main merged into the tabs branch; UI test fixes (CLS-26)
+
+Peter said "go" to the plan. Branch `cls-20-tabview`.
+
+- `origin/main` (keep reading, pull request 11) is merged in (`c9715bb`). The one conflict was in this file; both sides' entries are kept.
+- The merge brought in the Keep reading button, which still used `MainButtonStyle`, deleted by CLS-22. The build failed with "cannot find 'MainButtonStyle' in scope". The button now has the same six glass-style lines as Begin (`6be8a95`).
+- CLS-26 (`656d8b6`): `BookmarksView` gives its List a height, because a List inside a ScrollView has none of its own, and the bookmark rows did not show. It uses `@ScaledMetric`, `.scrollDisabled(true)` and `.environment(\.defaultMinListRowHeight, …)`, which are not on the learned list. `MasteryTreeView` no longer hides its legend from VoiceOver, which the accessibility audit flagged.
+- `SessionFlowTests.testReaderIsHandedToTheNextArticleWhenTimeIsLeft` had failed once with "Timed out while synthesizing event". Run alone at `06e5211` it passed, and it passed again in the full run. No cause was found and nothing was changed for it; treat it as a one-off unless it comes back.
+- Full run, 2026-12-07 09:37 to 09:59, from `~/summa-tests` on its branch `cls-20-tabview` (`0474dd9`) pointed at this branch at `6be8a95`, iPhone 18 Pro simulator, emulator running, no other `xcodebuild`: UI suite 29 run, 28 passed, 1 skipped, 0 failed; 103 unit tests passed in 3 suites.
