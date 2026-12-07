@@ -282,3 +282,11 @@ Peter asked whether the tests could live outside the repo, to make it as simple 
 - Checked, 2026-12-06 18:44 to 19:05, iPhone 18 Pro simulator on iOS 27, no other `xcodebuild` seen by the watcher: the project in `~/summa-tests` (at `b50613e`), pointed at this branch at `8e4bd4a`, built the app and ran everything: 98 unit tests passed in 3 suites, UI suite 28 run with 0 failures and 0 restarts, 16 screenshots taken. Generating that project changed no file in the app's folder. The screenshots were not compared with an earlier set, because the earlier sets went with the removed `fold-summakit` worktree and no app code changed in this work.
 - `CLAUDE.md` had one more line naming `SummaTests/`; it now says `~/summa-tests/SummaTests/`.
 
+## 2026-12-06: Inits Swift writes by itself (INIT-01)
+
+Peter said to remove them. Branch `init-cleanup`, cut from `main` at `f267816`.
+
+- INIT-01: seven inits are gone, 19 lines: the six empty `init() {}` in `Records.swift` and the one in `AnswerSummary` that only copied its four arguments. The package needed them written out to be `public`; inside the app Swift provides the same ones.
+- An earlier note (FOLD-03) made this sound bigger than it was. `Summa/Models` had 12 inits in all. The five that stay do real work or cannot be automatic: `ContentStore` (checks the content), `LocalUserStore` (opens the file), the two in `SummaDay` (the second one would switch off the automatic one), and `SessionEngine` (it has a private property, which would make the automatic init private).
+- Checked, 2026-12-06: the app builds, and the 98 unit tests in `~/summa-tests`, pointed at this branch at `ee0972c`, pass in 3 suites. The UI suite was not run, because the change only touches how seven data types are created.
+
