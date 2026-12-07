@@ -28,6 +28,7 @@ struct RootView: View {
                     }
                 }
             }
+            .tint(Theme.green)
             // The lesson covers this screen completely, so VoiceOver must not reach under it.
             .accessibilityHidden(model.showingSession || model.needsSignup || model.needsName)
             if model.needsSignup || model.needsName {
