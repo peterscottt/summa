@@ -39,7 +39,6 @@ class AppModel {
     var tab: AppTab = .map
     /// Where the reader is inside the Map tab. Today's question is on top at launch.
     var mapScreen: MapScreen = .today
-    var showingSettings = false
     /// The concept whose page is open in the Mastery tab. Nil shows the tree.
     var masteryConceptID: String?
     /// True until the reader has been through the welcome and pace screens.
