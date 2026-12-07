@@ -34,7 +34,7 @@ struct TodayContentView: View {
                 .frame(maxWidth: 230)
                 .padding(.top, 16)
                 Spacer(minLength: 12)
-                // The article's title and Begin, or "Come back tomorrow."
+                // The article's title and Begin, or Keep reading once today is done.
                 VStack(spacing: 4) {
                     Text(model.isDoneToday ? "Done today · Next" : "Article \(article.number)")
                         .summaLabel(color: Theme.eggshell)
@@ -45,9 +45,17 @@ struct TodayContentView: View {
                         .minimumScaleFactor(0.7)
                         .lineLimit(3)
                     if model.isDoneToday {
-                        Text("Come back tomorrow.")
-                            .font(Theme.serif(14))
-                            .padding(.top, 8)
+                        // An extra article that was left halfway is picked up where it stopped.
+                        Button(model.isMidSession ? "Continue" : "Keep reading") {
+                            if model.isMidSession {
+                                model.showingSession = true
+                            } else {
+                                model.keepReading()
+                            }
+                        }
+                        .buttonStyle(MainButtonStyle(kind: .eggshell))
+                        .accessibilityIdentifier("todayButton")
+                        .padding(.top, 10)
                     } else {
                         Button(model.isMidSession ? "Continue" : "Begin") {
                             model.showingSession = true

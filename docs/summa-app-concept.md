@@ -40,6 +40,7 @@ The mission is to read the whole Summa. Reading the original text is the main fo
 | Book view | The whole Summa can be opened and read as a plain book |
 | Mastery | A skill tree of concepts that fills in as the user reads |
 | What counts | Only lessons count toward the streak, the map, mastery, and the app unlock. Book view reading does not. |
+| Reading more | After today's session is done, the question screen shows the next article with a "Keep reading" button. Each tap is one extra lesson. It moves the map, mastery and the finish date. The streak still grows by one a day. |
 | First screen each day | Today's question screen, with Begin one tap away. The Map is one tap back. |
 | Map detail | The smallest piece on the whole-Summa Map is a treatise, about 33 in all |
 | Signup | Create an account, choose a display name, then three steps: choose a path, set a pace, choose apps to lock |
@@ -70,6 +71,7 @@ Before the three steps, the reader creates an account with an email and a passwo
 5. Take a 3-question quiz.
 6. See the "Done" screen: the streak grows and the apps unlock.
 7. Land back on the question screen, with today's lobe filled in. The map, the skill tree, and the finish date update.
+8. To read more, tap "Keep reading". The next article opens straight away as a full lesson, with no minutes or intention to set. This can be done as many times as the reader likes.
 
 ## Rules that keep the text first
 
@@ -161,7 +163,7 @@ The citations were written from memory and the question wording is a paraphrase.
 - At signup, the user drags a bar to pick minutes per day. The finish date changes live.
 - Each day, the user sets today's minutes before reading.
 - The Map shows the date beside the progress bar.
-- Reading extra pulls the date closer. A missed day pushes it back.
+- Reading extra pulls the date closer. A missed day pushes it back. Extra reading is done with "Keep reading" after the day's session.
 - The tour shows the same thing, counted in days.
 
 How the math works:
