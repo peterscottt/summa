@@ -347,3 +347,20 @@ Peter said "go" to the plan. Branch `cls-20-tabview`.
 - CLS-26 (`656d8b6`): `BookmarksView` gives its List a height, because a List inside a ScrollView has none of its own, and the bookmark rows did not show. It uses `@ScaledMetric`, `.scrollDisabled(true)` and `.environment(\.defaultMinListRowHeight, …)`, which are not on the learned list. `MasteryTreeView` no longer hides its legend from VoiceOver, which the accessibility audit flagged.
 - `SessionFlowTests.testReaderIsHandedToTheNextArticleWhenTimeIsLeft` had failed once with "Timed out while synthesizing event". Run alone at `06e5211` it passed, and it passed again in the full run. No cause was found and nothing was changed for it; treat it as a one-off unless it comes back.
 - Full run, 2026-12-07 09:37 to 09:59, from `~/summa-tests` on its branch `cls-20-tabview` (`0474dd9`) pointed at this branch at `6be8a95`, iPhone 18 Pro simulator, emulator running, no other `xcodebuild`: UI suite 29 run, 28 passed, 1 skipped, 0 failed; 103 unit tests passed in 3 suites.
+
+
+## 2026-12-07: SummaDay replaced by String day keys (AY-01)
+
+Peter said "go" to the plan. Branch `ay-01-daykey` in both repos, built in the worktrees `~/summa-ay01/summa` and `~/summa-ay01/summa-tests`.
+
+- `SummaDay.swift` and `SummaDay+Math.swift` (97 lines) are deleted. A day is now its `String` key, such as `2026-11-24`. The new file `Summa/Models/Time/DayKey.swift` has three functions: `dayKey(for:calendar:)`, `dayKey(_:addingDays:)` and `weekKey(for:)`.
+- The saved data is untouched. The key has the same format, so the Firestore document ids under `users/{uid}/sessions/` and the `dayKey` field need no migration. The 3 AM rule and the streak are unchanged, and the streak tests pass with the same expected numbers.
+- `dayKey(for:)` takes a `calendar:` parameter (starting value `.current`) that the ticket did not list. The tests need it to check New York and London.
+- The key is written and read with `Date.ISO8601FormatStyle` and `Date(_:strategy:)`, which are not on the learned list. The ticket had not confirmed the reading call; it works, so the `split(separator: "-")` fallback was not needed. The week key uses the same style with `.year().weekOfYear()`, so the zero-padding helper is gone too.
+- Day math and the week key use GMT, as `SummaDay` did, so the streak never depends on the phone's time zone.
+- A stored key that cannot be read used to be dropped without a message. Now the stores hand stored keys on as they are, and `dayKey(_:addingDays:)` prints a `😡 ERROR:` line and returns the key unchanged. Today's key always comes from `dayKey(for:)`, so the streak loop always moves.
+- The store functions name their parameter `dayKey` (`existingSession(for dayKey:)`, `recordCompletion(articleID:dayKey:…)`), because Swift no longer stops a wrong String being passed where a day is expected.
+- `end(calendar:)` and its two tests are deleted; nothing in the app called it.
+- Tests: `SummaDayTests.swift` became `DayKeyTests.swift` (8 tests, with a month-boundary case and a leap-day case added). The two day-math tests moved there from `ProgressTests.swift`.
+- `docs/agents-exceptions.md`: the `Comparable` line now names the mastery level, `init?` is removed (nothing uses it now), and the `Calendar` line names the two new date tools. The tuples line stays, because sorting still uses tuples.
+- Full run, 2026-12-07 12:06 to 12:29, from `~/summa-ay01/summa-tests` pointed at this branch, iPhone 18 Pro simulator, emulator running, no other `xcodebuild`, on battery: 103 unit tests passed in 3 suites; UI suite 29 run, 28 passed, 1 skipped, 0 failed. The skipped one is the screenshot test, which was then run alone on a freshly booted simulator and passed with 16 screenshots. The screenshots were not compared with the 2026-12-06 set, because that set is from before the TabView change.

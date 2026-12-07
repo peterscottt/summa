@@ -24,7 +24,7 @@ iPhone app that serves the Summa Theologiae as daily lessons with a Screen Time 
 - Tests never touch the real Firebase project. UI tests pass `-localStore YES`; account and store tests use the emulator. Start it from the repo folder with `PATH=/opt/homebrew/opt/openjdk@21/bin:$HOME/.npm-global/bin:$PATH firebase emulators:start --only auth,firestore --project demo-summa`.
 - Never loosen the Security Rules, and never publish them for Peter.
 - One commit per ticket, ticket ID first: `SUM-07: ...`.
-- A Summa day rolls over at 3 AM local, not midnight.
+- A Summa day rolls over at 3 AM local, not midnight. A day is a plain `String` key such as `2026-11-24` (also the Firestore id of that day's session); the three functions in `Summa/Models/Time/DayKey.swift` make a key from a `Date`, add days to a key, and give a key's ISO week.
 - Session clock counts everything inside the session (term cards and quizzes included) and pauses in the background. Smallest session is 5 minutes.
 - A quote from the Summa is never stored as copied text. Store a pointer (passage, start, end).
 - Screen Time lock code can only be tested on a real iPhone, not the simulator.

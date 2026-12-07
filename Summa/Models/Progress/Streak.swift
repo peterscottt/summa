@@ -13,7 +13,7 @@ enum DayStatus: String, Codable, Hashable {
 struct StreakResult: Hashable {
     /// Number of finished days in the current streak. Frozen days keep it alive but do not add to it.
     var count: Int
-    var frozenDays: [SummaDay]
+    var frozenDays: [String]
     /// The last seven days, oldest first, ending with today.
     var lastSeven: [DayStatus]
 }
@@ -24,33 +24,33 @@ struct StreakResult: Hashable {
 /// (Monday to Sunday) is covered by a freeze, as long as a finished day lies
 /// on the far side of it.
 enum Streak {
-    static func evaluate(doneDays: Set<SummaDay>, today: SummaDay) -> StreakResult {
+    static func evaluate(doneDays: Set<String>, today: String) -> StreakResult {
         var count = doneDays.contains(today) ? 1 : 0
-        var frozen: [SummaDay] = []
+        var frozen: [String] = []
 
         if let earliest = doneDays.min() {
-            var pendingFrozen: [SummaDay] = []
+            var pendingFrozen: [String] = []
             var usedWeeks: Set<String> = []
-            var day = today.adding(days: -1)
+            var day = dayKey(today, addingDays: -1)
             while day >= earliest {
                 if doneDays.contains(day) {
                     count += 1
                     frozen += pendingFrozen
                     pendingFrozen = []
-                } else if !usedWeeks.contains(day.weekKey) {
-                    usedWeeks.insert(day.weekKey)
+                } else if !usedWeeks.contains(weekKey(for: day)) {
+                    usedWeeks.insert(weekKey(for: day))
                     pendingFrozen.append(day)
                 } else {
                     break
                 }
-                day = day.adding(days: -1)
+                day = dayKey(day, addingDays: -1)
             }
         }
 
         let frozenSet = Set(frozen)
         var lastSeven: [DayStatus] = []
         for offset in stride(from: 6, through: 0, by: -1) {
-            let day = today.adding(days: -offset)
+            let day = dayKey(today, addingDays: -offset)
             if doneDays.contains(day) {
                 lastSeven.append(.done)
             } else if frozenSet.contains(day) {

@@ -19,19 +19,19 @@ protocol UserStoring: AnyObject {
 
     // MARK: Sessions
 
-    func existingSession(for day: SummaDay) async throws -> SessionEntry?
+    func existingSession(for dayKey: String) async throws -> SessionEntry?
     /// The session for a day, created and saved on first use.
-    func session(for day: SummaDay) async throws -> SessionEntry
+    func session(for dayKey: String) async throws -> SessionEntry
     /// Saves a session, replacing the one already saved for the same `dayKey`.
     func saveSession(_ session: SessionEntry) async throws
-    /// Days whose session was finished.
-    func doneDays() async throws -> Set<SummaDay>
+    /// The day keys of the days whose session was finished.
+    func doneDays() async throws -> Set<String>
 
     // MARK: Progress
 
     func recordCompletion(
         articleID: String,
-        day: SummaDay,
+        dayKey: String,
         finishedAt: Date,
         secondsSpent: Double
     ) async throws
