@@ -301,3 +301,13 @@ Peter asked for `TabView { Tab("Title", systemImage:) { } }` in place of `SummaT
 - `BookArticleView` hides the tab bar with `.toolbarVisibility(.hidden, for: .tabBar)`, because the article page had no tab bar before and a UI test checks that.
 - `SummaTabBarView.swift` and the `TabIcon` shape (used only by it) are deleted. Today's dark version of the bar is gone with it; the system bar has one look.
 - UI tests in `~/summa-tests` find tabs by their visible names (`app.tabBars.buttons["Book"]`) instead of the old `tab-book` identifiers.
+
+
+## 2026-12-07: Glass buttons (CLS-22)
+
+Peter said "go" to the plan. This reverses "design wins for buttons" from 2026-11-30.
+
+- The 14 main buttons use `.buttonStyle(.glassProminent)` with `.tint(Theme.green)`. On the dark green screens (Today, Welcome, Done) the tint is `Theme.eggshell` and the label is `Theme.green`.
+- Each of the 14 also has `.buttonSizing(.flexible)` (full width), `.controlSize(.large)` (taller) and `.font(Theme.display(22))`, plus `.foregroundStyle` for the label. Without them the glass button was a small capsule in the system font, and the label on green was dark on dark. `.buttonSizing` and `.controlSize` are not on the learned list.
+- `MainButtonStyle.swift` and `MainButtonFaceView.swift` are deleted. One revert of the CLS-22 commit brings the square 3D button back.
+- The 25 `.buttonStyle(.plain)` buttons stay: they are rows and tiles with their own label views.

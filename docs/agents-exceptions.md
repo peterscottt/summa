@@ -4,12 +4,12 @@ Peter approved these exceptions on 2026-11-30. The full plan is in `docs/agents-
 
 | Rule in AGENTS.md | What Summa does | Why it stays |
 |---|---|---|
-| Buttons use `.buttonStyle(.glassProminent)` | `MainButtonStyle` and plain custom labels (34 uses) | Visual direction doc; glass needs iOS 26 and Summa targets iOS 18. |
+| Buttons use `.buttonStyle(.glassProminent)` | The main buttons do (CLS-22). Rows and tiles with their own label views keep `.buttonStyle(.plain)` | `AGENTS.md` lets a button that is a cell with its own label keep the plain style. |
 | Text styles, not fixed sizes | `Theme.display(_:)` and `Theme.serif(_:)` with sizes | Visual direction doc. `Font.custom(_:size:)` already scales with the user's text size; STD-29 confirms it with the large-text screenshots. |
 | Each screen creates its own ViewModel; no sharing; no `@Bindable` | One `AppModel` in `.environment`, `@Bindable var model = model` in 4 places | The session, clock and store are shared by every tab. |
 | `NavigationLink { } label: { }` only | `NavigationStack(path:)` + `.navigationDestination(for: BookRoute.self)` | The Book tab drives its path from code (`model.bookPath`, the next and previous links), which `NavigationLink { } label: { }` cannot do. |
 | No computed `some View` helpers | Two `extension View` modifier functions (`summaLabel`, `opensTermCards`) | They modify a view they are called on. They are not pieces of a long body. |
-| Learned-list only | `Shape` and `Path` drawing, `ButtonStyle`, `AttributedString`, `UserNotifications`, `Set`, `UserDefaults` for launch arguments | Peter's decision 2 in the PRD. Each one is explained below. |
+| Learned-list only | `Shape` and `Path` drawing, `AttributedString`, `UserNotifications`, `Set`, `UserDefaults` for launch arguments | Peter's decision 2 in the PRD. Each one is explained below. |
 | No manager, service or store class on Firebase screens | One `FirestoreUserStore`, used by `AppModel` | Peter's decision 3 in `docs/firestore-prd.md` (2026-11-30): one store class, and SummaKit stays free of Firebase. |
 | `@FirestoreQuery` in `ListView` | `getDocuments()` once, right after sign-in | The saved data is read by `AppModel`, not by a view, and `@FirestoreQuery` only works inside a view. |
 | Model has `@DocumentID var id: String?` | The records have no `@DocumentID` | The records are also used by `LocalUserStore`, which has no Firebase. Each document's id is a value the record already has (the day, the bookmarked id) or one nobody looks up. |
@@ -26,7 +26,6 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 ## Things Summa uses that are not on the learned list
 
 - `Shape` and `Path`: these draw the diamonds, the tab bar icons and the stepped frame from lines and curves. The small icons (chevrons, check, cross, arrow, bookmark, search, person) are SF Symbols.
-- `ButtonStyle`: this gives every button the same look and press effect in one place.
 - `AttributedString`: this is text that can carry colors and links for parts of a sentence.
 - `UserNotifications`: this asks permission for, and schedules, the daily reminder.
 - `Set`: a collection that holds each value only once, used where order does not matter.

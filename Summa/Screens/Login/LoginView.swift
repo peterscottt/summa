@@ -47,13 +47,23 @@ struct LoginView: View {
                     SettingsDividerView()
 
                     Button("Sign In") { signIn() }
-                        .buttonStyle(MainButtonStyle())
+                        .buttonStyle(.glassProminent)
+                        .buttonSizing(.flexible)
+                        .controlSize(.large)
+                        .font(Theme.display(22))
+                        .tint(Theme.green)
+                        .foregroundStyle(Theme.eggshell)
                         .disabled(email.isEmpty || password.isEmpty || isWorking)
                         .accessibilityIdentifier("loginSignIn")
                         .padding(.top, 28)
 
                     Button("Create Account") { createAccount() }
-                        .buttonStyle(MainButtonStyle())
+                        .buttonStyle(.glassProminent)
+                        .buttonSizing(.flexible)
+                        .controlSize(.large)
+                        .font(Theme.display(22))
+                        .tint(Theme.green)
+                        .foregroundStyle(Theme.eggshell)
                         .disabled(isWorking)
                         .accessibilityIdentifier("loginCreateAccount")
                         .padding(.top, 12)
