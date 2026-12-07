@@ -10,7 +10,6 @@ Peter approved these exceptions on 2026-11-30. The full plan is in `docs/agents-
 | Each screen creates its own ViewModel; no sharing; no `@Bindable` | One `AppModel` in `.environment`, `@Bindable var model = model` in 3 places | The session, clock and store are shared by every tab. |
 | `NavigationLink { } label: { }` only | `NavigationStack(path:)` + `.navigationDestination(for: BookRoute.self)` | The Book tab drives its path from code (`model.bookPath`, the next and previous links), which `NavigationLink { } label: { }` cannot do. |
 | No computed `some View` helpers | Two `extension View` modifier functions (`summaLabel`, `opensTermCards`) | They modify a view they are called on. They are not pieces of a long body. |
-| Swift Testing, never XCTest | `SummaUITests` uses XCTest | UI tests can only be written with XCTest's XCUITest. Unit tests already use Swift Testing. |
 | Learned-list only | `Shape` and `Path` drawing, `ButtonStyle`, `AttributedString`, `UserNotifications`, `Set`, `UserDefaults` for launch arguments | Peter's decision 2 in the PRD. Each one is explained below. |
 | No manager, service or store class on Firebase screens | One `FirestoreUserStore`, used by `AppModel` | Peter's decision 3 in `docs/firestore-prd.md` (2026-11-30): one store class, and SummaKit stays free of Firebase. |
 | `@FirestoreQuery` in `ListView` | `getDocuments()` once, right after sign-in | The saved data is read by `AppModel`, not by a view, and `@FirestoreQuery` only works inside a view. |
@@ -60,7 +59,7 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 - `.onScrollGeometryChange`: this reports how far a scroll view has moved, so the Next button only appears once the reader reaches the end of the text.
 - `ScrollViewReader` and `.scrollDismissesKeyboard`: when the keyboard comes up, the screen scrolls so the intention field is not covered, and scrolling hides the keyboard.
 - `OpenURLAction`: this lets the app catch a tap on a key term inside the text and open its card instead of Safari.
-- Accessibility modifiers and `dynamicTypeSize`: these tell VoiceOver what a drawn shape is, give the UI tests a name for each control, and stop some text growing past a size.
+- Accessibility modifiers and `dynamicTypeSize`: these tell VoiceOver what a drawn shape is, give the UI tests (kept in `~/summa-tests`) a name for each control, and stop some text growing past a size.
 - `.map`, `.sorted`, `.reduce`, `.compactMap`, `.first { }` and key paths: these are for loops written on one line.
 - `Dictionary(grouping:by:)` and the other dictionary tools: they sort items into buckets by a key and give back an empty array when a key is missing.
 - Tuples: a few values bundled without making a struct. They are used only inside `LessonText.swift` and in sorting.
@@ -74,5 +73,4 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 - The custom search box (`BookSearchFieldView`): a `TextField` with a drawn magnifying glass and a clear button.
 - Delete Account (`user.delete()` and `AuthErrorCode.requiresRecentLogin`): this erases the reader's data and then the Firebase account, and handles the error Firebase gives when the sign-in is too old.
 - Security Rules past the base rule (`hasOnly`, `.size()`): a reader can only touch documents under their own id, and a profile can only hold five named fields.
-- Swift Testing extras (`@Suite`, `.serialized`, `try #require`, `Issue.record`, `@testable import`, `#filePath`): the Firestore tests only run when the emulator is up, and one at a time so they do not share a sign-in.
 - `Slider(value:in:step:)`: the `step:` label is not on the learned list; it makes the minutes slider move 5 minutes at a time.

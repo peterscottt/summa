@@ -267,3 +267,18 @@ Peter asked for the package to be folded into the app and for fewer views to exp
 - FOLD-07: `Summa.xcodeproj` is committed on `main` now, so it was regenerated with `xcodegen generate` after the rebase and committed. It names no `SummaKit` and no path from Peter's Mac. The FOLD and VIEW commits before it have a project file that does not match their sources; only the branch tip is meant to be opened in Xcode.
 - Full run after the rebase onto main, 2026-12-06 17:41 to 18:02 at `08dac95`, iPhone 18 Pro simulator on iOS 27, no other `xcodebuild` seen by the watcher: 98 unit tests passed in 3 suites, UI suite 28 run with 0 failures and 0 restarts, 16 screenshots taken. 15 match the 12-05 set pixel for pixel outside the status bar. `02-setup.png` differs only by the 0 and 60 labels under the minutes slider, which came from XC-01 on `main`.
 
+## 2026-12-06: The tests moved out of the repo (TEST-01 to TEST-04)
+
+Peter asked whether the tests could live outside the repo, to make it as simple as possible, and approved the plan with "Go, as recommended". Done on branch `tests-out`, cut from `main` at `8fb94f4`.
+
+- TEST-01: `~/summa-tests` is a new git repo beside `~/summa`. It holds `SummaTests/` and `SummaUITests/`, copied from `main` at `8fb94f4`, a `project.yml` and a `README.md`. Its `project.yml` uses XcodeGen's `include` to read this repo's `project.yml`, so the app target, the build settings and the Firebase version are written once, here. It adds the two test targets and the scheme's `-firebaseEmulator YES` argument. Its Xcode project is not committed; `xcodegen generate` makes it. One test changed: `ShippedContentTests` now finds `Content/content.json` at `../summa/Content/content.json`.
+- TEST-02: `SummaTests/`, `SummaUITests/`, their two targets and the scheme's test part are gone from this repo. `Summa.xcodeproj` was regenerated. The repo has one target, `Summa`.
+- TEST-03: `README.md` and `CLAUDE.md` say where the tests are and that they must be run before merging. The exceptions file lost the XCTest row and the Swift Testing extras line, because no test code is in this repo any more.
+- Kept in the app on purpose: the testing launch arguments, the accessibility identifiers and `LocalUserStore`. Without them the tests cannot run at all.
+- Order: the plan had the outside project built first. The removal was done first instead, because including a `project.yml` that still declared the test targets would have listed every test file twice.
+- `~/summa` was on `agents-conformance`, 84 commits behind `main`, with nothing uncommitted. It was switched to `main`, because `~/summa-tests` builds whatever is checked out there.
+- The tests' history stays in this repo's past commits; the new repo starts fresh.
+- Cost, accepted: an app change no longer shows a broken test unless someone runs the outside suite. Open branches that edit test files (`claude/keep-reading`, `class-techniques-2`) must move those edits to `~/summa-tests` when they are rebased.
+- Checked, 2026-12-06 18:44 to 19:05, iPhone 18 Pro simulator on iOS 27, no other `xcodebuild` seen by the watcher: the project in `~/summa-tests` (at `b50613e`), pointed at this branch at `8e4bd4a`, built the app and ran everything: 98 unit tests passed in 3 suites, UI suite 28 run with 0 failures and 0 restarts, 16 screenshots taken. Generating that project changed no file in the app's folder. The screenshots were not compared with an earlier set, because the earlier sets went with the removed `fold-summakit` worktree and no app code changed in this work.
+- `CLAUDE.md` had one more line naming `SummaTests/`; it now says `~/summa-tests/SummaTests/`.
+
