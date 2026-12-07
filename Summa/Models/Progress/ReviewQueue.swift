@@ -6,13 +6,6 @@ struct AnswerSummary: Hashable {
     var isCorrect: Bool
     var isReview: Bool
     var answeredAt: Date
-
-    init(questionID: String, isCorrect: Bool, isReview: Bool, answeredAt: Date) {
-        self.questionID = questionID
-        self.isCorrect = isCorrect
-        self.isReview = isReview
-        self.answeredAt = answeredAt
-    }
 }
 
 /// Missed questions come back at the start of the next session.
