@@ -8,19 +8,39 @@ struct BookmarksView: View {
         let ids = model.bookmarks
         if !ids.isEmpty {
             SectionLabelView(title: "Bookmarks").padding(.top, 22)
-            ForEach(ids, id: \.self) { id in
-                if let article = model.content.article(id) {
-                    NavigationLink(value: BookRoute.article(id)) {
-                        BookmarkRowView(place: model.location(of: article).joined(separator: " · "), title: article.title)
+            List {
+                ForEach(ids, id: \.self) { id in
+                    if let article = model.content.article(id) {
+                        NavigationLink(value: BookRoute.article(id)) {
+                            BookmarkRowView(place: model.location(of: article).joined(separator: " · "), title: article.title)
+                        }
+                        .buttonStyle(.plain)
+                        .listRowInsets(EdgeInsets())
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
+                        .swipeActions {
+                            Button("Delete", systemImage: "trash", role: .destructive) {
+                                model.toggleBookmark(id)
+                            }
+                        }
+                    } else if let question = model.content.question(id) {
+                        NavigationLink(value: BookRoute.question(id)) {
+                            BookmarkRowView(place: "Part \(question.partID) · Question \(question.number)", title: question.title)
+                        }
+                        .buttonStyle(.plain)
+                        .listRowInsets(EdgeInsets())
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
+                        .swipeActions {
+                            Button("Delete", systemImage: "trash", role: .destructive) {
+                                model.toggleBookmark(id)
+                            }
+                        }
                     }
-                    .buttonStyle(.plain)
-                } else if let question = model.content.question(id) {
-                    NavigationLink(value: BookRoute.question(id)) {
-                        BookmarkRowView(place: "Part \(question.partID) · Question \(question.number)", title: question.title)
-                    }
-                    .buttonStyle(.plain)
                 }
             }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
         }
     }
 }
