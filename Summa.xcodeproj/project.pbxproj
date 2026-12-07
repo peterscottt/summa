@@ -159,6 +159,7 @@
 		55779A5FB978820BD3D1B7D6 /* SettingsRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsRowView.swift; sourceTree = "<group>"; };
 		5823A216C7990F53FEBFFCF9 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		5B3719EC5B88357710033F93 /* DisplayNameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayNameView.swift; sourceTree = "<group>"; };
+		639706876679C75226AF2217 /* AGENTS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = AGENTS.md; sourceTree = "<group>"; };
 		66E2649633EC61062FFF5A8B /* QuizChoicesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizChoicesView.swift; sourceTree = "<group>"; };
 		67BBD500A4FA9EE4E5FBA7A4 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		6E4BDD0218D6EAAFD3ABB00B /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
@@ -272,6 +273,7 @@
 		40C23526DCE91EA8F1544C92 = {
 			isa = PBXGroup;
 			children = (
+				639706876679C75226AF2217 /* AGENTS.md */,
 				C11ACD2AFD5F75EBA138D9C3 /* Content */,
 				D02FD02C94F3C94F27E80086 /* Summa */,
 				DB97EED60A7F52960DCF0BE9 /* Products */,

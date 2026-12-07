@@ -1,5 +1,7 @@
 # Summa App
 
+@AGENTS.md
+
 iPhone app that serves the Summa Theologiae as daily lessons with a Screen Time lock. A reader signs in once; after that it works with no connection. The v1 plan is `docs/summa-app-build-plan.md`. Where it disagrees with `docs/summa-app-concept.md`, the concept doc wins.
 
 ## Layout
