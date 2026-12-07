@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "‹ Contents" style back link used at the top of Book screens.
+/// "‹ Map" style back link used at the top of the Treatise and Concept screens.
 struct BackLinkView: View {
     let title: String
     let action: () -> Void

@@ -4,6 +4,7 @@ import SwiftUI
 /// bottom. Only the Treatise on Happiness has lessons in v1.
 struct MapWallView: View {
     @Environment(AppModel.self) private var model
+    @State private var settingsIsPresented = false
 
     var body: some View {
         let progress = model.treatiseProgress
@@ -17,7 +18,7 @@ struct MapWallView: View {
                     .padding(.top, 14)
                     .accessibilityAddTraits(.isHeader)
                 Button {
-                    model.showingSettings = true
+                    settingsIsPresented = true
                 } label: {
                     Image(systemName: "person.circle").resizable().scaledToFit().foregroundStyle(Theme.green)
                         .frame(width: 26, height: 26)
@@ -91,5 +92,10 @@ struct MapWallView: View {
         }
         .foregroundStyle(Theme.text)
         .background(Theme.eggshell.ignoresSafeArea())
+        .sheet(isPresented: $settingsIsPresented) {
+            NavigationStack {
+                SettingsView()
+            }
+        }
     }
 }

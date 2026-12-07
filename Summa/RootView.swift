@@ -29,12 +29,7 @@ struct RootView: View {
                 }
             }
             // The lesson covers this screen completely, so VoiceOver must not reach under it.
-            .accessibilityHidden(model.showingSession || model.showingSettings || model.needsSignup || model.needsName)
-            if model.showingSettings {
-                SettingsView()
-                    .transition(.move(edge: .trailing))
-                    .zIndex(2)
-            }
+            .accessibilityHidden(model.showingSession || model.needsSignup || model.needsName)
             if model.needsSignup || model.needsName {
                 SignupFlowView()
                     .transition(.opacity)
@@ -47,7 +42,6 @@ struct RootView: View {
             }
         }
         .animation(.easeInOut(duration: 0.28), value: model.showingSession)
-        .animation(.easeInOut(duration: 0.25), value: model.showingSettings)
         .animation(.easeInOut(duration: 0.3), value: model.needsSignup)
         .animation(.easeInOut(duration: 0.3), value: model.needsName)
         .onChange(of: scenePhase, initial: true) { _, phase in

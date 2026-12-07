@@ -8,15 +8,6 @@ struct BookQuestionView: View {
         let question = model.content.question(questionID)
         let articles = model.content.articles(inQuestion: questionID)
         VStack(spacing: 0) {
-            HStack {
-                BackLinkView(title: "Contents") { model.bookPath.removeAll() }
-                Spacer()
-                BookmarkButtonView(isOn: model.bookmarks.contains(questionID), label: "Bookmark this question") {
-                    model.toggleBookmark(questionID)
-                }
-            }
-            .padding(.horizontal, 12)
-            .padding(.top, 6)
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     if let question {
@@ -54,5 +45,22 @@ struct BookQuestionView: View {
         }
         .foregroundStyle(Theme.text)
         .background(Theme.eggshell.ignoresSafeArea())
+        .navigationTitle(barTitle)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                BookmarkButtonView(isOn: model.bookmarks.contains(questionID), label: "Bookmark this question") {
+                    model.toggleBookmark(questionID)
+                }
+            }
+        }
+    }
+
+    /// The short title in the bar at the top, such as "Question 2".
+    private var barTitle: String {
+        guard let question = model.content.question(questionID) else {
+            return ""
+        }
+        return "Question \(question.number)"
     }
 }

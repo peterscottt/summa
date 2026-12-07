@@ -10,6 +10,7 @@ packages:
     from: "13.2.0"
 fileGroups:
   - AGENTS.md
+  - AI_Reflection.md
 settings:
   base:
     SWIFT_VERSION: "5.0"

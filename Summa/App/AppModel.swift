@@ -39,7 +39,6 @@ class AppModel {
     var tab: AppTab = .map
     /// Where the reader is inside the Map tab. Today's question is on top at launch.
     var mapScreen: MapScreen = .today
-    var showingSettings = false
     /// The concept whose page is open in the Mastery tab. Nil shows the tree.
     var masteryConceptID: String?
     /// True until the reader has been through the welcome and pace screens.
@@ -381,13 +380,6 @@ class AppModel {
     /// Steps the reading text to the next size, wrapping back to the smallest.
     func cycleTextSize() {
         settings.textSizeStep = settings.textSizeStep >= 3 ? -1 : settings.textSizeStep + 1
-        textSizeStep = settings.textSizeStep
-        readingSize = Self.size(forStep: settings.textSizeStep)
-        saveSettings()
-    }
-
-    func setTextSizeStep(_ step: Int) {
-        settings.textSizeStep = min(3, max(-1, step))
         textSizeStep = settings.textSizeStep
         readingSize = Self.size(forStep: settings.textSizeStep)
         saveSettings()

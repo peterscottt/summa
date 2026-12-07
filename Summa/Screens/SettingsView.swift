@@ -3,6 +3,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
     @State private var editingPace = false
     @State private var editingProfile = false
     @State private var reminderOn = false
@@ -15,12 +16,6 @@ struct SettingsView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack {
-                BackLinkView(title: "Map") { model.showingSettings = false }
-                Spacer()
-            }
-            .padding(.horizontal, 12)
-            .padding(.top, 6)
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Settings")
@@ -122,6 +117,14 @@ struct SettingsView: View {
         .foregroundStyle(Theme.text)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.eggshell.ignoresSafeArea())
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button(role: .cancel) {
+                    dismiss()
+                }
+                .accessibilityIdentifier("settingsClose")
+            }
+        }
         .sheet(isPresented: $editingPace) {
             PaceView(
                 title: "How long each day?",
@@ -170,7 +173,7 @@ struct SettingsView: View {
 
     private func signOut() {
         do {
-            model.showingSettings = false
+            dismiss()
             try Auth.auth().signOut()
         } catch {
             print("😡 ERROR: Could not sign out. \(error.localizedDescription)")
@@ -194,7 +197,7 @@ struct SettingsView: View {
                 // would no longer let this phone delete it.
                 try await model.eraseAllSavedData()
                 try await user.delete()
-                model.showingSettings = false
+                dismiss()
             } catch {
                 print("😡 ERROR: Could not delete the account. \(error.localizedDescription)")
                 let code = (error as NSError).code
@@ -211,6 +214,8 @@ struct SettingsView: View {
 }
 
 #Preview {
-    SettingsView()
-        .environment(AppModel.preview)
+    NavigationStack {
+        SettingsView()
+    }
+    .environment(AppModel.preview)
 }

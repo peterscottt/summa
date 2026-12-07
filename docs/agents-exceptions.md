@@ -1,6 +1,6 @@
 # Approved exceptions to AGENTS.md
 
-Peter approved these exceptions on 2026-11-30. The full plan is in `docs/agents-conformance-prd.md`.
+Peter approved these exceptions on 2026-11-30. The full plan is in `docs/agents-conformance-prd.md`. Last brought up to date on 2026-12-07 (CLS-27), after the tabs, glass buttons and bookmarks list landed.
 
 | Rule in AGENTS.md | What Summa does | Why it stays |
 |---|---|---|
@@ -25,7 +25,7 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 
 ## Things Summa uses that are not on the learned list
 
-- `Shape` and `Path`: these draw the diamonds, the tab bar icons and the stepped frame from lines and curves. The small icons (chevrons, check, cross, arrow, bookmark, search, person) are SF Symbols.
+- `Shape` and `Path`: these draw the diamonds and the stepped frame from lines and curves. (The tab bar icons are SF Symbols now, since CLS-20.) The small icons (chevrons, check, cross, arrow, bookmark, search, person) are SF Symbols.
 - `AttributedString`: this is text that can carry colors and links for parts of a sentence.
 - `UserNotifications`: this asks permission for, and schedules, the daily reminder.
 - `Set`: a collection that holds each value only once, used where order does not matter.
@@ -50,7 +50,7 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 - `.sheet(item:)` with `.presentationDetents`: a sheet that opens when a value stops being `nil`, so tapping a term opens its half-height card without a separate Bool.
 - `.id(...)`: a name for a view, so when the name changes SwiftUI builds a fresh view and its `@State` starts over.
 - `.transition` and `.zIndex`: a screen slides in when a flag turns true, and `.zIndex` decides which screen is on top.
-- `.toolbar(.hidden, for: .navigationBar)`: this hides Apple's navigation bar, so the app can draw its own back link.
+- `.navigationBarTitleDisplayMode(.inline)`: this makes a screen's title small and centered in the bar, not large. The Book's question and article pages use it so the title does not push the text down.
 - `TabView(selection:)` with `Tab(_:systemImage:value:)`: each tab has a value, so code can switch tabs by changing `model.tab` (the Treatise and Concept screens jump to the Book tab).
 - `.toolbarVisibility(.hidden, for: .tabBar)`: this hides the tab bar on the Book article page, which reads full screen.
 - `Canvas` and `GraphicsContext`: a view that gives you a blank sheet to draw on, so the rose window is drawn from the data instead of a picture.
@@ -70,7 +70,31 @@ Not a violation, noted so nobody "fixes" it: `foregroundColor` in `Summa/Theme/L
 - `Bundle`, `Data(contentsOf:)` and `FileManager`: these find and read `content.json` inside the app and write the test store to a file.
 - Unicode scalars and `String.Index`: a quote is stored as a passage plus a start and end number, so the code cuts the real text at those numbers.
 - `split(separator:)` and `replacingOccurrences(of:with:)`: these cut a typed citation like "I-II q.94 a.2" into pieces so the part, question and article can be read.
-- The custom search box (`BookSearchFieldView`): a `TextField` with a drawn magnifying glass and a clear button.
 - Delete Account (`user.delete()` and `AuthErrorCode.requiresRecentLogin`): this erases the reader's data and then the Firebase account, and handles the error Firebase gives when the sign-in is too old.
 - Security Rules past the base rule (`hasOnly`, `.size()`): a reader can only touch documents under their own id, and a profile can only hold five named fields.
 - `Slider(value:in:step:)`: the `step:` label is not on the learned list; it makes the minutes slider move 5 minutes at a time.
+- `.buttonSizing(.flexible)`: this lets a glass button stretch to the full width of the screen instead of hugging its title. It is on the 15 main buttons.
+- `.controlSize(.large)`: this makes a built-in control taller. It is on the same 15 main buttons.
+- `List` row modifiers (`.listRowInsets`, `.listRowSeparator(.hidden)`, `.listRowBackground`) and `.scrollContentBackground(.hidden)`: these take away the List's own padding, divider lines and grey background, so the bookmark rows look like the rest of the Book page. They are only in `BookmarksView`.
+- `@ScaledMetric`: a number that grows when the reader picks a larger text size. `BookmarksView` uses it for the height of one bookmark row.
+- `.scrollDisabled(true)`: this stops the bookmarks List from scrolling by itself, because the Book page around it already scrolls.
+- `.environment(\.defaultMinListRowHeight, …)`: this tells a List the smallest height a row may have. Together with `@ScaledMetric` and `.frame(height:)` it gives the bookmarks List a height, because a List inside a ScrollView has none of its own.
+
+## Small things not on the learned list
+
+Found on 2026-12-07 while writing `docs/walkthrough.md`. Each is one word or one line. This list covers the ten files in the walkthrough; other files may hold more of the same kind.
+
+- `.tracking(_:)`, `.textCase(.uppercase)` and `.lineSpacing(_:)`: space between letters, text shown in capitals, and space between lines. `summaLabel` in `Theme.swift` uses the first two.
+- `.strokeBorder(_:lineWidth:)`: an outline drawn just inside a shape's edge. The class way is `.stroke` or `.border`.
+- `.contentTransition(.numericText())`: the big minutes number rolls like a counter when it changes.
+- `.submitLabel(.done)` and `TextField(_:text:prompt:)`: the word on the keyboard's return key, and a placeholder that can be given its own color.
+- `.easeInOut(duration:)` and `.snappy(duration:)` inside `.animation(_:value:)`: the speed curve of an animation. `.animation(_:value:)` itself is on the list.
+- `.onChange(of:initial: true)`: the same `.onChange`, but it also runs once when the view first appears. `RootView` uses it to start the clock.
+- `as?` and `as`: these treat a value as another type. `as?` gives `nil` if it is not that type (`SettingsView` reads the version number this way); `error as NSError` gets Firebase's error number.
+- `Self`: inside a type, a short way to write the type's own name, as in `Self.canStart(...)`.
+- `.indices.contains(_:)`: checks that a position exists in an array before reading it, so the app cannot crash on a bad index.
+- `.trimmingCharacters(in: .whitespacesAndNewlines)`, `.rounded(.up)`, `min(_:_:)` and `max(_:_:)`: cut spaces off the ends of a String, round a number up, and pick the smaller or larger of two numbers.
+- `@discardableResult`: tells Swift it is fine to call a function and ignore what it returns.
+- `// MARK:`: a comment that makes a heading in Xcode's jump bar. It does nothing when the app runs.
+- `DocumentReference`, `CollectionReference` and `snapshot.data(as:)`: Firestore's names for "one document's address" and "one collection's address", and the call that turns a document that was read into one of the app's structs.
+
