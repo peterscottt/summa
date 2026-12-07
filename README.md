@@ -12,7 +12,7 @@ Final project for BZAN2165 (Boston College), built in SwiftUI for iOS 26.
 - **SwiftUI `Canvas`** for the drawings made in code: the cathedral wall on the Map, the rose window and the mastery tree
 - **`@Observable`** for the one shared model that every screen reads
 - **Bundled JSON content** decoded with `Codable`, so the lessons work with no connection
-- **Swift Testing and XCTest** for the logic tests and UI tests, kept in a separate repo: [summa-tests](https://github.com/peterscottt/summa-tests)
+- **Swift Testing and XCTest** for the logic tests and UI tests, kept in a separate repo
 
 ## Demo video
 
